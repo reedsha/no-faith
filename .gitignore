@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~
+
+# Keep proprietary firmware/APKs and large logic captures out of the public repo
+firmware/*.apk
+firmware/*.bin
+logs/*.sr
