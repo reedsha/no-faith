@@ -1,0 +1,53 @@
+# Read-only TinaLinux V3s serial probe (test_usb_and_bw)
+# Started: 2026-12-02T19:09:44
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 5.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> cat /proc/net/rtl88x2cu/wlan0/bw_ctl 2>&1
+cat /proc/net/rtl88x2cu/wlan0/bw_ctl 2>&1
+Auto
+root@TinaLinux:/# 
+# >>> cat /proc/net/rtl88x2cu/wlan0/bw_mode 2>&1
+cat /proc/net/rtl88x2cu/wlan0/bw_mode 2>&1
+0x00
+root@TinaLinux:/# 
+# >>> cat /proc/net/rtl88x2cu/wlan0/defs_param 2>&1 | head -n 18
+cat /proc/net/rtl88x2cu/wlan0/defs_param 2>&1 | head -n 18
+lmt_sta        lmt_time
+2               5              
+root@TinaLinux:/# 
+# >>> M=/sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto
+M=/sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto
+root@TinaLinux:/# 
+# >>> echo peripheral > $M/mode 2>&1; sleep 1; cat $M/mode $M/vbus
+echo peripheral > $M/mode 2>&1; sleep 1; cat $M/mode $M/vbus
+b_idle
+Vbus off, timeout 1100 msec
+root@TinaLinux:/# 
+# >>> cat /sys/class/udc/musb-hdrc.1.auto/state; brctl show
+c[  589.760000] musb-hdrc musb-hdrc.1.auto: VBUS_ERROR in b_idle (98, VALID), retry #0, port1 00000100
+at /sys/class/udc/musb-hdrc.1.auto/state; brctl show
+not attached
+bridge name	bridge id		STP enabled	interfaces
+br0		8000.0202b5ebd87e	no		eth0
+							wlan0
+							usb0
+root@TinaLinux:/# 
+# >>> mkdir -p /tmp/t1 /tmp/t2; mount -o bind /tmp/t1 /tmp/t2 && echo BIND_OK
+mkdir -p /tmp/t1 /tmp/t2; mount -o bind /tmp/t1 /tmp/t2 && ech
+o BIND_OK
+BIND_OK
+root@TinaLinux:/# 
+# >>> umount /tmp/t2 2>&1; cat /sys/kernel/debug/gpio 2>&1 | head -n 12
+umount /tmp/t2 2>&1; cat /sys/kernel/debug/gpio 2>&1 | head -n
+ 12
+cat: can't open '/sys/kernel/debug/gpio': No such file or directory
+root@TinaLinux:/# 
+# >>> echo TEST_DONE
+echo TEST_DONE
+TEST_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_wifi_test_usb_bw.log

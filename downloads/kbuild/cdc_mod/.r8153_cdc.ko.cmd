@@ -1,0 +1,1 @@
+cmd_/home/sealion/dev/drone/downloads/kbuild/cdc_mod/r8153_cdc.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /home/sealion/dev/drone/downloads/kbuild/cdc_mod/r8153_cdc.ko /home/sealion/dev/drone/downloads/kbuild/cdc_mod/r8153_cdc.o /home/sealion/dev/drone/downloads/kbuild/cdc_mod/r8153_cdc.mod.o ;  true

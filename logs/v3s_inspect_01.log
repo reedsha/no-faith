@@ -1,0 +1,482 @@
+# Read-only TinaLinux V3s serial probe
+# Started: 2026-12-02T17:19:10
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 180.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+echo "===<0x90>YS ==="; id; una<0xff><0xfb>e -a; u<0xb8>time
+===<0x90>YS ===
+uid=0(root) gid=0(root)
+Linux TinaLinux 4.14.212 #10 SMP Thu Mar 16 00:03:42 PDT 2023 armv7l GNU/Linux
+ 00:13:47 up 13 min,  load average: 0.18, 0.21, 0.14
+root@TinaLinux:/# echo "=== NET<0xfe>===" ifconfi<0xff>a <0xfe>><0xf6>v8-~<0xe4>2><0xaf>dev/nu
+ll
+=== NET<0xfe>=== ifconfig -a
+-/bin/sh: r<0xff>ute: not found
+root@TinaLinux:/# echo "=== PS ==="; ps
+=== PS ===
+  PID USER       VSZ STAT COMMAND
+    1 root      1100 S    /sbin/init
+    2 root         0 SW   [kthreadd]
+    3 root         0 IW   [kworker/0:0]
+    4 root         0 IW<  [kworker/0:0H]
+    5 root         0 IW   [kworker/u2:0]
+    6 root         0 IW<  [mm_percpu_wq]
+    7 root         0 SW   [ksoftirqd/0]
+    8 root         0 IW   [rcu_sched]
+    9 root         0 IW   [rcu_bh]
+   10 root         0 SW   [migration/0]
+   11 root         0 SW   [cpuhp/0]
+   12 root         0 SW   [kdevtmpfs]
+   13 root         0 IW<  [netns]
+   14 root         0 SW   [oom_reaper]
+   15 root         0 IW<  [writeback]
+   16 root         0 SW   [kcompactd0]
+   17 root         0 IW<  [crypto]
+   18 root         0 IW<  [kblockd]
+   19 root         0 IW<  [cfg80211]
+   21 root         0 IW<  [watchdogd]
+   22 root         0 SW   [kswapd0]
+   42 root         0 SW   [spi0]
+   43 root         0 IW   [kworker/u2:1]
+   46 root         0 SW   [irq/23-sunxi-mm]
+   47 root         0 SW   [irq/24-sunxi-mm]
+   48 root         0 IW   [kworker/0:2]
+   51 root         0 IW<  [kworker/0:1H]
+   70 root         0 SWN  [jffs2_gcd_mtd4]
+   94 root      1100 S    /sbin/syslogd -n -m 0
+   95 root      1100 S    /sbin/klogd -n
+  143 root         0 SW   [RTW_CMD_THREAD]
+  178 root       812 S    /usr/sbin/dropbear -F -P /var/run/dropbear.1.pid
+  205 nobody    1192 S    /usr/sbin/dnsmasq -C /etc/dnsmasq.conf
+  263 root      4128 S    /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/tmp/wp
+  274 root      2436 S    /usbproxy/depends/usbmuxd -p
+  279 root      1100 S    -/bin/sh
+  280 root      1724 S    /usbproxy/usb_daemon
+  282 root      6820 S    /usbproxy/proxyserver
+  391 root         0 IW   [kworker/0:3]
+  478 root         0 IW   [kworker/0:1]
+  542 root      1100 R    ps
+root@TinaLinux:/# echo "===0PORS ==="; netstat -tulnp 2>/dev/null || netstat -t
+uln 2>/|e<0xf7>/null
+=== PORTS ===
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign A<0xfc><0xc9><0x95><0xcd><0xcd><0x81>     State       PID/Prgram namecho "=<0xcf>= MTD_DEV ==="; cat /proc/mtd; ls -la /dev/ttyS* /dev/
+mtd* 2>/dev/null
+=== MTD_DEV ===
+dev:    size   erasesize  name
+mtd0: 000e0000 00001000 "u-boot"
+mtd1: 00020000 00001000 "dtb"
+mtd2: 00400000 00001000 "kernel"
+mtd3: 00700000 00001000 "rootfs"
+mtd4: 003ff000 00001000 "rootfs_data"
+mtd5: 00001000 00001000 "flag"
+crw-rw----    1 root     root       90,   0 Jan  1 00:00 <0x1b>[1;35m/dev/mtd0<0x1b>[0m
+crw-rw----    1 root     root       90,   1 Jan  1 00:00 <0x1b>[1;35m/dev/mtd0ro<0x1b>[0m
+crw-rw----    1 root     root       90,   2 Jan  1 00:00 <0x1b>[1;35m/dev/mtd1<0x1b>[0m
+crw-rw----    1 root     root       90,   3 Jan  1 00:00 <0x1b>[1;35m/dev/mtd1ro<0x1b>[0m
+crw-rw----    1 root     root       90,   4 Jan  1 00:00 <0x1b>[1;35m/dev/mtd2<0x1b>[0m
+crw-rw----    1 root     root       90,   5 Jan  1 00:00 <0x1b>[1;35m/dev/mtd2ro<0x1b>[0m
+crw-rw----    1 root     root       90,   6 Jan  1 00:00 <0x1b>[1;35m/dev/mtd3<0x1b>[0m
+crw-rw----    1 root     root       90,   7 Jan  1 00:00 <0x1b>[1;35m/dev/mtd3ro<0x1b>[0m
+crw-rw----    1 root     root       90,   8 Jan  1 00:00 <0x1b>[1;35m/dev/mtd4<0x1b>[0m
+crw-rw----    1 root     root       90,   9 Jan  1 00:00 <0x1b>[1;35m/dev/mtd4ro<0x1b>[0m
+crw-rw----    1 root     root       90,  10 Jan  1 00:00 <0x1b>[1;35m/dev/mtd5<0x1b>[0m
+crw-rw----    1 root     root       90,  11 Jan  1 00:00 <0x1b>[1;35m/dev/mtd5ro<0x1b>[0m
+brw-rw----    1 root     root       31,   0 Jan  1 00:00 <0x1b>[1;35m/dev/mtdblock0<0x1b>[0m
+brw-rw----    1 root     root       31,   1 Jan  1 00:00 <0x1b>[1;35m/dev/mtdblock1<0x1b>[0m
+brw-rw----    1 root     root       31,   2 Jan  1 00:00 <0x1b>[1;35m/dev/mtdblock2<0x1b>[0m
+brw-rw----    1 root     root       31,   3 Jan  1 00:00 <0x1b>[1;35m/dev/mtdblock3<0x1b>[0m
+brw-rw----    1 root     root       31,   4 Jan  1 00:00 <0x1b>[1;35m/dev/mtdblock4<0x1b>[0m
+brw-rw----    1 root     root       31,   5 Jan  1 00:00 <0x1b>[1;35m/dev/mtdblock5<0x1b>[0m
+crw-rw----    1 root     root        4,  64 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS0<0x1b>[0m
+crw-rw----    1 root     root        4,  65 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS1<0x1b>[0m
+crw-rw----    1 root     root        4,  66 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS2<0x1b>[0m
+crw-rw----    1 root     root        4,  67 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS3<0x1b>[0m
+crw-rw----    1 root     root        4,  68 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS4<0x1b>[0m
+crw-rw----    1 root     root        4,  69 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS5<0x1b>[0m
+crw-rw----    1 root     root        4,  70 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS6<0x1b>[0m
+crw-rw----    1 root     root        4,  71 Jan  1 00:00 <0x1b>[1;35m/dev/ttyS7<0x1b>[0m
+root@TinaLinux:/# echo "=== TOP_DIRS ==="; ls -la / /etc /etc/init>d /root<0xa0>/usr/
+bin 2>/dev/null
+=== TOP_DIRS ===
+/:
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 <0x1b>[1;34m..<0x1b>[0m
+drwxr-xr-x    2 root     root           772 Apr 11  2023 <0x1b>[1;34mbin<0x1b>[0m
+drwxr-xr-x    6 root     root         12700 Jan  1 00:13 <0x1b>[1;34mdev<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34metc<0x1b>[0m
+drwxrwxr-x   <0xc6>b<0x93><0xbd><0xbd><0xd1>     root           432 Apr 11  2023 <0x1b>[1;34ml<0x89>m[0<0xfd>
+drwxr-xr-x    6 root h  <0xf8><0xff>><0xff><0x02><0x02><0x02>b<0x12><0xb2><0xf2><0x82><0x92><0x9a><0x02><0x1b>[1;34mmnt<0x1b>[0m
+drwxr-xr-x    5 root  <0xf8>'<0x93><0xbd><0xbd><0xd1><0xfd>
+ <0x02>2<      <0x02>R<0x85><0xb9>  1 00:00 <0x1b>[1;34mo<0xf6>Y<0xb1><0x85><0xe5>m[0m
+dr-xr-xr-x   52 root     root             0 Jan  1 00:00!<0x1b>[1;<0x13>S<0x0b><0xc9><0xbd><0x8f><0x1b>[0m
+-rwx<0xae><0x17><0xc9><0xad>x.   1 root(   <0x92><0xbd><0xbd><0xd1>          9919 Apr 11  2023 <0x1b>[1;32mpseudo_init<0x1b>[0m
+lrwxrwxrwx    1 root     root   <0x02><0x02><0x02><0x02><0x02>B<0xfe>N<0x1b>[1;34msys<0x1b>[0m
+drwxrwxrwt    7 root     root           160 Jan  1 00:00 <0x1b>[1;34mtmp<0x1b>[0m
+drwxrwxr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34musbproxy<0x1b>[0m
+drwxr-xr-x    6 root     root            74 Apr 11  2023 <0x1b>[1;34musr<0x1b>[0m
+lrwxrwxrwx    1 root     root             4 Apr 11  2023 <0x1b>[1;36mvar<0x1b>[0m -> <0x1b>[1;34m/tmp<0x1b>[0m
+drwxr-xr-x    2 root     root             3 Apr 11  2023 <0x1b>[1;34mwww<0x1b>[0m
+
+/etc:
+drwxr-xr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 <0x1b>[1;34m..<0x1b>[0m
+-rw-r--r--    1 root     root           348 Jan  1 00:09 <0x1b>[0;0maddr.conf<0x1b>[0m
+-rw-rw-r--    1 root     root           351 Apr 11  2023 <0x1b>[0;0mbanner<0x1b>[0m
+-rw-rw-r--    1 root     root           408 Apr 11  2023 <0x1b>[0;0mbanner.failsafe<0x1b>[0m
+drwxr-xr-x    2 root     root            43 Apr 11  2023 <0x1b>[1;34mconfig<0x1b>[0m
+drwxr-xr-x    2 root     root             3 Apr 11  2023 <0x1b>[1;34mcrontabs<0x1b>[0m
+-rw-rw-r--    1 root     root           129 Apr 11  2023 <0x1b>[0;0mdevice_info<0x1b>[0m
+-rw-r--r--    1 root     root          1701 Apr 11  2023 <0x1b>[0;0mdnsmasq.conf<0x1b>[0m
+drwxr-xr-x    2 root     root            44 Apr 11  2023 <0x1b>[1;34mdropbear<0x1b>[0m
+-rw-rw-r--    1 root     root           165 Apr 11  2023 <0x1b>[0;0mfstab<0x1b>[0m
+-rw-rw-r--    1 root     root           123 Apr 11  2023 <0x1b>[0;0mgroup<0x1b>[0m
+-rw-rw-r--    1 root     root          1853 Apr 11  2023 <0x1b>[0;0mhostapd-wlan.conf<0x1b>[0m
+-rw-rw-r--    1 root     root            39 Apr 11  2023 <0x1b>[0;0mhosts<0x1b>[0m
+drwxrwxr-x    7 root     root            76 Apr 11  2023 <0x1b>[1;34mhotplug.d<0x1b>[0m
+drwxrwxr-x    2 root     root           212 Apr 11  2023 <0x1b>[1;34minit.d<0x1b>[0m
+-rw-rw-r--    1 root     root           227 Apr 11  2023 <0x1b>[0;0minittab<0x1b>[0m
+-rw-rw-r--    1 root     root           363 Apr 11  2023 <0x1b>[0;0mmdev.conf<0x1b>[0m
+-rw-rw-r--    1 root     root           269 Apr 11  2023 <0x1b>[0;0mmesh-wlan.conf<0x1b>[0m
+lrwxrwxrwx    1 root     root            12 Apr 11  2023 <0x1b>[1;36mmtab<0x1b>[0m -> <0x1b>[0;0m/proc/mounts<0x1b>[0m
+-rw-rw-r--    1 root     root           231 Apr 11  2023 <0x1b>[0;0mopenwrt_release<0x1b>[0m
+-rw-rw-r--    1 root     root             6 Apr 11  2023 <0x1b>[0;0mopenwrt_version<0x1b>[0m
+drwxr-xr-x    3 root     root            73 Apr 11  2023 <0x1b>[1;34mopkg<0x1b>[0m
+-rw-r--r--    1 root     root            85 Apr 11  2023 <0x1b>[0;0mopkg.conf<0x1b>[0m
+-rw-rw-r--    1 root     root           190 Apr 11  2023 <0x1b>[0;0mpasswd<0x1b>[0m
+-rw-rw-r--    1 root     root           873 Apr 11  2023 <0x1b>[0;0mprofile<0x1b>[0m
+-rwxrwxr-x    1 root     root          2468 Apr 11  2023 <0x1b>[1;32mrc.common<0x1b>[0m
+drwxr-xr-x    2 root     root           186 Apr 11  2023 <0x1b>[1;34mrc.d<0x1b>[0m
+-rw-rw-r--    1 root     root         16780 Apr 11  2023 <0x1b>[0;0mser2net.conf<0x1b>[0m
+-rw-rw-r--    1 root     root           115 Apr 11  2023 <0x1b>[0;0mshadow<0x1b>[0m
+-rw-rw-r--    1 root     root             9 Apr 11  2023 <0x1b>[0;0mshells<0x1b>[0m
+drwxr-xr-x    2 root     root            39 Apr 11  2023 <0x1b>[1;34muci-defaults<0x1b>[0m
+-rw-rw-r--    1 root     root          4137 Apr 11  2023 <0x1b>[0;0mudhcpd.conf<0x1b>[0m
+-rw-rw-r--    1 root     root          1667 Apr 11  2023 <0x1b>[0;0mwpa-wlan.conf<0x1b>[0m
+
+/etc/init.d:
+drwxrwxr-x    2 root     root           212 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+-rwxr-xr-x    1 root     root           745 Apr 11  2023 <0x1b>[1;32mcron<0x1b>[0m
+-rwxr-xr-x    1 root     root           566 Apr 11  2023 <0x1b>[1;32mdnsmasq<0x1b>[0m
+-rwxr-xr-x    1 root     root          4122 Apr 11  2023 <0x1b>[1;32mdropbear<0x1b>[0m
+-rw-rw-r--    1 root     root             0 Apr 11  2023 <0x1b>[0;0mload_script.conf<0x1b>[0m
+-rwxr-xr-x    1 root     root          2347 Apr 11  2023 <0x1b>[1;32mlog<0x1b>[0m
+-rwxrwxr-x    1 root     root          2763 Apr 11  2023 <0x1b>[1;32mnetwork<0x1b>[0m
+-rwxr-xr-x    1 root     root           878 Apr 11  2023 <0x1b>[1;32mntpd<0x1b>[0m
+-rw-r--r--    1 root     root         14796 Apr 11  2023 <0x1b>[0;0mrc.final<0x1b>[0m
+-rw-rw-r--    1 root     root           385 Apr 11  2023 <0x1b>[0;0mrc.log<0x1b>[0m
+-rw-rw-r--    1 root     root          1318 Apr 11  2023 <0x1b>[0;0mrc.modules<0x1b>[0m
+-rw-rw-r--    1 root     root            41 Apr 11  2023 <0x1b>[0;0mrc.preboot<0x1b>[0m
+-rwxrwxr-x    1 root     root          2626 Apr 11  2023 <0x1b>[1;32mrcS<0x1b>[0m
+-rwxr-xr-x    1 root     root          2167 Apr 11  2023 <0x1b>[1;32msysntpd<0x1b>[0m
+
+/root:
+drwxr-xr-x    2 root     root             3 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 <0x1b>[1;34m..<0x1b>[0m
+
+/usr/bin:
+drwxr-xr-x    2 root     root           905 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    6 root     root            74 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36m[<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36m[[<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxr-xr-x    1 root     root         46492 Apr 11  2023 <0x1b>[1;32malsamixer<0x1b>[0m
+-rwxr-xr-x    1 root     root          9700 Apr 11  2023 <0x1b>[1;32malsaucm<0x1b>[0m
+-rwxr-xr-x    1 root     root         38196 Apr 11  2023 <0x1b>[1;32mamixer<0x1b>[0m
+-rwxr-xr-x    1 root     root         50460 Apr 11  2023 <0x1b>[1;32maplay<0x1b>[0m
+-rwxr-xr-x    1 root     root         50460 Apr 11  2023 <0x1b>[1;32marecord<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mawk<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mbasename<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mbunzip2<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mbzcat<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mclear<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mcmp<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mcrontab<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mcut<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            16 Apr 11  2023 <0x1b>[1;36mdbclient<0x1b>[0m -> <0x1b>[1;32m../sbin/dropbear<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mdiff<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mdirname<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            16 Apr 11  2023 <0x1b>[1;36mdropbearkey<0x1b>[0m -> <0x1b>[1;32m../sbin/dropbear<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mdu<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36menv<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mexpr<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mfind<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mflock<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mfree<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxr-xr-x    1 root     root        246924 Apr 11  2023 <0x1b>[1;32mgdbserver<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mhead<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mhexdump<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxrwxr-x    1 root     root          1138 Apr 11  2023 <0x1b>[1;32mhotplug.sh<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mid<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxr-xr-x    1 root     root         13556 Apr 11  2023 <0x1b>[1;32miwinfo<0x1b>[0m
+-rwxr-xr-x    1 root     root          9356 Apr 11  2023 <0x1b>[1;32mjshn<0x1b>[0m
+-rwxr-xr-x    1 root     root         17740 Apr 11  2023 <0x1b>[1;32mjsonfilter<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mkillall<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mldd<0x1b>[0m -> <0x1b>[1;32m../../lib/libc.so<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mless<0x1b>[0m -> <0x1b>[1;32m../../<0xf2>in/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mlogger<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mlsusb<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mmd5sum<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mmkfifo<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxrwxr-x    1 root     root          1279 Apr 11  2023 <0x1b>[1;32mmonitor-selfboot.sh<0x1b>[0m
+lrwxrwx<0xf2><0xfc>           17 Apr 11  2023<0xe0><0xda><0x9a><0xb2>j<0xc1><0x9d><0xc9><0x95><0xc1>m[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mprintf<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mreadlink<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mreset<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            16 Apr 11  2023 <0x1b>[1;36mscp<0x1b>[0m -> <0x1b>[1;32m../sbin/dropbear<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mseq<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36msha256sum<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36msort<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            16 Apr 11  2023 <0x1b>[1;36mssh<0x1b>[0m -> <0x1b>[1;32m../sbin/dropbear<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mstrings<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mtail<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mtee<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mtest<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mtime<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mtop<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mtr<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36muniq<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36muptime<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mwc<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mwget<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mwhich<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mxargs<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36myes<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+root@TinaLinux:/# echo "=== RC_SCRIPTS ==="; for f in /etc/inittab /etc/init.d/r
+cS /etc/rc.final /etc/rc.local /etc/rc.preboot /etc/rc.modules; do [ -f "$f" ] &
+& echo "--- $f ---" && cat "$f"; done
+=== RC_SCRIPTS ===
+--- /etc/inittab ---
+null:<0xa7><0xe5><0xcd><0xa5><0xb9><0xa5><0xd1>:<0xff>i<0xeb><0xa9><0xeb><0xd5><0xb9><0xd1> -o remount,rw /
+null::sysinit:/bin/mkdir -p /dev/pts
+null::sysinit:/bin/mount -a
+::sysinit:/etc/init.d/rcS boot
+/dev/console::respawn:-/bin/sh
+::ctrlaltdel:/sbin/reboot
+null::shutdown:/bin/umount -a -r
+--- /etc/init.d/rcS ---
+#!/bin/sh
+
+#mkfs_jffs&)	<0xe2>"<0x95><0xd9><0xa5><0x8d><0x95><0x81>} /dev/by-name>
+mkfs_jffs2() {
+	! [ -x /usr/sbin/mkfs.jffs2 ] \
+		&& ! [ -x /sbin/mkfs.jffs2 ] \
+		&& echo "Not Found /usr/sbin/mkfs.jffs2 or /sbin/mkfs.jffs2" \
+		&& return 1
+
+	# format to jffs2
+	local erase_block=$(/bin/cat /proc/mtd \
+		| /bin/grep "$(basename $1)" \
+		| /usr/bin/awk '{print $3}')
+	/bin/mkdir -p /tmp/jffs2.dir/tmp
+	mkfs.jffs2 -p -e 0x${erase_block} -d /tmp/jffs2.dir \
+		-o /tmp/jffs2.img >/dev/null || return 1
+	/bin/dd if=/tmp/jffs2.img of=$1 || return 1
+	/bin/rm -rf /tmp/jffs2.img /tmp/jffs2.dir
+	return 0
+}
+
+rc_preboot()
+{
+	[ -f /etc/init.d/rc.preboot ] \
+		&& source /etc/init.d/rc.preboot
+}
+
+rc_init()
+{
+	## set loglevel
+	local level=$(sed 's#.*loglevel=\([0-8]\).*#\1#' /proc/cmdline)
+	[ -n "${level}" ] && echo ${level} > /proc/sys/kernel/printk
+
+	# hostname
+	[ -z "$HOSTNAME" -o "$HOSTNAME" == "(none)" ] && HOSTNAME=TinaLinux
+	/bin/hostname $HOSTNAME
+	ifconfig lo up
+}
+
+rc_log()
+{
+	[ -f /etc/init.d/rc.log ] \
+		&& source /etc/init.d/rc.log
+}
+
+rc_mount_filesystem()
+{
+	local fs_src="$1"
+	local fs_mntpt="$2"
+	# mount filesystem
+	if [ -e "$fs_src" -a -d "$fs_mntpt" ]; then
+		[ -L "$fs_src" ] && fs_dev=$(readlink "$fs_src")
+		case "$fs_dev" in
+			/dev/mtdblock*)
+				mount -t jffs2 "$fs_src" "$fs_mntpt" 2>/dev/null
+				if [ "$?" -ne "0" ]; then
+					mkfs_jffs2 "$fs_src"
+					mount -t jffs2 "$fs_src" "$fs_mntpt" 2>/dev/null
+				fi
+				;;
+			*)
+				/usr/sbin/fsck.ext4 -y "$fs_src" &>/dev/null
+				mount -t ext4 "$fs_src" "$fs_mntpt" 2>/dev/null
+				if [ "$?" -ne "0" ]; then
+					mkfs.ext4 -m 0 "$fs_src" >/dev/null
+					mount -t ext4 "$fs_src" "$fs_mntpt" 2>/dev/null
+				fi
+				;;
+		esac
+
+		# restore /mnt file contexts
+		if [ -f /sbin/restorecon ]; then
+			/sbin/restorecon -R /mnt
+		fi
+	fi
+}
+
+rc_mount()
+{
+	rc_mount_filesystem "/dev/by-name/UDISK" "/mnt/UDISK"
+# 	rc_mount_filesystem "/dev/by-name/user-res" "/mnt/user"
+
+	# enable hotplug
+	echo /sbin/mdev > /proc/sys/kernel/hotplug
+	/sbin/mdev -s
+}
+
+rc_load_modules()
+{
+	[ -f /etc/init.d/rc.modules ] \
+		&& source /etc/init.d/rc.modules
+}
+
+rc_load_script()
+{
+	[ -f /etc/init.d/load_script.conf ] && \
+	for script in $(awk '{print}' /etc/init.d/load_script.conf); do
+		[ -f "/etc/init.d/$script" ] || continue
+		grep '#!/bin/sh /etc/rc.common' /etc/init.d/$script >/dev/null || continue;
+		/etc/init.d/$script "boot" >/dev/null &
+	done
+
+}
+
+rc_ota()
+{
+	[ -f /sbin/aw_upgrade_log.sh ] && /sbin/aw_upgrade_log.sh &
+}
+
+rc_final()
+{
+	[ -f /etc/init.d/rc.final ] \
+		&& source /etc/init.d/rc.final
+}
+
+rc_preboot
+rc_init
+rc_log
+rc_mount
+rc_load_modules
+rc_load_script
+rc_final
+#the ota should be last
+rc_ota
+
+root@TinaLinux:/# echo "=== GREP_ETC ==="; grep -rn "dataProxy\|datalink\|wpa_su
+pplicant\|rc\.final\|dropbear\|dnsmasq" /etc 2>/dev/null | head -n 80
+=== GREP_ETC ===
+/etc/config/dhcp:1:config dnsmasq
+/etc/config/dropbear:1:config dropbear
+/etc/dnsmasq.conf:1:# Change the following lines if you want dnsmasq to serve SRV
+/etc/dnsmasq.conf:18:# The following line shows how to make dnsmasq serve an arbitrary PTR
+/etc/dnsmasq.conf:23:# Change the following lines to enable dnsmasq to serve TXT records.
+/etc/dnsmasq.conf:38:resolv-file=/etc/resolv.dnsmasq.conf
+/etc/hotplug.d/ntp/25-dnsmasqsec:5:TIMEVALIDFILE="/var/state/dnsmasqsec"
+/etc/hotplug.d/ntp/25-dnsmasqsec:11:	/etc/init.d/dnsmasq enabled && {
+/etc/hotplug.d/ntp/25-dnsmasqsec:12:		procd_send_signal dnsmasq
+/etc/init.d/dnsmasq:8:PROG=/usr/sbin/dnsmasq
+/etc/init.d/dnsmasq:9:CONFIGFILE="/etc/dnsmasq.conf"
+/etc/init.d/dnsmasq:14:	mkdir -p /var/run/dk<0xb5><0x85><0xcd><0xc5>/
+/etc/init.d/dnsmasq:15:	touch /var/lib/misc/dnsmasq.leases
+/etc/init.d/dnsmasq:16:	touch /var/run/dnsmasq/dnsmasq.conf
+/etc/init.d/dnsmasq:24:            killall -q -KILL dnsmasq
+/etc/init.d/dropbear:9:PROG=/usr/sbin/dropbear
+/etc/init.d/dropbear:10:NAME=dropbear
+/etc/init.d/dropbear:30:validate_section_dropbear()
+/etc/init.d/dropbear:32:	uci_validate_section dropbear dropbear "${1}" \
+/etc/init.d/dropbear:47:dropbear_instance()
+/etc/init.d/dropbear:54:	validate_section_dropbear "${1}" || {
+/etc/init.d/dropbear:81:	[ "${mdns}" -ne 0 ] && procd_add_mdns "ssh" "tcp" "$Port" "daemon=dropbear"
+/etc/init.d/dropbear:90:		key=dropbear/dropbear_${keytype}_host_key
+/etc/init.d/dropbear:93:			mkdir -p /tmp/dropbear
+/etc/init.d/dropbear:94:			[ -x /usr/bin/dropbearkey ] && {
+/etc/init.d/dropbear:95:				/usr/bin/dropbearkey -t $keytype -f /tmp/$key 2>&- >&- && exec /etc/rc.common "$initscript" start
+/etc/init.d/dropbear:102:	mkdir -p /etc/dropbear
+/etc/init.d/dropbear:103:	mv /tmp/dropbear/dropbear_* /etc/dropbear/
+/etc/init.d/dropbear:105:	chown root /etc/dropbear
+/etc/init.d/dropbear:106:	chmod 0700 /etc/dropbear
+/etc/init.d/dropbear:111:	[ -s /etc/dropbear/dropbear_rsa_host_key ] || keygen
+/etc/init.d/dropbear:117:	config_foreach dropbear_instance dropbear
+/etc/init.d/dropbear:122:	procd_add_reload_trigger "dropbear"
+/etc/init.d/dropbear:123:	procd_add_validation validate_section_dropbear
+/etc/init.d/rc.final:3:echo "--- run rc.final ---"
+/etc/init.d/rc.final:184:	if [ -x /usr/sbin/wpa_supplicant ]; then
+/etc/init.d/rc.final:210:			/usr/sbin/wpa_supplicant -Dnl80211 -iwlan${index} -c/tmp/wpa-wlan${index}.conf -bbr0 &
+/etc/init.d/rc.final:224:	if [ -x /usr/sbin/wpa_supplicant ]; then
+/etc/init.d/rc.final:277:			/usr/sbin/wpa_supplicant -Dnl80211 -iwlan${index} -c/tmp/mesh-wlan${index}.conf -bbr0 &
+/etc/init.d/rc.final:400:start_datalink()
+/etc/init.d/rc.final:403:	[ -x /usr/sbin/datalink ] && {
+/etc/init.d/rc.final:404:		/usr/sbin/datalink -u 1 -S ${src_addr} -D ${dst_addr} >/dev/null 2>&1 &
+/etc/init.d/rc.final:433:start_dataProxy()
+/etc/init.d/rc.final:452:echo "start dnsmasq service ---"
+/etc/init.d/rc.final:453:/etc/init.d/dnsmasq start
+/etc/init.d/rc.final:455:echo "start dropbear service ---"
+/etc/init.d/rc.final:456:/etc/init.d/dropbear start
+/etc/init.d/rc.final:462:echo "start datalink ---"
+/etc/init.d/rc.final:463:start_datalink
+/etc/init.d/rc.final:468:echo "start_dataProxy ---"
+/etc/init.d/rc.final:469:start_dataProxy
+/etc/init.d/rc.log:18:	touch /var/lib/misc/dnsmasq.leases
+/etc/init.d/rc.log:21:mkdir -p /var/run/dnsmasq
+/etc/init.d/rc.log:22:if [ -d /var/run/dnsmasq ]
+/etc/init.d/rc.log:24:	touch /var/run/dnsmasq/dnsmasq.conf
+/etc/init.d/rcS:112:	[ -f /etc/init.d/rc.final ] \
+/etc/init.d/rcS:113:		&& source /etc/init.d/rc.final
+/etc/mesh-wlan.conf:1:ctrl_interface=/var/run/wpa_supplicant
+/etc/rc.d/K50dropbear:9:PROG=/usr/sbin/dropbear
+/etc/rc.d/K50dropbear:10:NAME=dropbear
+/etc/rc.d/K50dropbear:30:validate_section_dropbear()
+/etc/rc.d/K50dropbear:32:	uci_validate_section dropbear dropbear "${1}" \
+/etc/rc.d/K50dropbear:47:dropbear_instance()
+/etc/rc.d/K50dropbear:54:	validate_section_dropbear "${1}" || {
+/etc/rc.d/K50dropbear:81:	[ "${mdns}" -ne 0 ] && procd_add_mdns "ssh" "tcp" "$Port" "daemon=dropbear"
+/etc/rc.d/K50dropbear:90:		key=dropbear/dropbear_${keytype}_host_key
+/etc/rc.d/K50dropbear:93:			mkdir -p /tmp/dropbear
+/etc/rc.d/K50dropbear:94:			[ -x /usr/bin/dropbearkey ] && {
+/etc/rc.d/K50dropbear:95:				/usr/bin/dropbearkey -t $keytype -f /tmp/$key 2>&- >&- && exec /etc/rc.common "$initscript" start
+/etc/rc.d/K50dropbear:102:	mkdir -p /etc/dropbear
+/etc/rc.d/K50dropbear:103:	mv /tmp/dropbear/dropbear_* /etc/dropbear/
+/etc/rc.d/K50dropbear:105:	chown root /etc/dropbear
+/etc/rc.d/K50dropbear:106:	chmod 0700 /etc/dropbear
+/etc/rc.d/K50dropbear:111:	[ -s /etc/dropbear/dropbear_rsa_host_key ] || keygen
+/etc/rc.d/K50dropbear:117:	config_foreach dropbear_instance dropbear
+/etc/rc.d/K50dropbear:122:	procd_add_reload_trigger "dropbear"
+/etc/rc.d/K50dropbear:123:	procd_add_validation validate_section_dropbear
+/etc/rc.d/K98dnsmasq:8:PROG=/usr/sbin/dnsmasq
+/etc/rc.d/K98dnsmasq:9:CONFIGFILE="/etc/dnsmasq.conf"
+/etc/rc.d/K98dnsmasq:14:	mkdir -p /var/run/dnsmasq/
+root@TinaLinux:/# echo "=== NET_CONF ==="; for f in /etc/dnsmasq.conf /etc/wpa_s
+upplicant.conf <0x9f>tmp/w<0xff><0xff><0xff><0xff>8nonwildcard	0
+	#list interface		br-lan
+	#list notinterface	lo
+	#list bogusnxdomain     '64.94.110.11'
+	option localservice	0  # disable to allow DNS requests from non-local subnets
+
+
+config dhcp wlan
+	option interface	wlan
+	option start 	100
+	option limit	150
+	option leasetime	12h
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_01.log

@@ -1,0 +1,75 @@
+wlan0: CTRL-EVENT-TERMINATING 
+es=0
+wlan0: CTRL-EVENT-TERMINATING 
+es=0
+wlan0: CTRL-EVENT-TERMINATING 
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> cat /tmp/go_wifi.log
+cat /tmp/go_wifi.log
+cat: can't open '/tmp/go_wifi.log': No such file or directory
+root@TinaLinux:/# 
+# >>> uptime; cat /sys/module/8812cu/parameters/rtw_nb_config /sys/class/gpio/gpio34/value 2>&1
+uptime; cat /sys/module/8812cu/parameters/rtw_nb_config /sys/c
+lass/gpio/gpio34/value 2>&1
+ 00:44:32 up 3 min,  load average: 0.22, 0.14, 0.06
+6
+1
+root@TinaLinux:/# 
+# >>> iwconfig wlan0; ifconfig wlan0
+iwconfig wlan0; ifconfig wlan0
+wlan0     unassociated  Nickname:"<WIFI@REALTEK>"
+          Mode:Managed  Frequency=2.412 GHz  Access Point: Not-Associated   
+          Sensitivity:0/0  
+          Retry:off   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+          Link Quality:0  Signal level:0  Noise level:0
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
+
+wlan0     Link encap:Ethernet  HWaddr 34:7D:E4:6E:C0:96  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+root@TinaLinux:/# 
+# >>> wpa_cli -i wlan0 status 2>&1
+wpa_cli -i wlan0 status 2>&1
+[CTRL_IFACE] wlan0: 'STATUS'
+wpa_state=SCANNING
+address=34:7d:e4:6e:c0:96
+uuid=b19c5d05-57b5-5a89-b610-be9a04ac7976
+root@TinaLinux:/# 
+# >>> dmesg | tail -n 20
+dmesg | tail -n 20
+[  171.900000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  171.900000] RTW: survey done event(0) band:0 for wlan0
+[  171.900000] RTW: rtw_indicate_scan_done(wlan0)
+[  176.910000] RTW: cfg80211_rtw_scan(wlan0)
+[  176.910000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  176.910000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+[  181.720000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  181.720000] RTW: survey done event(0) band:0 for wlan0
+[  181.720000] RTW: rtw_indicate_scan_done(wlan0)
+[  186.730000] RTW: cfg80211_rtw_scan(wlan0)
+[  186.730000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  186.730000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+[  191.540000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  191.540000] RTW: survey done event(0) band:0 for wlan0
+[  191.540000] RTW: rtw_indicate_scan_done(wlan0)
+[  196.440000] RTW: rtw_wx_get_rts, rts_thresh=2347
+[  196.440000] RTW: rtw_wx_get_frag, frag_len=2346
+[  196.550000] RTW: cfg80211_rtw_scan(wlan0)
+[  196.550000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  196.550000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+root@TinaLinux:/# 
+# >>> echo WIFI_DIAG2_DONE
+echo WIFI_DIAG2_DONE
+WIFI_DIAG2_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_wifi_diag2.log

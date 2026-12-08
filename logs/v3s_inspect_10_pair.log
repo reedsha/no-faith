@@ -1,0 +1,74 @@
+# Read-only TinaLinux V3s serial probe (iphone_pair_test)
+# Started: 2026-12-02T19:47:35
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 8.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> LD_LIBRARY_PATH=/usbproxy/depends /usbproxy/depends/usbmuxd -h 2>&1 | head -n 15
+LD_LIBRARY_PATH=/usbproxy/depends /usbproxy/depends/usbmuxd -h
+ 2>&1 | head -n 15
+Usage: usbmuxd [OPTIONS]
+
+Expose a socket to multiplex connections from and to iOS devices.
+
+OPTIONS:
+  -h, --help		Print this message.
+  -v, --verbose		Be verbose (use twice or more to increase).
+  -f, --foreground	Do not daemonize (implies one -v).
+  -U, --user USER	Change to this user after startup (needs USB privileges).
+  -n, --disable-hotplug	Disables automatic discovery of devices on hotplug.
+                       	Starting another instance will trigger discovery instead.
+  -z, --enable-exit	Enable "--exit" request from other instances and exit
+                   	automatically if no device is attached.
+  -p, --no-preflight	Disable lockdownd preflight on new device.
+  -u, --udev		Run in udev operation mode (implies -n and -z).
+root@TinaLinux:/# 
+# >>> killall usbmuxd 2>/dev/null; mkdir -p /var/lib/lockdown
+killall usbmuxd 2>/dev/null; mkdir -p /var/lib/lockdown
+root@TinaLinux:/# 
+# >>> LD_LIBRARY_PATH=/usbproxy/depends /usbproxy/depends/usbmuxd -v >/tmp/usbmuxd.log 2>&1 & sleep 2; tail -n 20 /tmp/usbmuxd.log
+LD_LIBRARY_PATH=/usbproxy/depends /usbproxy/depends/usbmuxd -v
+ >/tmp/usbmuxd.log 2>&1 & sleep 2; tail -n 20 /tmp/usbmuxd.log
+[5]+  Done                       /usbproxy/depends/usbmuxd -v 1>/tmp/usbmuxd.log 2>&1
+root@TinaLinux:/# 
+# >>> printf '#!/bin/sh\necho DHCP:$1 ip=$ip mask=$subnet gw=$router\n[ -n "$ip" ] && ifconfig $interface $ip netmask ${subnet:-255.255.255.240} up\n' > /tmp/dh.sh; chmod +x /tmp/dh.sh
+printf '#!/bin/sh\necho DHCP:$1 ip=$ip mask=$subnet gw=$router
+\n[ -n "$ip" ] && ifconfig $interface $ip netmask ${subnet:-255.255.255.240} up\
+n' > /tmp/dh.sh; chmod +x /tmp/dh.sh
+root@TinaLinux:/# 
+# >>> /sbin/udhcpc -i eth1 -n -q -t 2 -T 1 -s /tmp/dh.sh 2>&1
+/sbin/udhcpc -i eth1 -n -q -t 2 -T 1 -s /tmp/dh.sh 2>&1
+udhcpc: started, v1.27.2
+DHCP:deconfig ip= mask= gw=
+udhcpc: sending discover
+udhcpc: sending discover
+DHCP:leasefail ip= mask= gw=
+udhcpc: no lease, failing
+root@TinaLinux:/# 
+# >>> ifconfig eth1 | head -n 5; ping -c 2 -W 1 172.20.10.1; dmesg | grep -i ipheth | tail -n 8
+ifconfig eth1 | head -n 5; ping -c 2 -W 1 172.20.10.1; dmesg |
+ grep -i ipheth | tail -n 8
+eth1      Link encap:Ethernet  HWaddr 86:B1:E4:0F:7C:2A  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+PING 172.20.10.1 (172.20.10.1): 56 data bytes
+ping: sendto: Network unreachable
+[    0.930000] usbcore: registered new interface driver ipheth
+[  432.430000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet device attached
+[  438.400000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet now disconnected
+[  442.920000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet device attached
+[  793.470000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet now disconnected
+[ 1029.420000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet device attached
+root@TinaLinux:/# 
+# >>> ls -la /var/lib/lockdown; echo PAIR_TEST_DONE
+ls -la /var/lib/lockdown; echo PAIR_TEST_DONE
+drwxrwsr-x    2 root     root            60 Jan  1 00:17 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    4 root     root            80 Jan  1 00:00 <0x1b>[1;34m..<0x1b>[0m
+-rw-r--r--    1 root     root           266 Jan  1 00:17 <0x1b>[0;0mSystemConfiguration.plist<0x1b>[0m
+PAIR_TEST_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_10_pair.log

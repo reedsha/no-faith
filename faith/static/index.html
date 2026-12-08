@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171717" />
+  <meta name="description" content="Real local camera, media, and read-only flight telemetry for the C-Fly Faith Mini." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Faith Mini" />
+  <title>Faith Mini Local Console</title>
+  <link rel="manifest" href="/assets/manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230282c9'/%3E%3Cpath d='M15 19h34M19 15l-4 4 4 4m26-8 4 4-4 4M23 29h18l5 8-5 8H23l-5-8zM32 29v16' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("faith-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/assets/dashboard.css" />
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-drone" viewBox="0 0 24 24"><path d="M5 5 8 8m11-3-3 3M5 19l3-3m11 3-3-3M3 5h4m10 0h4M3 19h4m10 0h4M8 9h8l2 3-2 4H8l-2-4zM12 9v7M10 18h4"/></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><rect width="16" height="14" x="4" y="4" rx="2"/><path d="m4 14 4-4 4 4 3-3 5 5M15 8h.01"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15 15 9m-6-3 3-3 3 3-3 3zm6 12 3-3-3-3-3 3zM5 12l-2 2a4.24 4.24 0 0 0 6 6l2-2m2-8 2-2a4.24 4.24 0 0 1 6 6l-2 2" transform="translate(1 1) scale(.9)"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect width="16" height="12" x="2" y="6" rx="2"/><path d="M22 10v4M6 10v4m4-4v4m4-4v4"/></symbol>
+      <symbol id="i-storage" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.3 3.3-4.6 8m11.2-2.6h-9.2m4.6 12L12 12m-7.7 6.6 4.6-8M3.1 9.1h9.2M12 3l4.3 7.4M12 21l-4.3-7.4"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 10 6-3v10l-6-3M2 6h14v12H2z"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect width="12" height="12" x="6" y="6" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 8a7 7 0 0 1 11.5-2.6L20 8M4 16l2.4 2.6A7 7 0 0 0 17.9 16"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.1A9 9 0 1 1 10.9 3.1a7 7 0 0 0 10 10z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2m14.2 0a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4m8.4 0a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0zM12 9v4m0 4h.01"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 16H6L5 6m5 4v8m4-8v8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3m5 3v-7m5 7V9m5 11V4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Faith Mini flight deck home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-drone" /></svg></span>
+        <span class="brand-name">faith<span>mini</span><small>FLIGHT SYSTEMS</small></span>
+      </a>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">Workspace</p>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" href="#overview" data-nav-item>
+            <svg class="icon"><use href="#i-dashboard" /></svg><span>Overview</span>
+          </a>
+          <a class="nav-item" href="#media" data-nav-item>
+            <svg class="icon"><use href="#i-library" /></svg><span>Media library</span><span class="nav-count" id="navMediaCount" hidden>0</span>
+          </a>
+          <a class="nav-item" href="#flight" data-nav-item>
+            <svg class="icon"><use href="#i-radio" /></svg><span>Flight &amp; remote</span>
+          </a>
+          <a class="nav-item" href="#activity" data-nav-item>
+            <svg class="icon"><use href="#i-activity" /></svg><span>Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon"><svg class="icon"><use href="#i-shield" /></svg></span>
+          <div><strong>Local by design</strong><p>No account. No cloud.<br />Your footage stays yours.</p></div>
+        </div>
+        <div class="sidebar-connection">
+          <span class="status-dot pending" id="sideStatusDot"></span>
+          <div><strong>Camera link</strong><span id="sideStatus">Checking connection</span></div>
+          <span class="mode-label" id="sideMode">—</span>
+        </div>
+      </div>
+    </aside>
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Close navigation"></button>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <div class="breadcrumb"><span>Flight deck</span><svg class="icon"><use href="#i-chevron-right" /></svg><strong>Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-session"><svg class="icon"><use href="#i-lock" /></svg>Local session</span>
+          <span class="topbar-divider"></span>
+          <button class="icon-button" id="themeBtn" type="button" aria-label="Switch to light theme" title="Change theme">
+            <svg class="icon theme-icon theme-icon-sun"><use href="#i-sun" /></svg>
+            <svg class="icon theme-icon theme-icon-moon"><use href="#i-moon" /></svg>
+          </button>
+          <button class="button secondary refresh-button" id="refreshBtn" type="button">
+            <svg class="icon"><use href="#i-refresh" /></svg><span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-heading" id="overview">
+          <div>
+            <p class="eyebrow">C-FLY FAITH MINI</p>
+            <h1>Flight deck</h1>
+            <p class="page-description">Real camera video, onboard media, host recording, and read-only drone/remote telemetry.</p>
+          </div>
+          <div class="connection-badge pending" id="modeBadge" role="status">
+            <span class="status-dot pending" id="headerStatusDot"></span><span id="modeBadgeText">Connecting to camera</span>
+          </div>
+        </section>
+
+        <section class="app-error-banner" id="appErrorBanner" role="alert" hidden>
+          <svg class="icon"><use href="#i-alert" /></svg>
+          <div>
+            <strong id="appErrorTitle">Camera status unavailable</strong>
+            <p id="appErrorText"></p>
+            <small id="appErrorHint"></small>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Aircraft telemetry">
+          <article class="card metric-card">
+            <div class="metric-top"><span class="metric-icon sky"><svg class="icon"><use href="#i-signal" /></svg></span><span class="metric-tag" id="linkState">Checking</span></div>
+            <p class="metric-label">Aircraft link</p>
+            <div class="metric-value metric-host" id="stHost">—</div>
+            <p class="metric-caption" id="lastUpdated">Waiting for camera status</p>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top"><span class="metric-icon emerald"><svg class="icon"><use href="#i-radio" /></svg></span><span class="metric-tag" id="flightStateTag">WAITING</span></div>
+            <p class="metric-label">Flight controller</p>
+            <div class="metric-value" id="stFlight">No data</div>
+            <p class="metric-caption" id="stFlightCaption">Listening for real MAVLink heartbeat</p>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top"><span class="metric-icon violet"><svg class="icon"><use href="#i-storage" /></svg></span><span class="metric-tag" id="storageStateTag">CHECKING</span></div>
+            <p class="metric-label">microSD storage</p>
+            <div class="metric-value" id="stStorageFree">—</div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar sky-bg" id="storageBar"></div></div>
+            <p class="metric-caption" id="stStorageTotal">Waiting for real storage data</p>
+          </article>
+          <article class="card metric-card">
+            <div class="metric-top"><span class="metric-icon amber"><svg class="icon"><use href="#i-camera" /></svg></span><span class="metric-tag" id="cameraStateTag">—</span></div>
+            <p class="metric-label">Camera status</p>
+            <div class="metric-value" id="stCameraState">Standby</div>
+            <p class="metric-caption truncate" id="stModel">Waiting for camera status</p>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="card video-card" id="live-feed">
+            <header class="card-header">
+              <div><div class="card-title-row"><h2>Live view</h2><span class="small-badge" id="streamState">Idle</span></div><p>Direct feed from your aircraft</p></div>
+              <button class="icon-button" id="fullscreenBtn" type="button" aria-label="Toggle fullscreen video" title="Fullscreen">
+                <svg class="icon"><use href="#i-maximize" /></svg>
+              </button>
+            </header>
+            <div class="video-shell" id="videoShell">
+              <img id="videoStream" alt="Live video from the Faith Mini drone" hidden />
+              <div class="video-placeholder" id="videoPlaceholder">
+                <div class="viewfinder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <div class="placeholder-content">
+                  <span class="placeholder-drone"><svg class="icon"><use href="#i-drone" /></svg></span>
+                  <strong id="videoPlaceholderTitle">Live feed standing by</strong>
+                  <p id="videoPlaceholderText">Start the local preview when you’re ready.</p>
+                </div>
+              </div>
+              <div class="video-overlay top-overlay"><span>FAITH MINI <b>/</b> CAM 01</span><span class="video-format"><i></i> RTSP · H.264</span></div>
+              <div class="recording-overlay" id="recordingOverlay" hidden><span class="record-dot"></span><span id="recordingKind">REC</span><time id="recordTimerOverlay">00:00</time></div>
+              <div class="video-overlay bottom-overlay"><span><svg class="icon"><use href="#i-radio" /></svg><span id="streamOverlayState">PREVIEW OFFLINE</span></span><span>LOCAL NETWORK</span></div>
+            </div>
+            <footer class="video-footer">
+              <div class="stream-actions">
+                <button class="button primary" id="streamBtn" type="button"><svg class="icon"><use href="#i-play" /></svg><span>Start live preview</span></button>
+                <button class="button secondary" id="copyRtspBtn" type="button"><svg class="icon"><use href="#i-copy" /></svg><span>Copy RTSP</span></button>
+              </div>
+              <div class="local-recorder" id="localRecorder" hidden>
+                <div class="local-recorder-heading"><strong>Record on this host</strong><span id="localRecordState">Idle</span></div>
+                <p>Save the original H.264 stream to the computer running Faith App, then download it here.</p>
+                <div class="stream-actions">
+                  <button class="button secondary" id="localRecordStartBtn" type="button"><svg class="icon record-icon"><use href="#i-circle" /></svg><span>Start host recording</span></button>
+                  <button class="button danger" id="localRecordStopBtn" type="button" hidden><svg class="icon"><use href="#i-stop" /></svg><span>Stop &amp; finalize</span></button>
+                  <a class="button secondary" id="localRecordDownload" href="/api/local-record/download" download hidden><svg class="icon"><use href="#i-download" /></svg><span>Download recording</span></a>
+                </div>
+                <div class="local-record-meta" id="localRecordMeta" hidden></div>
+              </div>
+              <p><svg class="icon"><use href="#i-info" /></svg>Preview uses MJPEG over the verified UDP video route. Stop preview before starting a host recording on the current single-stream bridge.</p>
+            </footer>
+          </section>
+
+          <aside class="card control-card" aria-labelledby="camera-controls-title">
+            <header class="card-header">
+              <div><h2 id="camera-controls-title">Camera &amp; microSD</h2><p>Real resolution, session, and storage state</p></div>
+              <span class="control-indicator" id="controlIndicator" title="Camera connection"><svg class="icon"><use href="#i-aperture" /></svg></span>
+            </header>
+            <div class="control-body">
+              <div class="sd-notice" id="sdNotice"><svg class="icon"><use href="#i-info" /></svg><p>Checking for a microSD card…</p></div>
+              <div id="sdCaptureControls" hidden>
+                <div class="control-section">
+                  <p class="control-label">PHOTO</p>
+                  <button class="button primary capture-button" id="photoBtn" type="button" disabled>
+                    <svg class="icon"><use href="#i-aperture" /></svg><span>Take photo</span><span class="button-key">JPG</span>
+                  </button>
+                </div>
+                <div class="control-section">
+                  <div class="control-label-row"><p class="control-label">VIDEO TO MICROSD</p><span id="recordingMiniStatus">Ready</span></div>
+                  <div class="record-buttons">
+                    <button class="button secondary" id="recordStartBtn" type="button" disabled><svg class="icon record-icon"><use href="#i-circle" /></svg><span>Record</span></button>
+                    <button class="button danger" id="recordStopBtn" type="button" disabled><svg class="icon"><use href="#i-stop" /></svg><span>Stop</span></button>
+                  </div>
+                  <div class="recording-status" id="recordingStatus" hidden><span class="record-dot"></span><span>Recording to microSD</span><time id="recordTimer">00:00</time></div>
+                </div>
+              </div>
+              <div class="device-details">
+                <div><span>Aircraft</span><strong id="stModelSide">Faith Mini</strong></div>
+                <div><span>Control session</span><strong id="stToken">—</strong></div>
+                <div><span>Video mode</span><strong id="stResolution">—</strong></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="card flight-card" id="flight">
+          <header class="card-header">
+            <div><div class="card-title-row"><h2>Flight &amp; physical remote</h2><span class="small-badge" id="telemetryBadge">Listening</span></div><p>Actual MAVLink health and control-channel frames from the tty bridge</p></div>
+            <span class="read-only-badge"><svg class="icon"><use href="#i-lock" /></svg>Read-only</span>
+          </header>
+          <div class="flight-grid">
+            <div class="flight-panel">
+              <p class="control-label">FLIGHT CONTROLLER</p>
+              <div class="flight-primary" id="flightControllerIdentity">Waiting for heartbeat</div>
+              <div class="device-details flight-details">
+                <div><span>System</span><strong id="fcSystem">—</strong></div>
+                <div><span>Flight mode</span><strong id="fcMode">—</strong></div>
+                <div><span>Arm state</span><strong id="fcArmed">—</strong></div>
+                <div><span>Last heartbeat</span><strong id="fcHeartbeatAge">—</strong></div>
+              </div>
+            </div>
+            <div class="flight-panel">
+              <p class="control-label">PHYSICAL REMOTE CHANNELS</p>
+              <div class="remote-state" id="remoteState">Waiting for remote frames</div>
+              <div class="channel-list">
+                <div class="channel-row"><div><span>Stick · ch1</span><output id="ch1Value">—</output></div><div class="channel-track"><div class="channel-bar" id="ch1Bar"></div></div></div>
+                <div class="channel-row"><div><span>Stick · ch2</span><output id="ch2Value">—</output></div><div class="channel-track"><div class="channel-bar" id="ch2Bar"></div></div></div>
+                <div class="channel-row"><div><span>Gimbal wheel · ch9</span><output id="ch9Value">—</output></div><div class="channel-track"><div class="channel-bar" id="ch9Bar"></div></div></div>
+              </div>
+              <p class="channel-note" id="remoteAge">The app never sends stick or arming commands.</p>
+            </div>
+          </div>
+          <div class="flight-messages-wrap">
+            <p class="control-label">CONTROLLER MESSAGES</p>
+            <ul class="flight-messages" id="flightMessages"><li class="flight-message-empty">No messages received in this session.</li></ul>
+          </div>
+          <footer class="flight-footer" id="telemetryFooter">Listening on UDP 14550 (drone) and 14551 (remote). No data means the remote tty bridge is not forwarding packets.</footer>
+        </section>
+
+        <section class="card media-card" id="media">
+          <header class="card-header media-header">
+            <div><div class="card-title-row"><h2>Media library</h2><span class="small-badge" id="mediaCountBadge">0 items</span></div><p>Browse and download footage stored on your aircraft</p></div>
+            <button class="button secondary" id="mediaReloadBtn" type="button"><svg class="icon"><use href="#i-refresh" /></svg><span>Reload</span></button>
+          </header>
+          <div class="media-toolbar">
+            <div class="path-controls">
+              <button class="icon-button" id="parentBtn" type="button" aria-label="Open parent folder" title="Parent folder"><svg class="icon"><use href="#i-arrow-up" /></svg></button>
+              <div class="current-path"><svg class="icon"><use href="#i-folder" /></svg><code id="curPath">/SD/</code></div>
+              <div class="path-shortcuts" aria-label="Folder shortcuts"><button type="button" data-media-path="/SD/">SD</button><button type="button" data-media-path="/FL/">FL</button></div>
+            </div>
+            <label class="search-field"><svg class="icon"><use href="#i-search" /></svg><input id="mediaSearch" type="search" placeholder="Filter files…" autocomplete="off" aria-label="Filter media files" /></label>
+          </div>
+          <div class="table-scroll">
+            <table class="media-table">
+              <thead><tr><th>Name</th><th>Type</th><th>Size</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="mediaRows"><tr><td colspan="4"><div class="table-message"><span class="spinner"></span>Loading /SD/…</div></td></tr></tbody>
+            </table>
+          </div>
+          <footer class="media-footer"><span id="mediaSummary">Connecting to media server…</span><span><svg class="icon"><use href="#i-lock" /></svg>Direct local transfer</span></footer>
+        </section>
+
+        <div class="bottom-grid">
+          <section class="card activity-card" id="activity">
+            <header class="card-header"><div><h2>Recent activity</h2><p>Events from this browser session</p></div><button class="text-button" id="clearActivityBtn" type="button"><svg class="icon"><use href="#i-trash" /></svg>Clear</button></header>
+            <ol class="activity-list" id="activityList"></ol>
+            <p class="sr-only" id="actionLog" aria-live="polite">Ready.</p>
+          </section>
+
+          <section class="card connection-card">
+            <header class="card-header"><div><h2>Connection details</h2><p>Local aircraft endpoints</p></div><svg class="icon header-watermark"><use href="#i-link" /></svg></header>
+            <div class="connection-details">
+              <div><span>Control API</span><strong id="controlEndpoint">—</strong><span class="endpoint-state" id="apiEndpointState">Checking</span></div>
+              <div><span>Video stream</span><strong id="videoEndpoint">—</strong><span class="endpoint-state">RTSP</span></div>
+              <div><span>Media server</span><strong id="mediaEndpoint">—</strong><span class="endpoint-state">HTTP</span></div>
+            </div>
+            <div class="rtsp-field"><div><span>RTSP ADDRESS</span><code id="rtspUrl">rtsp://172.50.10.1:554/live</code></div><button class="icon-button" id="copyRtspSideBtn" type="button" aria-label="Copy RTSP address"><svg class="icon"><use href="#i-copy" /></svg></button></div>
+          </section>
+        </div>
+
+        <footer class="page-footer"><span>FAITH MINI <b>·</b> LOCAL FLIGHT SYSTEMS</span><span><svg class="icon"><use href="#i-shield" /></svg>Private by default. Connected directly to your drone.</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="settings-dialog media-dialog" id="mediaDialog" aria-labelledby="mediaPreviewTitle">
+    <div class="dialog-header"><div><span class="dialog-icon"><svg class="icon"><use href="#i-library" /></svg></span><div><h2 id="mediaPreviewTitle">Media preview</h2><p id="mediaPreviewPath">Direct from the aircraft</p></div></div><button class="icon-button" id="closeMediaBtn" type="button" aria-label="Close media preview"><svg class="icon"><use href="#i-x" /></svg></button></div>
+    <div class="dialog-body media-preview-body" id="mediaPreviewBody"></div>
+    <div class="dialog-footer"><span><svg class="icon"><use href="#i-info" /></svg>Preview is streamed directly from the drone; no cloud upload.</span><div><a class="button secondary" id="mediaPreviewDownload" href="#" download><svg class="icon"><use href="#i-download" /></svg>Download</a><button class="button primary" id="doneMediaBtn" type="button">Done</button></div></div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

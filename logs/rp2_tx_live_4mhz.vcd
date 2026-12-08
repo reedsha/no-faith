@@ -1,0 +1,12 @@
+$date Wed Dec  2 22:35:51 2026 $end
+$version libsigrok 0.5.2 $end
+$comment
+  Acquisition with 1/8 channels at 4 MHz
+$end
+$timescale 10 ns $end
+$scope module libsigrok $end
+$var wire 1 ! D1 $end
+$upscope $end
+$enddefinitions $end
+#0 1!
+#20518400

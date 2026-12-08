@@ -1,0 +1,63 @@
+# Read-only TinaLinux V3s serial probe (iphone_eth1_test)
+# Started: 2026-12-02T19:41:49
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 6.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> brctl delif br0 eth1 2>&1; ifconfig eth1 172.20.10.3 netmask 255.255.255.240 up
+brctl delif br0 eth1 2>&1; ifconfig eth1 172.20.10.3 netmask 2
+55.255.255.240 up
+root@TinaLinux:/# 
+# >>> ping -c 3 -W 1 172.20.10.1
+ping -c 3 -W 1 172.20.10.1
+PING 172.20.10.1 (172.20.10.1): 56 data bytes
+
+--- 172.20.10.1 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+root@TinaLinux:/# 
+# >>> cat /proc/net/arp; ifconfig eth1 | head -n 4; which udhcpc 2>&1
+cat /proc/net/arp; ifconfig eth1 | head -n 4; which udhcpc 2>&
+1
+IP address       HW type     Flags       HW address            Mask     Device
+172.20.10.1      0x1         0x0         00:00:00:00:00:00     *        eth1
+172.50.10.1      0x1         0x0         bc:fd:0c:95:76:26     *        br0
+eth1      Link encap:Ethernet  HWaddr 86:B1:E4:0F:7C:2A  
+          inet addr:172.20.10.3  Bcast:172.20.10.15  Mask:255.255.255.240
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+/sbin/udhcpc
+root@TinaLinux:/# 
+# >>> printf 'HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n<h1>Faith Mini Remote USB Link OK!</h1>' > /tmp/ok.http
+printf 'HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n<h1>
+Faith Mini Remote USB Link OK!</h1>' > /tmp/ok.http
+root@TinaLinux:/# 
+# >>> socat TCP-LISTEN:8888,bind=172.20.10.3,reuseaddr,fork SYSTEM:'cat /tmp/ok.http' </dev/null >/dev/null 2>&1 &
+socat TCP-LISTEN:8888,bind=172.20.10.3,reuseaddr,fork SYSTEM:'
+cat /tmp/ok.http' </dev/null >/dev/null 2>&1 &
+root@TinaLinux:/# 
+# >>> socat TCP-LISTEN:8080,bind=172.20.10.3,reuseaddr,fork TCP:172.50.10.1:80 </dev/null >/dev/null 2>&1 &
+socat TCP-LISTEN:8080,bind=172.20.10.3,reuseaddr,fork TCP:172.
+50.10.1:80 </dev/null >/dev/null 2>&1 &
+root@TinaLinux:/# 
+# >>> socat TCP-LISTEN:554,bind=172.20.10.3,reuseaddr,fork TCP:172.50.10.1:554 </dev/null >/dev/null 2>&1 &
+socat TCP-LISTEN:554,bind=172.20.10.3,reuseaddr,fork TCP:172.5
+0.10.1:554 </dev/null >/dev/null 2>&1 &
+root@TinaLinux:/# 
+# >>> socat TCP-LISTEN:7878,bind=172.20.10.3,reuseaddr,fork TCP:172.50.10.1:7878 </dev/null >/dev/null 2>&1 &
+socat TCP-LISTEN:7878,bind=172.20.10.3,reuseaddr,fork TCP:172.
+50.10.1:7878 </dev/null >/dev/null 2>&1 &
+root@TinaLinux:/# 
+# >>> netstat -tulnp | grep -E '8888|8080|554|7878'; echo ETH1_TEST_DONE
+netstat -tulnp | grep -E '8888|8080|554|7878'; echo ETH1_TEST_
+DONE
+tcp        0      0 172.20.10.3:8080        0.0.0.0:*               LISTEN      866/socat
+tcp        0      0 172.20.10.3:8888        0.0.0.0:*               LISTEN      865/socat
+tcp        0      0 172.20.10.3:7878        0.0.0.0:*               LISTEN      870/socat
+tcp        0      0 172.20.10.3:554         0.0.0.0:*               LISTEN      869/socat
+netstat: /proc/net/tcp6: No such file or directory
+netstat: /proc/net/udp6: No such file or directory
+ETH1_TEST_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_09_eth1.log

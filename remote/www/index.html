@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>Faith Mini — Remote Gateway</title>
+  <style>
+    :root {
+      --bg:#0b1220; --panel:#131d31; --panel2:#19253d; --border:#273654;
+      --text:#eef2ff; --muted:#9aa9c7; --accent:#38bdf8; --ok:#34d399;
+      --warn:#fbbf24; --bad:#f87171;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+    h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px}
+    .pills{display:flex;flex-wrap:wrap;gap:6px}
+    .pill{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+    .pill.ok{color:var(--ok);border-color:rgba(52,211,153,.45)}
+    .pill.warn{color:var(--warn);border-color:rgba(251,191,36,.45)}
+    .pill.bad{color:var(--bad);border-color:rgba(248,113,113,.45)}
+    main{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr}
+    @media(min-width:860px){main{grid-template-columns:1.4fr 1fr}}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .card h2{margin:0;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+    button,.btn{appearance:none;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    button.primary{background:#0284c7;border-color:#38bdf8}
+    button.danger{background:#991b1b;border-color:#f87171}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050810;border-radius:10px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+    canvas,video.live{width:100%;height:100%;object-fit:contain;display:block}
+    .hidden{display:none!important}
+    .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-size:13px;pointer-events:none}
+    .kv{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px}
+    .kv .k{color:var(--muted)}
+    .kv .v{font-weight:600;text-align:right}
+    .alerts{display:flex;flex-direction:column;gap:6px}
+    .alert{padding:8px 10px;border-radius:8px;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35);font-size:12px}
+    .chs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+    .ch{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:12px}
+    .bar-bg{height:5px;background:#0b1220;border-radius:3px;margin-top:4px;overflow:hidden}
+    .bar-fg{height:100%;background:var(--accent);width:50%}
+    .media-list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+    .media-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;font-size:13px}
+    .media-item .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .small{font-size:12px;color:var(--muted)}
+    .preview-box img,.preview-box video{max-width:100%;border-radius:8px;border:1px solid var(--border)}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Faith Mini — Direct Remote</h1>
+  <div class="pills">
+    <span id="camPill" class="pill">Camera: checking</span>
+    <span id="telemPill" class="pill">Telemetry: waiting</span>
+    <span id="vidPill" class="pill">Video: idle</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row">
+      <h2>Live H.264 Video</h2>
+      <div class="row">
+        <button id="btnStartVid" class="primary">Start Video</button>
+        <button id="btnStopVid" disabled>Stop</button>
+        <button id="btnRec" disabled>Record Clip</button>
+      </div>
+    </div>
+    <div class="video-wrap">
+      <canvas id="vidCanvas" width="1280" height="720"></canvas>
+      <video id="vidElem" class="live hidden" autoplay muted playsinline disableRemotePlayback></video>
+      <div id="vidOverlay" class="overlay">Tap Start Video to stream H.264 directly from the drone via the Remote.</div>
+    </div>
+    <div class="row small">
+      <span id="vidStats">Ready</span>
+      <span id="vidEngine">Direct link · No home router · Read-only telemetry</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>Status &amp; Telemetry</h2>
+      <button id="btnRefresh">Refresh Status</button>
+    </div>
+    <div class="kv">
+      <span class="k">Aircraft Link</span><span id="stDrone" class="v">--</span>
+      <span class="k">Video Resolution</span><span id="stRes" class="v">--</span>
+      <span class="k">microSD Card</span><span id="stSd" class="v">--</span>
+      <span class="k">Flight Controller</span><span id="stFc" class="v">Waiting</span>
+      <span class="k">Remote Sticks</span><span id="stRem" class="v">Waiting</span>
+    </div>
+    <div id="alerts" class="alerts"></div>
+    <h2>Remote Channels (Read-Only)</h2>
+    <div id="chs" class="chs"></div>
+    <div class="small">MicroSD photo/recording &amp; settings writes stay disabled until verified with a card.</div>
+  </section>
+
+  <section class="card" style="grid-column:1/-1">
+    <div class="row">
+      <h2>Drone Media (<span id="mediaPath">/SD/</span>)</h2>
+      <div class="row">
+        <button data-path="/SD/">/SD/</button>
+        <button data-path="/FL/">/FL/</button>
+        <button id="btnReloadMedia">Reload</button>
+      </div>
+    </div>
+    <div id="mediaList" class="media-list"></div>
+    <div id="previewBox" class="preview-box"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let curPath = "/SD/";
+let ws = null, sps = null, pps = null, gotKey = false, frames = 0;
+let decoder = null, cfgKey = "";
+let mse = null, mseSrcBuf = null, mseQueue = [], mseSeq = 1, msePts = 0, mseInitDone = false;
+let mediaRec = null, recChunks = [];
+
+function setPill(el, cls, txt) {
+  el.className = "pill " + (cls || "");
+  el.textContent = txt;
+}
+
+function bytesEq(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+async function fetchJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+
+async function refreshStatus() {
+  try {
+    const s = await fetchJson("/api/status");
+    setPill($("camPill"), "ok", "Camera: OK (tok " + s.token + ")");
+    $("stDrone").textContent = s.drone_ip;
+    $("stRes").textContent = (s.camera && s.camera.video_resolution) || "unavailable";
+    if (s.storage && s.storage.present === false) {
+      $("stSd").textContent = "No card";
+    } else if (s.storage && s.storage.total_kb > 0) {
+      $("stSd").textContent = Math.round(s.storage.free_kb / 1024) + " / " + Math.round(s.storage.total_kb / 1024) + " MB free";
+    } else {
+      $("stSd").textContent = "unavailable";
+    }
+  } catch (e) {
+    setPill($("camPill"), "bad", "Camera: offline");
+    $("stDrone").textContent = e.message;
+  }
+}
+
+async function refreshTelemetry() {
+  try {
+    const t = await fetchJson("/api/telemetry");
+    const cls = t.telemetry_status === "live" ? "ok" : (t.telemetry_status === "partial" ? "warn" : "");
+    setPill($("telemPill"), cls, "Telemetry: " + t.telemetry_status);
+    if (t.flight && t.flight.connected) {
+      $("stFc").textContent = (t.flight.autopilot_name || "FC") + (t.flight.armed ? " (ARMED)" : " (Disarmed)");
+    } else if (t.flight && t.flight.sysid) {
+      $("stFc").textContent = "Stale (" + (t.flight.age_seconds || 0).toFixed(1) + "s)";
+    } else {
+      $("stFc").textContent = "Waiting";
+    }
+    if (t.remote && t.remote.connected) {
+      $("stRem").textContent = "Live (ch9=" + t.remote.channels.ch9 + ")";
+    } else {
+      $("stRem").textContent = "Waiting";
+    }
+
+    const alerts = $("alerts");
+    alerts.innerHTML = "";
+    (t.messages || []).forEach(m => {
+      const div = document.createElement("div");
+      div.className = "alert";
+      div.textContent = `[${m.severity_name}] ${m.text} (×${m.count})`;
+      alerts.appendChild(div);
+    });
+
+    const chs = $("chs");
+    const map = (t.remote && t.remote.channels) || {};
+    const names = ["ch0","ch1","ch2","ch3","ch9","ch4","ch5","ch6"];
+    if (!chs.children.length) {
+      chs.innerHTML = names.map(k =>
+        `<div class="ch"><div class="row"><span>${k}</span><span id="val_${k}">--</span></div><div class="bar-bg"><div id="bar_${k}" class="bar-fg"></div></div></div>`
+      ).join("");
+    }
+    names.forEach(k => {
+      const v = map[k];
+      if (v !== undefined) {
+        $("val_" + k).textContent = v;
+        const pct = Math.max(0, Math.min(100, ((v - 1100) / 800) * 100));
+        $("bar_" + k).style.width = pct.toFixed(0) + "%";
+      }
+    });
+  } catch (e) {
+    setPill($("telemPill"), "bad", "Telemetry: error");
+  }
+}
+
+async function loadMedia(path) {
+  curPath = path || curPath;
+  $("mediaPath").textContent = curPath;
+  const list = $("mediaList");
+  list.innerHTML = "<div class='small'>Loading...</div>";
+  try {
+    const d = await fetchJson("/api/media?path=" + encodeURIComponent(curPath));
+    if (!d.entries || !d.entries.length) {
+      list.innerHTML = "<div class='small'>Folder is empty.</div>";
+      return;
+    }
+    list.innerHTML = "";
+    d.entries.forEach(e => {
+      const row = document.createElement("div");
+      row.className = "media-item";
+      const left = document.createElement("span");
+      left.className = "name";
+      left.textContent = (e.is_dir ? "📁 " : "📄 ") + e.name + (e.size_label ? ` (${e.size_label})` : "");
+      const right = document.createElement("div");
+      right.className = "row";
+      if (e.is_dir) {
+        const b = document.createElement("button");
+        b.textContent = "Open";
+        b.onclick = () => loadMedia(e.path);
+        right.appendChild(b);
+      } else {
+        const prev = document.createElement("button");
+        prev.textContent = "Preview";
+        prev.onclick = () => previewFile(e.path, e.name);
+        const dl = document.createElement("a");
+        dl.className = "btn";
+        dl.textContent = "Download";
+        dl.href = "/api/media/download?path=" + encodeURIComponent(e.path);
+        right.append(prev, dl);
+      }
+      row.append(left, right);
+      list.appendChild(row);
+    });
+  } catch (e) {
+    list.innerHTML = `<div class="alert">${e.message}</div>`;
+  }
+}
+
+function previewFile(path, name) {
+  const box = $("previewBox");
+  const u = "/api/media/content?path=" + encodeURIComponent(path);
+  const low = name.toLowerCase();
+  if (low.endsWith(".jpg") || low.endsWith(".jpeg") || low.endsWith(".png")) {
+    box.innerHTML = `<img src="${u}" alt="${name}">`;
+  } else if (low.endsWith(".mp4") || low.endsWith(".mov")) {
+    box.innerHTML = `<video src="${u}" controls playsinline></video>`;
+  } else {
+    box.innerHTML = `<div class="small">Inline preview not supported for ${name}; use Download.</div>`;
+  }
+}
+
+/* ---- H.264 Helpers + Minimal ISO-BMFF fMP4 Muxer for MSE ---- */
+function makeAvcC(s, p) {
+  const out = new Uint8Array(11 + s.length + p.length);
+  out[0] = 1; out[1] = s[1]; out[2] = s[2]; out[3] = s[3]; out[4] = 0xff; out[5] = 0xe1;
+  out[6] = (s.length >> 8) & 0xff; out[7] = s.length & 0xff;
+  out.set(s, 8);
+  const o = 8 + s.length;
+  out[o] = 1; out[o + 1] = (p.length >> 8) & 0xff; out[o + 2] = p.length & 0xff;
+  out.set(p, o + 3);
+  return out;
+}
+
+function toAvccPacket(nal) {
+  const buf = new Uint8Array(4 + nal.length);
+  buf[0] = (nal.length >>> 24) & 0xff;
+  buf[1] = (nal.length >>> 16) & 0xff;
+  buf[2] = (nal.length >>> 8) & 0xff;
+  buf[3] = nal.length & 0xff;
+  buf.set(nal, 4);
+  return buf;
+}
+
+function box(type, ...parts) {
+  let len = 8;
+  for (const p of parts) len += p.length;
+  const out = new Uint8Array(len);
+  out[0] = (len >>> 24) & 0xff; out[1] = (len >>> 16) & 0xff;
+  out[2] = (len >>> 8) & 0xff; out[3] = len & 0xff;
+  for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+  let off = 8;
+  for (const p of parts) { out.set(p, off); off += p.length; }
+  return out;
+}
+function u32(v) { return new Uint8Array([(v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff]); }
+function u16(v) { return new Uint8Array([(v >>> 8) & 0xff, v & 0xff]); }
+function zeros(n) { return new Uint8Array(n); }
+function ascii(s) { return new TextEncoder().encode(s); }
+
+function buildFmp4Init(s, p, w = 1280, h = 720) {
+  const ftyp = box("ftyp", ascii("isom"), u32(0x200), ascii("isomiso2avc1mp41"));
+  const mvhd = box("mvhd", zeros(12), u32(90000), u32(0), u32(0x00010000), u16(0x0100), zeros(10),
+    u32(0x00010000), zeros(12), u32(0x00010000), zeros(12), u32(0x40000000), zeros(24), u32(2));
+  const tkhd = box("tkhd", new Uint8Array([0,0,0,7]), zeros(8), u32(1), zeros(8), zeros(8), u16(0), u16(0),
+    zeros(4), u32(0x00010000), zeros(12), u32(0x00010000), zeros(12), u32(0x40000000), u32(w << 16), u32(h << 16));
+  const mdhd = box("mdhd", zeros(12), u32(90000), u32(0), u16(0x55c4), u16(0));
+  const hdlr = box("hdlr", zeros(8), ascii("vide"), zeros(12), ascii("VideoHandler\0"));
+  const vmhd = box("vmhd", new Uint8Array([0,0,0,1]), zeros(8));
+  const dref = box("dref", zeros(4), u32(1), box("url ", new Uint8Array([0,0,0,1])));
+  const dinf = box("dinf", dref);
+  const avcc = box("avcC", makeAvcC(s, p));
+  const avc1 = box("avc1", zeros(6), u16(1), zeros(16), u16(w), u16(h), u32(0x00480000), u32(0x00480000),
+    zeros(4), u16(1), zeros(32), u16(0x0018), u16(0xffff), avcc);
+  const stsd = box("stsd", zeros(4), u32(1), avc1);
+  const empty = zeros(8);
+  const stbl = box("stbl", stsd, box("stts", empty), box("stsc", empty), box("stsz", zeros(4), empty), box("stco", empty));
+  const minf = box("minf", vmhd, dinf, stbl);
+  const mdia = box("mdia", mdhd, hdlr, minf);
+  const trak = box("trak", tkhd, mdia);
+  const trex = box("trex", zeros(4), u32(1), u32(1), u32(4500), u32(0), u32(0));
+  const mvex = box("mvex", trex);
+  const moov = box("moov", mvhd, trak, mvex);
+  const init = new Uint8Array(ftyp.length + moov.length);
+  init.set(ftyp, 0); init.set(moov, ftyp.length);
+  return init;
+}
+
+function buildFmp4Fragment(avccPkt, isKey) {
+  const seq = mseSeq++;
+  const dts = msePts;
+  msePts += 4500;
+  const sflags = isKey ? 0x02000000 : 0x01010000;
+  const mfhd = box("mfhd", zeros(4), u32(seq));
+  const tfhd = box("tfhd", new Uint8Array([0, 2, 0, 0x20]), u32(1), u32(sflags));
+  const tfdt = box("tfdt", new Uint8Array([1, 0, 0, 0]), u32(Math.floor(dts / 4294967296)), u32(dts >>> 0));
+  /* Compute moof length first: 8 (moof) + mfhd + 8 (traf) + tfhd + tfdt + trun(28) */
+  const trunPlaceholder = box("trun", new Uint8Array([0, 0, 2, 5]), u32(1), u32(0), u32(sflags), u32(avccPkt.length));
+  const traf = box("traf", tfhd, tfdt, trunPlaceholder);
+  const moofSize = 8 + mfhd.length + traf.length;
+  const trun = box("trun", new Uint8Array([0, 0, 2, 5]), u32(1), u32(moofSize + 8), u32(sflags), u32(avccPkt.length));
+  const moof = box("moof", mfhd, box("traf", tfhd, tfdt, trun));
+  const mdat = box("mdat", avccPkt);
+  const frag = new Uint8Array(moof.length + mdat.length);
+  frag.set(moof, 0); frag.set(mdat, moof.length);
+  return frag;
+}
+
+function pickEngine() {
+  if (typeof VideoDecoder !== "undefined") return "webcodecs";
+  if (typeof ManagedMediaSource !== "undefined") return "managed-mse";
+  if (typeof MediaSource !== "undefined") return "mse";
+  return "none";
+}
+
+function pumpMse() {
+  if (!mseSrcBuf || mseSrcBuf.updating || !mseQueue.length) return;
+  try {
+    mseSrcBuf.appendBuffer(mseQueue.shift());
+  } catch (e) {
+    mseQueue = [];
+  }
+}
+
+function setupMse() {
+  if (!sps || !pps || mseInitDone) return;
+  const hex = b => b.toString(16).padStart(2, "0").toUpperCase();
+  const mime = `video/mp4; codecs="avc1.${hex(sps[1])}${hex(sps[2])}${hex(sps[3])}"`;
+  const MS = typeof ManagedMediaSource !== "undefined" ? ManagedMediaSource : MediaSource;
+  if (!MS.isTypeSupported(mime)) {
+    $("vidOverlay").textContent = "Browser MSE does not support " + mime;
+    setPill($("vidPill"), "bad", "Video: unsupported");
+    return;
+  }
+  mseInitDone = true;
+  mseSeq = 1; msePts = 0; mseQueue = [];
+  const v = $("vidElem");
+  $("vidCanvas").classList.add("hidden");
+  v.classList.remove("hidden");
+  mse = new MS();
+  v.src = URL.createObjectURL(mse);
+  mse.addEventListener("sourceopen", () => {
+    mseSrcBuf = mse.addSourceBuffer(mime);
+    mseSrcBuf.mode = "segments";
+    mseSrcBuf.addEventListener("updateend", () => {
+      if (v.buffered.length > 0) {
+        const end = v.buffered.end(v.buffered.length - 1);
+        if (end - v.currentTime > 0.6) v.currentTime = end - 0.05;
+      }
+      pumpMse();
+    });
+    mseQueue.push(buildFmp4Init(sps, pps));
+    pumpMse();
+    v.play().catch(() => {});
+  }, { once: true });
+}
+
+function configureDecoder() {
+  if (!sps || !pps) return;
+  const hex = b => b.toString(16).padStart(2, "0").toUpperCase();
+  const codec = `avc1.${hex(sps[1])}${hex(sps[2])}${hex(sps[3])}`;
+  const key = codec + ":" + sps.length + ":" + pps.length;
+  if (decoder && decoder.state === "configured" && cfgKey === key) return;
+  cfgKey = key;
+  if (decoder && decoder.state !== "closed") decoder.close();
+  gotKey = false;
+  $("vidElem").classList.add("hidden");
+  $("vidCanvas").classList.remove("hidden");
+  const ctx = $("vidCanvas").getContext("2d");
+  decoder = new VideoDecoder({
+    output: frame => {
+      const c = $("vidCanvas");
+      if (c.width !== frame.displayWidth || c.height !== frame.displayHeight) {
+        c.width = frame.displayWidth; c.height = frame.displayHeight;
+      }
+      ctx.drawImage(frame, 0, 0);
+      frame.close();
+      frames++;
+      $("vidOverlay").textContent = "";
+      $("vidStats").textContent = `${frames} frames · ${c.width}×${c.height} (WebCodecs)`;
+      setPill($("vidPill"), "ok", "Video: live");
+    },
+    error: e => {
+      setPill($("vidPill"), "bad", "Decoder err");
+      $("vidOverlay").textContent = "VideoDecoder error: " + e.message;
+    }
+  });
+  decoder.configure({ codec, description: makeAvcC(sps, pps), optimizeForLatency: true });
+}
+
+function startVideo() {
+  const engine = pickEngine();
+  if (engine === "none") {
+    $("vidOverlay").textContent = "Browser lacks WebCodecs & MSE (use iOS 17.1+ Safari, Android Chrome, or faith_app.py on laptop).";
+    setPill($("vidPill"), "warn", "Video: unsupported");
+    return;
+  }
+  stopVideo();
+  frames = 0; gotKey = false; sps = null; pps = null; cfgKey = ""; mseInitDone = false;
+  setPill($("vidPill"), "warn", "Video: connecting");
+  $("vidOverlay").textContent = `Connecting (${engine})...`;
+  const proto = location.protocol === "https:" ? "wss://" : "ws://";
+  ws = new WebSocket(proto + location.host + "/ws/video");
+  ws.binaryType = "arraybuffer";
+  ws.onopen = () => {
+    $("btnStartVid").disabled = true;
+    $("btnStopVid").disabled = false;
+    $("btnRec").disabled = (engine !== "webcodecs") || (typeof MediaRecorder === "undefined");
+  };
+  ws.onmessage = ev => {
+    const raw = new Uint8Array(ev.data);
+    if (raw.length < 5) return;
+    const nal = raw.subarray(4);
+    const ntype = nal[0] & 0x1f;
+    if (ntype === 7) {
+      if (!bytesEq(sps, nal)) {
+        sps = nal.slice();
+        if (pps) (engine === "webcodecs" ? configureDecoder() : setupMse());
+      }
+      return;
+    }
+    if (ntype === 8) {
+      if (!bytesEq(pps, nal)) {
+        pps = nal.slice();
+        if (sps) (engine === "webcodecs" ? configureDecoder() : setupMse());
+      }
+      return;
+    }
+    if (ntype !== 1 && ntype !== 5) return;
+    if (ntype === 5) gotKey = true;
+    if (!gotKey) return;
+
+    if (engine === "webcodecs") {
+      if (!decoder || decoder.state !== "configured") return;
+      decoder.decode(new EncodedVideoChunk({
+        type: ntype === 5 ? "key" : "delta",
+        timestamp: Math.trunc(performance.now() * 1000),
+        data: toAvccPacket(nal)
+      }));
+    } else {
+      if (!mseSrcBuf) return;
+      if (mseQueue.length > 20) mseQueue = [];
+      mseQueue.push(buildFmp4Fragment(toAvccPacket(nal), ntype === 5));
+      pumpMse();
+      frames++;
+      $("vidOverlay").textContent = "";
+      $("vidStats").textContent = `${frames} frames (${engine})`;
+      setPill($("vidPill"), "ok", "Video: live");
+    }
+  };
+  ws.onclose = () => {
+    setPill($("vidPill"), "", "Video: stopped");
+    $("btnStartVid").disabled = false;
+    $("btnStopVid").disabled = true;
+    $("btnRec").disabled = true;
+  };
+}
+
+function stopVideo() {
+  if (mediaRec && mediaRec.state !== "inactive") mediaRec.stop();
+  if (ws) { ws.close(); ws = null; }
+  if (decoder && decoder.state !== "closed") { decoder.close(); decoder = null; }
+  if (mse && mse.readyState === "open") { try { mse.endOfStream(); } catch {} }
+  mse = null; mseSrcBuf = null; mseQueue = []; mseInitDone = false;
+  $("vidElem").src = "";
+  $("vidElem").classList.add("hidden");
+  $("vidCanvas").classList.remove("hidden");
+  $("btnStartVid").disabled = false;
+  $("btnStopVid").disabled = true;
+  $("btnRec").disabled = true;
+  setPill($("vidPill"), "", "Video: idle");
+}
+
+function toggleBrowserRecord() {
+  if (mediaRec && mediaRec.state === "recording") {
+    mediaRec.stop();
+    return;
+  }
+  try {
+    const stream = $("vidCanvas").captureStream(25);
+    recChunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      $("btnRec").textContent = "Record Clip";
+      $("btnRec").className = "";
+      if (!recChunks.length) return;
+      const blob = new Blob(recChunks, { type: mediaRec.mimeType || "video/webm" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "faith-clip-" + Date.now() + (blob.type.includes("mp4") ? ".mp4" : ".webm");
+      a.click();
+    };
+    mediaRec.start();
+    $("btnRec").textContent = "Stop & Save";
+    $("btnRec").className = "danger";
+  } catch (e) {
+    $("vidOverlay").textContent = "Browser recording unavailable: " + e.message;
+  }
+}
+
+$("btnRefresh").onclick = refreshStatus;
+$("btnStartVid").onclick = startVideo;
+$("btnStopVid").onclick = stopVideo;
+$("btnRec").onclick = toggleBrowserRecord;
+$("btnReloadMedia").onclick = () => loadMedia(curPath);
+document.querySelectorAll("button[data-path]").forEach(b => b.onclick = () => loadMedia(b.dataset.path));
+$("vidEngine").textContent = `Engine: ${pickEngine()} · No home router · Read-only telemetry`;
+
+refreshStatus();
+refreshTelemetry();
+loadMedia("/SD/");
+setInterval(refreshTelemetry, 500);
+setInterval(refreshStatus, 5000);
+</script>
+</body>
+</html>

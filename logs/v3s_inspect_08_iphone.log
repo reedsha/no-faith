@@ -1,0 +1,76 @@
+# Read-only TinaLinux V3s serial probe (iphone_usb_check)
+# Started: 2026-12-02T19:38:21
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 4.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> lsusb
+lsusb
+Bus 003 Device 001: ID 1d6b:0002
+Bus 001 Device 001: ID 1d6b:0002
+Bus 001 Device 005: ID 05ac:12a8
+Bus 001 Device 002: ID 1a40:0101
+Bus 002 Device 001: ID 1d6b:0001
+Bus 001 Device 003: ID 0bda:c812
+root@TinaLinux:/# 
+# >>> ifconfig -a | grep -E 'Link encap|inet addr'
+ifconfig -a | grep -E 'Link encap|inet addr'
+br0       Link encap:Ethernet  HWaddr 02:02:B5:EB:D8:7E  
+          inet addr:172.50.10.254  Bcast:172.50.255.255  Mask:255.255.0.0
+eth0      Link encap:Ethernet  HWaddr 02:02:B5:EB:D8:7E  
+eth1      Link encap:Ethernet  HWaddr 86:B1:E4:0F:7C:2A  
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+usb0      Link encap:Ethernet  HWaddr A6:19:2E:6A:4E:80  
+wlan0     Link encap:Ethernet  HWaddr 34:7D:E4:6E:C0:96  
+root@TinaLinux:/# 
+# >>> dmesg | grep -iE 'usb|musb|ipheth|apple|eth1|gadget' | tail -n 20
+dmesg | grep -iE 'usb|musb|ipheth|apple|eth1|gadget' | tail -n
+ 20
+[    7.470000] br0: port 3(usb0) entered forwarding state
+[  432.270000] usb 1-1.1: new high-speed USB device number 4 using ehci-platform
+[  432.430000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet device attached
+[  432.500000] br0: port 4(eth1) entered blocking state
+[  432.500000] br0: port 4(eth1) entered disabled state
+[  432.500000] device eth1 entered promiscuous mode
+[  432.500000] br0: port 4(eth1) entered blocking state
+[  432.500000] br0: port 4(eth1) entered forwarding state
+[  438.370000] usb 1-1.1: USB disconnect, device number 4
+[  438.370000] br0: port 4(eth1) entered disabled state
+[  438.370000] device eth1 left promiscuous mode
+[  438.370000] br0: port 4(eth1) entered disabled state
+[  438.400000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet now disconnected
+[  442.760000] usb 1-1.1: new high-speed USB device number 5 using ehci-platform
+[  442.920000] ipheth 1-1.1:4.2: Apple iPhone USB Ethernet device attached
+[  442.990000] br0: port 4(eth1) entered blocking state
+[  442.990000] br0: port 4(eth1) entered disabled state
+[  442.990000] device eth1 entered promiscuous mode
+[  442.990000] br0: port 4(eth1) entered blocking state
+[  442.990000] br0: port 4(eth1) entered forwarding state
+root@TinaLinux:/# 
+# >>> ps | grep -E 'usb|proxy|mux'
+ps | grep -E 'usb|proxy|mux'
+  274 root      2640 S    /usbproxy/depends/usbmuxd -p
+  280 root      1724 S    /usbproxy/usb_daemon
+  674 root      6800 S    /usbproxy/proxyserver
+  794 root      1100 S    grep -E usb|proxy|mux
+root@TinaLinux:/# 
+# >>> netstat -tulnp | head -n 15
+netstat -tulnp | head -n 15
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      208/dnsmasq
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      178/dropbear
+netstat: /proc/net/tcp6: No such file or directory
+udp        0  17600 0.0.0.0:10005           0.0.0.0:*                           674/proxyserver
+udp        0      0 0.0.0.0:53              0.0.0.0:*                           208/dnsmasq
+udp        0      0 0.0.0.0:67              0.0.0.0:*                           208/dnsmasq
+netstat: /proc/net/udp6: No such file or directory
+root@TinaLinux:/# 
+# >>> echo IPHONE_CHECK_DONE
+echo IPHONE_CHECK_DONE
+IPHONE_CHECK_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_08_iphone.log

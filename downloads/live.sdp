@@ -1,0 +1,5 @@
+v=0
+c=IN IP4 0.0.0.0
+m=video 50000 RTP/AVP 96
+a=rtpmap:96 H264/90000
+a=fmtp:96 profile-level-id=4DE028;packetization-mode=1;sprop-parameter-sets=AAAAAWdNAB+NjUAoAt0IAABGUAAK/IAg,AAAAAWjuOIA=

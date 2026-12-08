@@ -1,0 +1,97 @@
+# Read-only TinaLinux V3s serial probe (usb_wifi_check2)
+# Started: 2026-12-02T19:07:09
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 4.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> ls /proc/net/rtl88x2cu/wlan0/ 2>&1
+ls /proc/net/rtl88x2cu/wlan0/ 2>&1
+<0x1b>[0;0m11w_tx_auth<0x1b>[0m             <0x1b>[0;0mfwstate<0x1b>[0m                 <0x1b>[0;0mscan_abort<0x1b>[0m
+<0x1b>[0;0m11w_tx_deauth<0x1b>[0m           <0x1b>[0;0mhal_spec<0x1b>[0m                <0x1b>[0;0mscan_deny<0x1b>[0m
+<0x1b>[0;0m11w_tx_sa_query<0x1b>[0m         <0x1b>[0;0mhal_trx_mode<0x1b>[0m            <0x1b>[0;0mscan_interval_thr<0x1b>[0m
+<0x1b>[0;0mack_timeout<0x1b>[0m             <0x1b>[0;0mhal_txpwr_info<0x1b>[0m          <0x1b>[0;0mscan_param<0x1b>[0m
+<0x1b>[0;0madapters_status<0x1b>[0m         <0x1b>[0;0mht_enable<0x1b>[0m               <0x1b>[0;0msec_cam<0x1b>[0m
+<0x1b>[0;0maid_status<0x1b>[0m              <0x1b>[0;0mht_option<0x1b>[0m               <0x1b>[0;0msec_cam_cache<0x1b>[0m
+<0x1b>[0;0mall_sta_info<0x1b>[0m            <0x1b>[0;0mhw_info<0x1b>[0m                 <0x1b>[0;0msec_info<0x1b>[0m
+<0x1b>[0;0mampdu_enable<0x1b>[0m            <0x1b>[0;0mldpc_cap<0x1b>[0m                <0x1b>[0;0msink_udpport<0x1b>[0m
+<0x1b>[0;0mantenna_gain<0x1b>[0m            <0x1b>[0;0mled_config<0x1b>[0m              <0x1b>[0;0mskip_band<0x1b>[0m
+<0x1b>[0;0map_b2u_flags<0x1b>[0m            <0x1b>[0;0mlinked_info_dump<0x1b>[0m        <0x1b>[0;0msreset<0x1b>[0m
+<0x1b>[0;0map_info<0x1b>[0m                 <0x1b>[0;0mmac_addr<0x1b>[0m                <0x1b>[0;0msta_linking_test<0x1b>[0m
+<0x1b>[0;0map_isolate<0x1b>[0m              <0x1b>[0;0mmac_qinfo<0x1b>[0m               <0x1b>[0;0msta_tp_dump<0x1b>[0m
+<0x1b>[0;0map_linking_test<0x1b>[0m         <0x1b>[0;0mmac_reg_dump<0x1b>[0m            <0x1b>[0;0msta_tp_info<0x1b>[0m
+<0x1b>[0;0mbackop_flags_ap<0x1b>[0m         <0x1b>[0;0mmac_rptbuf<0x1b>[0m              <0x1b>[0;0mstbc_cap<0x1b>[0m
+<0x1b>[0;0mbackop_flags_sta<0x1b>[0m        <0x1b>[0;0mmacaddr_acl<0x1b>[0m             <0x1b>[0;0msurvey_info<0x1b>[0m
+<0x1b>[0;0mbb_reg_dump<0x1b>[0m             <0x1b>[0;0mmacid_info<0x1b>[0m              <0x1b>[0;0mtarget_tx_power<0x1b>[0m
+<0x1b>[0;0mbb_reg_dump_ex<0x1b>[0m          <0x1b>[0;0mmlmext_state<0x1b>[0m            <0x1b>[0;0mtpc_settings<0x1b>[0m
+<0x1b>[0;0mbcmc_info<0x1b>[0m               <0x1b>[0;0mmonitor<0x1b>[0m                 <0x1b>[0;0mtpt_mode<0x1b>[0m
+<0x1b>[0;0mbest_channel<0x1b>[0m            <0x1b>[0;0mnapi_info<0x1b>[0m               <0x1b>[0;0mtrx_info<0x1b>[0m
+<0x1b>[0;0mbmc_tx_rate<0x1b>[0m             <0x1b>[1;34modm<0x1b>[0m                     <0x1b>[0;0mtrx_info_debug<0x1b>[0m
+<0x1b>[0;0mbw_ctl<0x1b>[0m                  <0x1b>[0;0mphy_cap<0x1b>[0m                 <0x1b>[0;0mtx_aclt_confs<0x1b>[0m
+<0x1b>[0;0mbw_mode<0x1b>[0m                 <0x1b>[0;0mps_dbg_info<0x1b>[0m             <0x1b>[0;0mtx_aclt_flags<0x1b>[0m
+<0x1b>[0;0mcap_spt_op_class_ch<0x1b>[0m     <0x1b>[0;0mps_info<0x1b>[0m                 <0x1b>[0;0mtx_aclt_force_val<0x1b>[0m
+<0x1b>[0;0mch_sel_policy<0x1b>[0m           <0x1b>[0;0mqos_option<0x1b>[0m              <0x1b>[0;0mtx_ampdu_density<0x1b>[0m
+<0x1b>[0;0mchan_plan<0x1b>[0m               <0x1b>[0;0mradar_detect<0x1b>[0m            <0x1b>[0;0mtx_bw_mode<0x1b>[0m
+<0x1b>[0;0mchange_bss_chbw<0x1b>[0m         <0x1b>[0;0mrate_ctl<0x1b>[0m                <0x1b>[0;0mtx_info_msg<0x1b>[0m
+<0x1b>[0;0mcountry_code<0x1b>[0m            <0x1b>[0;0mread_reg<0x1b>[0m                <0x1b>[0;0mtx_max_agg_num<0x1b>[0m
+<0x1b>[0;0mcur_beacon_keys<0x1b>[0m         <0x1b>[0;0mreg_spt_op_class_ch<0x1b>[0m     <0x1b>[0;0mtx_power_by_rate<0x1b>[0m
+<0x1b>[0;0mcur_spt_op_class_ch<0x1b>[0m     <0x1b>[0;0mrf_info<0x1b>[0m                 <0x1b>[0;0mtx_power_ext_info<0x1b>[0m
+<0x1b>[0;0mdefs_param<0x1b>[0m              <0x1b>[0;0mrf_reg_dump<0x1b>[0m             <0x1b>[0;0mtx_power_idx<0x1b>[0m
+<0x1b>[0;0mdel_rx_ampdu_test_case<0x1b>[0m  <0x1b>[0;0mroam_flags<0x1b>[0m              <0x1b>[0;0mtx_power_limit<0x1b>[0m
+<0x1b>[0;0mdfs_ch_sel_d_flags<0x1b>[0m      <0x1b>[0;0mroam_param<0x1b>[0m              <0x1b>[0;0mtx_power_offset<0x1b>[0m
+<0x1b>[0;0mdfs_ch_sel_e_flags<0x1b>[0m      <0x1b>[0;0mroam_tgt_addr<0x1b>[0m           <0x1b>[0;0mtx_quick_addba_req<0x1b>[0m
+<0x1b>[0;0mdfs_test_case<0x1b>[0m           <0x1b>[0;0mrsvd_page<0x1b>[0m               <0x1b>[0;0mtx_rate_bmp<0x1b>[0m
+<0x1b>[0;0mdis_turboedca<0x1b>[0m           <0x1b>[0;0mrx_ampdu<0x1b>[0m                <0x1b>[0;0mtx_stat<0x1b>[0m
+<0x1b>[0;0mdynamic_agg_enable<0x1b>[0m      <0x1b>[0;0mrx_ampdu_density<0x1b>[0m        <0x1b>[0;0mtxbf_cap<0x1b>[0m
+<0x1b>[0;0mdynamic_rrsr<0x1b>[0m            <0x1b>[0;0mrx_ampdu_factor<0x1b>[0m         <0x1b>[0;0mtxpwr_total_dbm<0x1b>[0m
+<0x1b>[0;0mefuse_map<0x1b>[0m               <0x1b>[0;0mrx_ampdu_size_limit<0x1b>[0m     <0x1b>[0;0mupdate_non_ocp<0x1b>[0m
+<0x1b>[0;0men_fwps<0x1b>[0m                 <0x1b>[0;0mrx_chk_limit<0x1b>[0m            <0x1b>[0;0mvht_24g_enable<0x1b>[0m
+<0x1b>[0;0mfifo_dump<0x1b>[0m               <0x1b>[0;0mrx_info_msg<0x1b>[0m             <0x1b>[0;0mwait_hiq_empty<0x1b>[0m
+<0x1b>[0;0mfw_info<0x1b>[0m                 <0x1b>[0;0mrx_signal<0x1b>[0m               <0x1b>[0;0mwifi_spec<0x1b>[0m
+<0x1b>[0;0mfw_offload<0x1b>[0m              <0x1b>[0;0mrx_stat<0x1b>[0m                 <0x1b>[0;0mwmmps_info<0x1b>[0m
+<0x1b>[0;0mfwdl_test_case<0x1b>[0m          <0x1b>[0;0mrx_stbc<0x1b>[0m                 <0x1b>[0;0mwrite_reg<0x1b>[0m
+root@TinaLinux:/# 
+# >>> iwpriv wlan0 2>&1 | grep -iE 'nb|bw|band|mode|reg' | head -n 20
+iwpriv wlan0 2>&1 | grep -iE 'nb|bw|band|mode|reg' | head -n 2
+0
+root@TinaLinux:/# 
+# >>> cat /sys/module/8812cu/parameters/rtw_nb_config 2>&1
+cat /sys/module/8812cu/parameters/rtw_nb_config 2>&1
+6
+root@TinaLinux:/# 
+# >>> ls -l /sys/bus/usb/drivers/rtl* /sys/bus/usb/drivers/8812* 2>&1
+ls -l /sys/bus/usb/drivers/rtl* /sys/bus/usb/drivers/8812* 2>&
+1
+ls: /sys/bus/usb/drivers/8812*: No such file or directory
+/sys/bus/usb/drivers/rtl88x2cu:
+lrwxrwxrwx    1 root     root             0 Jan  1 00:36 <0x1b>[1;36m1-1.2:1.0<0x1b>[0m -> <0x1b>[1;34m../../../../devices/platform/soc/1c1a000.usb/usb1/1-1/1-1.2/1-1.2:1.0<0x1b>[0m
+--w-------    1 root     root          4096 Jan  1 00:36 <0x1b>[0;0mbind<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:36 <0x1b>[1;36mmodule<0x1b>[0m -> <0x1b>[1;34m../../../../module/8812cu<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:36 <0x1b>[0;0mnew_id<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:36 <0x1b>[0;0mremove_id<0x1b>[0m
+--w-------    1 root     root          4096 Jan  1 00:28 <0x1b>[0;0muevent<0x1b>[0m
+--w-------    1 root     root          4096 Jan  1 00:36 <0x1b>[0;0munbind<0x1b>[0m
+root@TinaLinux:/# 
+# >>> ls -l /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/mode
+ls -l /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/m
+ode
+-rw-r--r--    1 root     root          4096 Jan  1 00:31 <0x1b>[0;0m/sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/mode<0x1b>[0m
+root@TinaLinux:/# 
+# >>> cat /sys/class/udc/musb-hdrc.1.auto/state 2>&1
+cat /sys/class/udc/musb-hdrc.1.auto/state 2>&1
+not attached
+root@TinaLinux:/# 
+# >>> grep -i nb /proc/net/rtl88x2cu/drv_cfg 2>&1
+grep -i nb /proc/net/rtl88x2cu/drv_cfg 2>&1
+root@TinaLinux:/# 
+# >>> wpa_cli -i wlan0 scan_results | head -n 10
+wpa_cli -i wlan0 scan_results | head -n 10
+[CTRL_IFACE] wlan0: 'SCAN_RESULTS'
+bssid / frequency / signal level / flags / ssid
+root@TinaLinux:/# 
+# >>> echo CHECK2_DONE
+echo CHECK2_DONE
+CHECK2_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_wifi_usb_check2.log

@@ -1,0 +1,137 @@
+# Read-only TinaLinux V3s serial probe (pass7)
+# Started: 2026-12-02T19:31:10
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 8.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> echo 1 > /sys/class/gpio/gpio34/value 2>/dev/null; ping -c 2 -W 1 172.50.10.1; cat /proc/net/arp
+echo 1 > /sys/class/gpio/gpio34/value 2>/dev/null; ping -c 2 -
+W 1 172.50.10.1; cat /proc/net/arp
+PING 172.50.10.1 (172.50.10.1): 56 data bytes
+64 bytes from 172.50.10.1: seq=0 ttl=64 time=2.444 ms
+64 bytes from 172.50.10.1: seq=1 ttl=64 time=2.128 ms
+
+--- 172.50.10.1 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 2.128/2.286/2.444 ms
+IP address       HW type     Flags       HW address            Mask     Device
+172.50.10.1      0x1         0x2         bc:fd:0c:95:76:26     *        br0
+root@TinaLinux:/# 
+# >>> (printf 'GET / HTTP/1.0\r\nHost: 172.50.10.1\r\n\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:80 | head -c 1500
+(printf 'GET / HTTP/1.0\r\nHost: 172.50.10.1\r\n\r\n'; sleep 1
+) | socat -T1 - TCP:172.50.10.1:80 | head -c 1500
+HTTP/1.0 200 OK
+Connection: close
+Date: Sat, 01 Jan 2022 04:00:57 GMT
+Server: Cherokee/1.2.103b221205_ (UNIX)
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+	<title></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</head>
+
+<body>
+	<div id="main" style="height: 100%; text-align: center;"><!-- BEGINOF main -->
+	  <img src="/icons/amba_logo.png" class="logo" />
+	  <pre></pre>
+	<div id="dirlist"><!-- BEGINOF dirlist -->
+	<table>
+		<thead class="headings">
+		  <tr>
+			<td style="width: 1px;">&nbsp;</td>
+			<td>
+			<a href="?order=N">Name</a>
+			</td>
+			<td>
+			<a href="?order=s">Size</a>
+			</td>
+			
+			
+		  </tr>
+		</thead>
+		<tbody>
+<tr>
+  <td style="width: 1px;">
+    <img class="icon" src="/cherokee_icons/arrow_turn_left.png" alt="[DIR]" />
+  </td>
+  <td>
+    <a class="link" href="../">Parent Directory</a>
+  </td>
+  <td class="size">
+    <span class="size">-</span><span class="unit"></span>
+  </td>
+  
+  
+</tr>
+<tr>
+  <td style="width: 1px;">
+    <img class="icon" src="/cherokee_icons/folder.png" alt="[DIR]" />
+  </td>
+  <td>
+    <a class="link" href="FL/">FL</a>
+  </td>
+  <td class="size">
+    <span class="size">link</span><span class="unit"></span>
+  </td>
+  
+  
+</tr>
+<tr>
+  <td style="width: 1px;">
+    <img class="icon" src="/cherokee_icons/folder.png" alt="[DIR]root@TinaLinux:/# 
+# >>> (printf 'GET /SD/ HTTP/1.0\r\nHost: 172.50.10.1\r\n\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:80 | head -c 700
+(printf 'GET /SD/ HTTP/1.0\r\nHost: 172.50.10.1\r\n\r\n'; slee
+p 1) | socat -T1 - TCP:172.50.10.1:80 | head -c 700
+HTTP/1.0 200 OK
+Connection: close
+Date: Sat, 01 Jan 2022 04:00:58 GMT
+Server: Cherokee/1.2.103b221205_ (UNIX)
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+	<title></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</head>
+
+<body>
+	<div id="main" style="height: 100%; text-align: center;"><!-- BEGINOF main -->
+	  <img src="/icons/amba_logo.png" class="logo" />
+	  <pre></pre>
+	<div id="dirlist"><!-- BEGINOF dirlist -->
+	<table>
+		<thead class="headings">
+		  <tr>
+			<td style="widthroot@TinaLinux:/# 
+# >>> (printf '{"msg_id":257,"token":0}'; sleep 1; printf '{"msg_id":11,"token":1}'; sleep 1; printf '{"msg_id":3,"token":1}'; sleep 1; printf '{"msg_id":258,"token":1}'; sleep 1) | socat -T1 - TCP:172.50.10.1:7878 | head -c 3500
+(printf '{"msg_id":257,"token":0}'; sleep 1; printf '{"msg_id"
+:11,"token":1}'; sleep 1; printf '{"msg_id":3,"token":1}'; sleep 1; printf '{"ms
+g_id":258,"token":1}'; sleep 1) | socat -T1 - TCP:172.50.10.1:7878 | head -c 350
+0
+{"rval":0,"msg_id":257,"param":1}root@TinaLinux:/# 
+# >>> (sleep 1; printf 'root\r\n'; sleep 1; printf 'id; uname -a; netstat -tuln; ps | head -n 30; exit\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:23 | head -c 2500
+(sleep 1; printf 'root\r\n'; sleep 1; printf 'id; uname -a; ne
+tstat -tuln; ps | head -n 30; exit\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:
+23 | head -c 2500
+<0xff><0xfd><0x01><0xff><0xfd><0x1f><0xff><0xfb><0x01><0xff><0xfb><0x03>(none) login: root
+Password: 
+
+root@TinaLinux:/# 
+# >>> for p in 21 8080 8888 10005 14550; do socat -T1 /dev/null TCP:172.50.10.1:$p,connect-timeout=1 2>/dev/null && echo OPEN_$p; done
+for p in 21 8080 8888 10005 14550; do socat -T1 /dev/null TCP:
+172.50.10.1:$p,connect-timeout=1 2>/dev/null && echo OPEN_$p; done
+OPEN_21
+root@TinaLinux:/# 
+# >>> echo PROBE7_DONE
+echo PROBE7_DONE
+PROBE7_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_07.log

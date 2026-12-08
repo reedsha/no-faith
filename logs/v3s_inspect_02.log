@@ -1,0 +1,291 @@
+# Read-only TinaLinux V3s serial probe (pass2)
+# Started: 2026-12-02T17:26:32
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 180.0s | Cmd timeout: 5.0s
+# Waiting for TinaLinux shell prompt...
+<0xfe><0xea><0xea><0xea><0xff><0xfe><0xea><0xff><0xeb><0xff><0xff>
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> ifconfig -a
+ifconfig -a
+br0       Link encap:Ethernet  HWaddr 02:02:B5:EB:D8:7E  
+          inet addr:172.50.10.254  Bcast:172.50.255.255  Mask:255.255.0.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:1271 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:53382 (52.1 KiB)
+
+eth0      Link encap:Ethernet  HWaddr 02:02:B5:EB:D8:7E  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+          Interrupt:39 
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:13661 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:13661 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1184882 (1.1 MiB)  TX bytes:1184882 (1.1 MiB)
+
+usb0      Link encap:Ethernet  HWaddr A6:B2:62:75:75:CD  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+wlan0     Link encap:Ethernet  HWaddr 34:7D:E4:6E:C0:96  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+root@TinaLinux:/# 
+# >>> netstat -tulnp
+netstat -tulnp
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      205/dnsmasq
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      178/dropbear
+netstat: /proc/net/tcp6: No such file or directory
+udp        0  12672 0.0.0.0:10005           0.0.0.0:*                           282/proxyserver
+udp        0      0 0.0.0.0:53              0.0.0.0:*                           205/dnsmasq
+udp        0      0 0.0.0.0:67              0.0.0.0:*                           205/dnsmasq
+netstat: /proc/net/udp6: No such file or directory
+root@TinaLinux:/# 
+# >>> cat /etc/addr.conf
+cat /etc/addr.conf
+src_addr=172.50.10.254
+dst_addr=172.50.10.1
+wlan0_ap=no
+wlan0_ssid=Drone-957626
+wlan0_psk=none
+wlan0_chan=14
+wlan0_5g=no
+wlan0_rssi=-80
+wlan1_ap=yes
+wlan1_ssid=FP6A0001
+wlan1_psk=87654321
+wlan1_chan=40
+wlan1_5g=yes
+wlan1_rssi=-80
+wlan2_ap=yes
+wlan2_ssid=FP6A0002
+wlan2_psk=87654321
+wlan2_chan=3
+wlan2_5g=no
+wlan2_rssi=-80
+usbpid_disk=
+usbpid_wifi=
+root@TinaLinux:/# 
+# >>> cat /etc/device_info
+cat /etc/device_info
+DEVICE_MANUFACTURER='allwinnertech'
+DEVICE_MANUFACTURER_URL='www.allwinnertech.com'
+DEVICE_PRODUCT='v2.1'
+DEVICE_REVISION='v1.0'
+root@TinaLinux:/# 
+# >>> ls -la /etc/config
+ls -la /etc/config
+drwxr-xr-x    2 root     root            43 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+-rw-r--r--    1 root     root           915 Apr 11  2023 <0x1b>[0;0mdhcp<0x1b>[0m
+-rw-r--r--    1 root     root           134 Apr 11  2023 <0x1b>[0;0mdropbear<0x1b>[0m
+root@TinaLinux:/# 
+# >>> cat /etc/config/network
+cat /etc/config/network
+cat: can't open '/etc/config/network': No such file or directory
+root@TinaLinux:/# 
+# >>> cat /etc/config/wireless
+cat /etc/config/wireless
+cat: can't open '/etc/config/wireless': No such file or directory
+root@TinaLinux:/# 
+# >>> cat /etc/config/dropbear
+cat /etc/config/dropbear
+config dropbear
+	option PasswordAuth 'on'
+	option RootPasswordAuth 'on'
+	option Port         '22'
+#	option BannerFile   '/etc/banner'
+root@TinaLinux:/# 
+# >>> ls -laR /usbproxy
+ls -laR /usbproxy
+/usbproxy:
+drwxrwxr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 <0x1b>[1;34m..<0x1b>[0m
+drwxrwxr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34mdepends<0x1b>[0m
+-rwx------    1 root     root       1470432 Apr 11  2023 <0x1b>[1;32mproxyserver<0x1b>[0m
+-rwxrwxr-x    1 root     root        119052 Apr 11  2023 <0x1b>[1;32musb_daemon<0x1b>[0m
+
+/usbproxy/depends:
+drwxrwxr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxrwxr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+-rwxrw-r--    1 root     root       1468084 Apr 11  2023 <0x1b>[1;32mlibimobiledevice-1.0.so.6<0x1b>[0m
+-rwxrw-r--    1 root     root         75820 Apr 11  2023 <0x1b>[1;32mlibimobiledevice-glue-1.0.so.0<0x1b>[0m
+-rwxrw-r--    1 root     root        525704 Apr 11  2023 <0x1b>[1;32mlibplist++-2.0.so.3<0x1b>[0m
+-rwxrw-r--    1 root     root        202320 Apr 11  2023 <0x1b>[1;32mlibplist-2.0.so.3<0x1b>[0m
+-rwxrw-r--    1 root     root         27164 Apr 11  2023 <0x1b>[1;32mlibudev.so.1<0x1b>[0m
+-rwxrw-r--    1 root     root        365636 Apr 11  2023 <0x1b>[1;32mlibusb-1.0.so.0<0x1b>[0m
+-rwxrw-r--    1 root     root         76444 Apr 11  2023 <0x1b>[1;32mlibusbmuxd-2.0.so.6<0x1b>[0m
+drwxrwxr-x    2 root     root           176 Apr 11  2023 <0x1b>[1;34mpkgconfig<0x1b>[0m
+-rwxrwxr-x    1 root     root        212496 Apr 11  2023 <0x1b>[1;32musbmuxd<0x1b>[0m
+
+/usbproxy/depends/pkgconfig:
+drwxrwxr-x    2 root     root           176 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxrwxr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+-rwxrw-r--    1 root     root           424 Apr 11  2023 <0x1b>[1;32mlibimobiledevice-1.0.pc<0x1b>[0m
+-rwxrw-r--    1 root     root           331 Apr 11  2023 <0x1b>[1;32mlibimobiledevice-glue-1.0.pc<0x1b>[0m
+-rwxrw-r--    1 root     root           298 Apr 11  2023 <0x1b>[1;32mlibplist++-2.0.pc<0x1b>[0m
+-rwxrw-r--    1 root     root           301 Apr 11  2023 <0x1b>[1;32mlibplist-2.0.pc<0x1b>[0m
+-rwxrw-r--    1 root     root           359 Apr 11  2023 <0x1b>[1;32mlibusb-1.0.pc<0x1b>[0m
+-rwxrw-r--    1 root     root           356 Apr 11  2023 <0x1b>[1;32mlibusbmuxd-2.0.pc<0x1b>[0m
+root@TinaLinux:/# 
+# >>> cat /etc/wpa-wlan.conf
+cat /etc/wpa-wlan.conf
+ctrl_interface=/var/run/wpa_supplicant
+update_config=1
+
+# Wi-Fi Protected Setup (WPS) parameters
+
+# Device Name
+# User-friendly description of device; up to 32 octets encoded in UTF-8
+device_name=CSW2200
+
+# Manufacturer
+# The manufacturer of the device (up to 64 ASCII characters)
+manufacturer=Cloudsight
+
+# Model Name
+# Model of the device (up to 32 ASCII characters)
+model_name=CSW_STA
+
+# Model Number
+# Additional device description (up to 32 ASCII characters)
+model_number=WLAN_CU
+
+# Serial Number
+# Serial number of the device (up to 32 characters)
+serial_number=12345
+
+# Primary Device Type
+# Used format: <categ>-<OUI>-<subcateg>
+# categ = Category as an integer value
+# OUI = OUI and type octet as a 4-octet hex-encoded value; 0050F204 for
+#       default WPS OUI
+# subcateg = OUI-specific Sub Category as an integer value
+# Examples:
+#   1-0050F204-1 (Computer / PC)
+#   1-0050F204-2 (Computer / Server)
+#   5-0050F204-1 (Storage / NAS)
+#   6-0050F204-1 (Network Infrastructure / AP)
+device_type=1-0050F204-1
+
+# OS Version
+# 4-octet operating system version number (hex string)
+os_version=01020300
+
+# Config Methods
+# List of the supported configuration methods
+# Available methods: usba ethernet label display ext_nfc_token int_nfc_token
+#	nfc_interface push_button keypad virtual_display physical_display
+#	virtual_push_button physical_push_button
+# For WSC 1.0:
+#config_methods=display push_button keypad
+# For WSC 2.0:
+config_methods=virtual_display virtual_push_button keypad
+
+##### default configuration #######################################
+
+wowlan_triggers=any
+
+network={
+scan_ssid=1
+ssid="test0001"
+key_mgmt=WPA-PSK
+psk="87654321"
+pairwise=CCMP
+}
+root@TinaLinux:/# 
+# >>> cat /tmp/wpa-wlan0.conf
+cat /tmp/wpa-wlan0.conf
+ctrl_interface=/var/run/wpa_supplicant
+update_config=1
+
+# Wi-Fi Protected Setup (WPS) parameters
+
+# Device Name
+# User-friendly description of device; up to 32 octets encoded in UTF-8
+device_name=RTL88X2CU
+
+# Manufacturer
+# The manufacturer of the device (up to 64 ASCII characters)
+manufacturer=Cloudsight
+
+# Model Name
+# Model of the device (up to 32 ASCII characters)
+model_name=CSW_STA
+
+# Model Number
+# Additional device description (up to 32 ASCII characters)
+model_number=WLAN_CU
+
+# Serial Number
+# Serial number of the device (up to 32 characters)
+serial_number=12345
+
+# Primary Device Type
+# Used format: <categ>-<OUI>-<subcateg>
+# categ = Category as an integer value
+# OUI = OUI and type octet as a 4-octet hex-encoded value; 0050F204 for
+#       default WPS OUI
+# subcateg = OUI-specific Sub Category as an integer value
+# Examples:
+#   1-0050F204-1 (Computer / PC)
+#   1-0050F204-2 (Computer / Server)
+#   5-0050F204-1 (Storage / NAS)
+#   6-0050F204-1 (Network Infrastructure / AP)
+device_type=1-0050F204-1
+
+# OS Version
+# 4-octet operating system version number (hex string)
+os_version=01020300
+
+# Config Methods
+# List of the supported configuration methods
+# Available methods: usba ethernet label display ext_nfc_token int_nfc_token
+#	nfc_interface push_button keypad virtual_display physical_display
+#	virtual_push_button physical_push_button
+# For WSC 1.0:
+#config_methods=display push_button keypad
+# For WSC 2.0:
+config_methods=virtual_display virtual_push_button keypad
+
+##### default configuration #######################################
+
+wowlan_triggers=any
+
+network={
+scan_ssid=1
+ssid="Drone-957626"
+key_mgmt=NONE
+#psk=""
+pairwise=CCMP
+}
+root@TinaLinux:/# 
+# >>> cat /etc/hostapd-wlan.conf
+cat /etc/hostapd-wlan.
+# >>> cat /etc/dnsmasq.conf
+
+# >>> cat /etc/init.d/rc.final
+
+# >>> ls -la /usr/sbin/datalink /usr/bin
+
+# >>> echo PROBE2_DONE
+
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_02.log

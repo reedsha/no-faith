@@ -1,15 +1,7 @@
-# Python
+# Python bytecode
 __pycache__/
 *.py[cod]
-.venv/
-venv/
 
-# OS / editor artifacts
-.DS_Store
-*.swp
-*~
-
-# Keep proprietary firmware/APKs and large logic captures out of the public repo
-firmware/*.apk
-firmware/*.bin
-logs/*.sr
+# Vanilla upstream Linux 4.14.212 source/archive (1 GB; restore via MIGRATE.md using downloads/kbuild/linux-4.14.212.config)
+downloads/kbuild/linux-4.14.212/
+downloads/kbuild/linux-4.14.212.tar.xz

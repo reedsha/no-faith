@@ -1,0 +1,82 @@
+# Read-only TinaLinux V3s serial probe (wifi_diag)
+# Started: 2026-12-02T19:02:36
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 5.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> cat /tmp/go_wifi.log
+cat /tmp/go_wifi.log
+cat: can't open '/tmp/go_wifi.log': No such file or directory
+root@TinaLinux:/# 
+# >>> dmesg | tail -n 30
+dmesg | tail -n 30
+[  112.990000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  112.990000] RTW: survey done event(0) band:0 for wlan0
+[  112.990000] RTW: rtw_indicate_scan_done(wlan0)
+[  118.000000] RTW: cfg80211_rtw_scan(wlan0)
+[  118.000000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  118.000000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+[  122.810000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  122.810000] RTW: survey done event(0) band:0 for wlan0
+[  122.810000] RTW: rtw_indicate_scan_done(wlan0)
+[  127.820000] RTW: cfg80211_rtw_scan(wlan0)
+[  127.820000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  127.820000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+[  132.630000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  132.630000] RTW: survey done event(0) band:0 for wlan0
+[  132.630000] RTW: rtw_indicate_scan_done(wlan0)
+[  137.640000] RTW: cfg80211_rtw_scan(wlan0)
+[  137.640000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  137.640000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+[  142.450000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  142.450000] RTW: survey done event(0) band:0 for wlan0
+[  142.450000] RTW: rtw_indicate_scan_done(wlan0)
+[  147.460000] RTW: cfg80211_rtw_scan(wlan0)
+[  147.460000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  147.460000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+[  152.270000] RTW: wlan0 wakeup m0=0x00000002, ori reg_0x4d4=0x00000002
+[  152.270000] RTW: survey done event(0) band:0 for wlan0
+[  152.270000] RTW: rtw_indicate_scan_done(wlan0)
+[  157.280000] RTW: cfg80211_rtw_scan(wlan0)
+[  157.280000] RTW: [HW_VAR_CHECK_TXBUF] Empty in 0 ms
+[  157.280000] RTW: wlan0 sleep m0=0x00000002, ori reg_0x4d4=0x00000000
+root@TinaLinux:/# 
+# >>> iwconfig wlan0; ifconfig wlan0
+iwconfig wlan0; ifconfig wlan0
+wlan0     unassociated  Nickname:"<WIFI@REALTEK>"
+          Mode:Managed  Frequency=2.412 GHz  Access Point: Not-Associated   
+          Sensitivity:0/0  
+          Retry:off   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+          Link Quality:0  Signal level:0  Noise level:0
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
+
+wlan0     Link encap:Ethernet  HWaddr 34:7D:E4:6E:C0:96  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+root@TinaLinux:/# 
+# >>> cat /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/mode
+cat /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/mod
+e
+a_wait_vrise
+root@TinaLinux:/# 
+# >>> ls -la /sys/class/udc/; head /proc/device-tree/soc/usb*/dr_mode
+ls -la /sys/class/udc/; head /proc/device-tree/soc/usb*/dr_mod
+e
+drwxr-xr-x    2 root     root             0 Jan  1 00:31 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x   38 root     root             0 Jan  1 00:28 <0x1b>[1;34m..<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:31 <0x1b>[1;36mmusb-hdrc.1.auto<0x1b>[0m -> <0x1b>[1;34m../../devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/udc/musb-hdrc.1.auto<0x1b>[0m
+otg<0x00>root@TinaLinux:/# 
+# >>> echo WIFI_DIAG_DONE
+echo WIFI_DIAG_DONE
+WIFI_DIAG_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_wifi_diag.log

@@ -1,0 +1,903 @@
+# Read-only TinaLinux V3s serial probe (pass3)
+# Started: 2026-12-02T17:48:21
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 45.0s | Cmd timeout: 4.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> cat /etc/init.d/rc.final
+cat /etc/init.d/rc.final
+#!/bin/sh
+
+echo "--- run rc.final ---"
+
+eth_list="0 1"
+usb_list="0 1"
+wlan_list="0 1 2"
+
+src_addr="172.50.10.254"
+dst_addr="172.50.10.1"
+#br1_addr="172.20.10.3"
+wlan0_ap="no"
+wlan0_ssid="Drone-652248"
+wlan0_psk="none"
+wlan0_chan="3"
+wlan0_5g="no"
+wlan0_rssi="-81"
+wlan1_ap="yes"
+wlan1_ssid="test0002"
+wlan1_psk="87654321"
+wlan1_chan="3"
+wlan1_5g="no"
+wlan1_rssi="-81"
+wlan2_ap="yes"
+wlan2_ssid="test0003"
+wlan2_psk="87654321"
+wlan2_chan="3"
+wlan2_5g="no"
+wlan2_rssi="-81"
+
+usbvid_hub="1d6b"
+usbpid_disk=""
+usbpid_wifi=""
+
+start_network()
+{
+	index=""
+	temp=""
+
+	if [ -f /etc/addr.conf ]; then
+		temp=$(fgrep "src_addr" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			src_addr=${temp}
+		fi
+		temp=$(fgrep "dst_addr" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			dst_addr=${temp}
+		fi
+		temp=$(fgrep "br1_addr" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			br1_addr=${temp}
+		fi
+		temp=$(fgrep "usbpid_disk" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			usbpid_disk=${temp}
+		fi
+		temp=$(fgrep "usbpid_wifi" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			usbpid_wifi=${temp}
+		fi
+	fi
+
+	if [ "${usbpid_disk}" != "" ]; then
+		temp=$(lsusb | fgrep -v "${usbvid_hub}" | head -n 1 | awk -F: '{print $3}')
+		if [ "${temp}" = "${usbpid_disk}" ]; then
+			for index in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+			do
+				sleep 1
+				temp=$(lsusb | fgrep -v "${usbvid_hub}" | head -n 1 | awk -F: '{print $3}')
+				if [ "${temp}" = "${usbpid_wifi}" ]; then
+					break
+				fi
+			done
+		fi
+	fi
+
+	fgrep -q "br0" /proc/net/dev || brctl addbr br0
+	if [ "${src_addr}" != "" ]; then
+		ifconfig br0 ${src_addr} up
+	fi
+	if [ "${br1_addr}" != "" ]; then
+		ifconfig br0:1 ${br1_addr} up
+	fi
+
+	for index in ${eth_list}
+	do
+		fgrep -q "eth${index}" /proc/net/dev && {
+			ifconfig eth${index} up
+			brctl show | fgrep -q "eth${index}" || brctl addif br0 eth${index}
+		}
+	done
+	for index in ${usb_list}
+	do
+		fgrep -q "usb${index}" /proc/net/dev && {
+			ifconfig usb${index} up
+			brctl show | fgrep -q "usb${index}" || brctl addif br0 usb${index}
+		}
+	done
+	for index in ${wlan_list}
+	do
+		fgrep -q "wlan${index}" /proc/net/dev && {
+			ifconfig wlan${index} up
+			brctl show | fgrep -q "wlan${index}" || brctl addif br0 wlan${index}
+		}
+	done
+}
+
+ap_mode()
+{
+	index=$1
+	ssid=$2
+	psk=$3
+	chan=$4
+	_5g=$5
+	path=""
+
+	if [ -x /usr/sbin/hostapd ]; then
+		if [ -f /etc/hostapd-wlan.conf ]; then
+			cp /etc/hostapd-wlan.conf /tmp/hostapd-wlan${index}.conf
+			temp=$(fgrep "interface=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+			eval "sed -i 's/${temp}/interface=wlan${index}/g' /tmp/hostapd-wlan${index}.conf"
+			if [ "${ssid}" = "" ]; then
+				temp=$(fgrep "ssid=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/#ssid=/g' /tmp/hostapd-wlan${index}.conf"
+			else
+				temp=$(fgrep "ssid=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/ssid=${ssid}/g' /tmp/hostapd-wlan${index}.conf"
+			fi
+			if [ "${psk}" = "" ] || [ "${psk}" = "none" ]; then
+				temp=$(fgrep "wpa=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/#wpa=/g' /tmp/hostapd-wlan${index}.conf"
+				temp=$(fgrep "wpa_passphrase=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/#wpa_passphrase=/g' /tmp/hostapd-wlan${index}.conf"
+			else
+				temp=$(fgrep "wpa=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/wpa=2/g' /tmp/hostapd-wlan${index}.conf"
+				temp=$(fgrep "wpa_passphrase=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/wpa_passphrase=${psk}/g' /tmp/hostapd-wlan${index}.conf"
+			fi
+			if [ "${chan}" = "" ] || [ "${chan}" = "0" ] || [ "${chan}" = "auto" ]; then
+				if [ "${_5g}" = "yes" ] || [ "${_5g}" = "y" ] || [ "${_5g}" = "5g" ]; then
+					chan="40"
+				else
+					path=$(find -L /proc/net -name "wlan${index}")
+					if [ "${path}" != "" ]; then
+						echo "start wlan${index} ACS ---"
+						echo acs >${path}/survey_info
+						sleep 6
+						chan=$(fgrep "Best 2.4G Channel" ${path}/chan_info | awk -F: '{print $2}')
+					fi
+				fi
+			fi
+			if [ "${chan}" = "" ]; then
+				temp=$(fgrep "channel=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/channel=auto/g' /tmp/hostapd-wlan${index}.conf"
+			else
+				temp=$(fgrep "channel=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/channel=${chan}/g' /tmp/hostapd-wlan${index}.conf"
+			fi
+			if [ "${_5g}" = "yes" ] || [ "${_5g}" = "y" ] || [ "${_5g}" = "5g" ]; then
+				temp=$(fgrep "hw_mode=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/hw_mode=a/g' /tmp/hostapd-wlan${index}.conf"
+			else
+				temp=$(fgrep "hw_mode=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/hw_mode=g/g' /tmp/hostapd-wlan${index}.conf"
+			fi
+			temp=$(fgrep "device_name=" /tmp/hostapd-wlan${index}.conf | head -n 1)
+			path=$(find -L /proc/net -name "wlan${index}" | awk -F/ '{print toupper($4)}')
+			eval "sed -i 's/${temp}/device_name=${path}/g' /tmp/hostapd-wlan${index}.conf"
+
+			echo "start wlan${index} in AP mode ---"
+			/usr/sbin/hostapd /tmp/hostapd-wlan${index}.conf &
+		fi
+	fi
+}
+
+sta_mode()
+{
+	index=$1
+	ssid=$2
+	psk=$3
+	path=""
+
+	if [ -x /usr/sbin/wpa_supplicant ]; then
+		if [ -f /etc/wpa-wlan.conf ]; then
+			cp /etc/wpa-wlan.conf /tmp/wpa-wlan${index}.conf
+			if [ "${ssid}" = "" ]; then
+				temp=$(fgrep -n "ssid=\"" /tmp/wpa-wlan${index}.conf | head -n 1 | awk -F: '{print $1}')
+				eval "sed -i '${temp}c #ssid=\"\"' /tmp/wpa-wlan${index}.conf"
+			else
+				temp=$(fgrep -n "ssid=\"" /tmp/wpa-wlan${index}.conf | head -n 1 | awk -F: '{print $1}')
+				eval "sed -i '${temp}c ssid=\"${ssid}\"' /tmp/wpa-wlan${index}.conf"
+			fi
+			if [ "${psk}" = "" ] || [ "${psk}" = "none" ]; then
+				temp=$(fgrep "key_mgmt=" /tmp/wpa-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/key_mgmt=NONE/g' /tmp/wpa-wlan${index}.conf"
+				temp=$(fgrep -n "psk=\"" /tmp/wpa-wlan${index}.conf | head -n 1 | awk -F: '{print $1}')
+				eval "sed -i '${temp}c #psk=\"\"' /tmp/wpa-wlan${index}.conf"
+			else
+				temp=$(fgrep "key_mgmt=" /tmp/wpa-wlan${index}.conf | head -n 1)
+				eval "sed -i 's/${temp}/key_mgmt=WPA-PSK/g' /tmp/wpa-wlan${index}.conf"
+				temp=$(fgrep -n "psk=\"" /tmp/wpa-wlan${index}.conf | head -n 1 | awk -F: '{print $1}')
+				eval "sed -i '${temp}c psk=\"${psk}\"' /tmp/wpa-wlan${index}.conf"
+			fi
+			temp=$(fgrep "device_name=" /tmp/wpa-wlan${index}.conf | head -n 1)
+			path=$(find -L /proc/net -name "wlan${index}" | awk -F/ '{print toupper($4)}')
+			eval "sed -i 's/${temp}/device_name=I<0xc1><0x85><0xf1><0xa1><0xff>;<0x12>z<0xa2><0xb5><0xc1>/pi-w+<0xb9>I<0xa5><0xb9><0x91><0x95><0xe1><0xed><0xff><0xa5>*:"<0xda><0xd1><0x95><0xb5><0xc1><0xf5><0x8d> psk=\"${psk<0xfd><0xff><0xfd><0xff><0x1f><0xff><0xf9><0xd7><0xff>h-wlan${index}.conf"
+			fi
+			if [ "${chan}" = "" ] || [ "${chan}" = "0" <0x05><0xe2><0xf1> [ "${chan}" = "auto" ]; then
+				path=$(find -L /proc/net -name "wlan${index}Jj
+				if [ "${path}" !O<0x12><0x90>	]; the<0xab>H(((((echo "start wlan${index} ACS ---"
+					echo acs >${path}/survey_info
+					sleep 6
+					chan=$(fgrep "Best 2.4G Channel" ${path}/chan_info | awk -F: '{print $2}')
+				fi
+			fi
+			case $<0xfb>,+<0xb9><0xf5> in
+				1) chan="2412";;
+				2) chan="2417";;
+				3) chan="2422";;
+				S<0x02><0x1a><0xa1><0x85><0xb9>="2427";;
+				5) chan="2432";;
+				6) chan="2437";;
+				7) chan="2442";;
+				8) chan="2447";;
+				9) chan="2452";;
+				10) chan="2457";;
+				11) chan="2462";;C((((<0x92>J<0x02><0x1a><0xa1><0x85><0xb9>="2467";;
+				13) chan="2472";;
+				14) chan="2484";;
+				*) chan="2437";;
+			esac
+			temp=$(fgrep "frequency=" /tmp/mesh-wlan${index}.conf | head -n 1)
+			eval "sed -i 's/${temp}/frequency=${chan}/g' /tmp/mesh-wlan${index}.conf"
+			temp=$(fgrep "mesh_rssi_threshold=" /tmp/mesh-wlan${index}.conf | head -n 1)
+			eval "sed -i 's/${temp}/mesh_rssi_threshold=${rssi}/g' /tmp/mesh-wlan${index}.conf"
+
+			echo "start wlan${index} in MESH mode ---"
+			/usr/sbin/wpa_supplicant -Dnl80211 -iwlan${index} -c/tmp/mesh-wlan${index}.conf -bbr0 &
+		fi
+	fi
+}
+
+wifi_connect()
+{
+	index=""
+	temp=""
+
+	if [ -f /etc/addr.conf ]; then
+		temp=$(fgrep "wlan0_ap" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan0_ap=${temp};
+		fi
+		temp=$(fgrep "wlan0_ssid" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan0_ssid=${temp};
+		fi
+		temp=$(fgrep "wlan0_psk" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan0_psk=${temp};
+		fi
+		temp=$(fgrep "wlan0_chan" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan0_chan=${temp};
+		fi
+		temp=$(fgrep "wlan0_5g" /etc/addr.conf | awk -F[:=] '{print $2}')
+BBZ<0x16>[ "$/WV<0x0b><0xf5>" != "" ]; then
+			wlan0_5g=${temp};
+		fi
+		temp=$(fgrep "wlan0_rssi" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan0_rssi=${temp};
+		fi
+
+		temp=$(fgrep "wlan1_ap" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan1_ap=${temp};
+		fi
+		temp=$(fgrep "wlan1_ssid" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan1_ssid=${temp};
+		fi
+		temp=$(fgrep "wlan1_psk" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan1_psk=${temp};
+		fi
+		temp=$(fgrep "wlan1_chan" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan1_chan=${temp};
+		fi
+		temp=$(fgrep "wlan1_5g" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan1_5g=${temp};
+		fi
+		temp=$(fgrep "wlan1_rssi" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan1_rssi=${temp};
+		fi
+
+		temp=$(fgrep "wlan2_ap" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan2_ap=${temp};
+		fi
+		temp=$(fgrep "wlan2_ssid" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan2_ssid=${temp};
+		fi
+		temp=$(fgrep "wlan2_psk" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan2_psk=${temp};
+		fi
+		temp=$(fgrep "wlan2_chan" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan2_chan=${temp};
+		fi
+		temp=$(fgrep "wlan2_5g" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan2_5g=${temp};
+		fi
+		temp=$(fgrep "wlan2_rssi" /etc/addr.conf | awk -F[:=] '{print $2}')
+		if [ "${temp}" != "" ]; then
+			wlan2_rssi=${temp};
+		fi
+	fi
+
+	for index in ${wlan_list}
+	do
+		fgrep -q "wlan${index}" /proc/net/dev && {
+			case ${index} in
+			0)
+				if [ "${wlan0_ap}" = "yes" ] || [ "${wlan0_ap}" = "y" ] || [ "${wlan0_ap}" = "ap" ]; then
+					ap_mode ${index} ${wlan0_ssid} ${wlan0_psk} ${wlan0_chan} ${wlan0_5g}
+				elif [ "${wlan0_ap}" = "mesh" ]; then
+					mesh_mode ${index} ${wlan0_ssid} ${wlan0_psk} ${wlan0_chan} ${wlan0_rssi}
+				else
+					sta_mode ${index} ${wlan0_ssid} ${wlan0_psk}
+				fi
+			;;
+			1)
+				if [ "${wlan1_ap}" = "yes" ] || [ "${wlan1_ap}" = "y" ] || [ "${wlan1_ap}" = "ap" ]; then
+					ap_mode ${index} ${wlan1_ssid} ${wlan1_psk} ${wlan1_chan} ${wlan1_5g}
+				elif [ "${wlan1_ap}" = "mesh" ]; then
+					mesh_mode ${index} ${wlan1_ssid} ${wlan1_psk} ${wlan1_chan} ${wlan1_rssi}
+				else
+					sta_mode ${index} ${wlan1_ssid} ${wlan1_psk}
+				fi
+			;;
+			2)
+				if [ "${wlan2_ap}" = "yes" ] || [ "${wlan2_ap}" = "y" ] || [ "${wlan2_ap}" = "ap" ]; then
+					ap_mode ${index} ${wlan2_ssid} ${wlan2_psk} ${wlan2_chan} ${wlan2_5g}
+				elif [ "${wlan1_ap}" = "mesh" ]; then
+					mesh_mode ${index} ${wlan2_ssid} ${wlan2_psk} ${wlan2_chan} ${wlan2_rssi}
+				else
+					sta_mode ${index} ${wlan2_ssid} ${wlan2_psk}
+				fi
+			;;
+			esac
+		}
+	done
+}
+
+start_datalink()
+{
+	stty -F /dev/ttyS1 raw speed 115200 cs8 -cstopb -parenb -crtscts -echo >/dev/null
+	[ -x /usr/sbin/datalink ] && {
+		/usr/sbin/datalink -u 1 -S ${src_addr} -D ${dst_addr} >/dev/null 2>&1 &
+	}
+}
+
+start_ser2net()
+{
+	stty -F /dev/ttyS1 raw speed 115200 cs8 -cstopb -parenb -crtscts -echo >/dev/null
+	if [ "${src_addr}" = "${dst_addr}" ]; then
+		[ -x /usr/sbin/ser2net ] && {
+			/usr/sbin/ser2net -c /etc/ser2net.conf
+		}
+	else
+		[ -x /usr/sbin/socat ] && {
+			/usr/sbin/socat /dev/ttyS1,raw,b115200,nonblock=1,ignoreeof UDP4-DATAGRAM:${dst_addr}:3020,reuseaddr &
+		}
+	fi
+}
+
+start_audiolink()
+{
+	[ -x /usr/sbin/audiolink ] && {
+		if [ "${src_addr}" = "${dst_addr}" ]; then
+			/usr/sbin/audiolink -vv -PN -c 2 -f S16_LE -r 48000 -R 12000 --buffer-size=1152 --period-size=192 &
+		else
+			/usr/sbin/audiolink -vv -CN -c 1 -f S16_LE -r 48000 --buffer-size=1152 --period-size=192 --remote-addr=${dst_addr} &
+		fi
+	}
+}
+
+start_dataProxy()
+{
+	export LD_LIBRARY_PATH=/usbproxy/depends   
+	chmod +x /usbproxy/proxyserver
+	chmod +x /usbproxy/depends/usbmuxd
+	chmod +x /usbproxy/usb_daemon
+	#chmod +x /usbproxy/rw_bootflag
+	/usbproxy/depends/usbmuxd -p &
+	/usbproxy/usb_daemon
+	#/usbproxy/rw_bootflag
+}
+
+
+echo 3 > /proc/sys/kernel/panic
+echo 4 > /proc/sys/kernel/printk
+
+echo "start network ---"
+start_network
+
+echo "start dnsmasq service ---"
+/etc/init.d/dnsmasq start
+
+echo "start dropbear service ---"
+/etc/init.d/dropbear start
+
+
+echo "start wifi connect ---"
+wifi_connect
+
+echo "start datalink ---"
+start_datalink
+
+#echo "rf ability 7 1" >/proc/net/csw2200-l/wlan0/odm/cmd
+#echo "rf band 1" >/proc/net/csw2200-l/wlan0/odm/cmd
+
+echo "start_dataProxy ---"
+start_dataProxy
+
+echo "set gpio34 high"
+echo 34 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio34/direction
+echo 1 > /sys/class/gpio/gpio34/value 
+echo "set gpio34 ok"
+
+#echo "start ser2net ---"
+#start_ser2net
+
+#echo "start audiolink ---"
+#start_audiolink
+
+root@TinaLinux:/# 
+# >>> cat /etc/shadow
+cat /etc/shadow
+root::1:0:99999:7:::
+daemon:*:0:0:99999:7:::
+ftp:*:0:0:99999:7:::
+network:*:0:0:99999:7:::
+nobody:*:0:0:99999:7:::
+root@TinaLinux:/# 
+# >>> cat /etc/passwd
+cat /etc/passwd
+root:x:0:0:root:/root:/bin/ash
+daemon:*:1:1:daemon:/var:/bin/false
+ftp:*:55:55:ftp:/home/ftp:/bin/false
+network:*:101:101:network:/var:/bin/false
+nobody:*:65534:65534:nobody:/var:/bin/false
+root@TinaLinux:/# 
+# >>> cat /etc/dnsmasq.conf
+cat /etc/dnsmasq.conf
+# Change the following lines if you want dnsmasq to serve SRV
+# records.
+# You may add multiple srv-host lines.
+# The fields are <name>,<target>,<port>,<priority>,<weight>
+
+# A SRV record sending LDAP for the example.com domain to
+# ldapserver.example.com port 289
+#srv-host=_ldap._tcp.example.com,ldapserver.example.com,389
+
+# Two SRV records for LDAP, each with different priorities
+#srv-host=_ldap._tcp.example.com,ldapserver.example.com,389,1
+#srv-host=_ldap._tcp.example.com,ldapserver.example.com,389,2
+
+# A SRV record indicating that there is no LDAP server for the domain
+# example.com
+#srv-host=_ldap._tcp.example.com
+
+# The following line shows how to make dnsmasq serve an arbitrary PTR
+# record. This is useful for DNS-SD.
+# The fields are <name>,<target>
+#ptr-record=_http._tcp.dns-sd-services,"New Employee Page._http._tcp.dns-sd-services"
+
+# Change the following lines to enable dnsmasq to serve TXT records.
+# These are used for things like SPF and zeroconf.
+# The fields are <name>,<text>,<text>...
+
+#Example SPF.
+#txt-record=example.com,"v=spf1 a -all"
+
+#Example zeroconf
+#txt-record=_http._tcp.example.com,name=value,paper=A4
+
+# Provide an alias for a "local" DNS name. Note that this _only_ works
+# for targets which are names from DHCP or /etc/hosts. Give host
+# "bert" another name, bertrand
+# The fields are <cname>,<target>
+#cname=bertand,bert
+resolv-file=/etc/resolv.dnsmasq.conf
+strict-order
+cache-size=1000
+interface=br0
+min-cache-ttl=3600
+dhcp-range=192.168.42.140,192.168.42.199,255.255.255.0
+all-servers
+dhcp-sequential-ip
+dhcp-option=option:router,192.168.42.6
+dhcp-option=option:dns-server,192.168.42.6,221.162.66.66,221.162.77.77
+listen-address=127.0.0.1,192.168.42.6
+root@TinaLinux:/# 
+# >>> cat /etc/hostapd-wlan.conf
+cat /etc/hostapd-wlan.conf
+##### hostapd configuration file ##############################################
+
+interface=wlan0
+ctrl_interface=/var/run/hostapd
+ssid=test0001
+channel=3
+wpa=2
+wpa_passphrase=87654321
+bridge=br0
+
+
+##### Wi-Fi Protected Setup (WPS) #############################################
+
+eap_server=1
+
+# WPS state
+# 0 = WPS disabled (default)
+# 1 = WPS enabled, not configured
+# 2 = WPS enabled, configured
+wps_state=2
+
+uuid=12345678-9abc-def0-1234-56789abcdef0
+
+# Device Name
+# User-friendly description of device; up to 32 octets encoded in UTF-8
+device_name=CSW2200
+
+# Manufacturer
+# The manufacturer of the device (up to 64 ASCII characters)
+manufacturer=Cloudsight
+
+# Model Name
+# Model of the device (up to 32 ASCII characters)
+model_name=CSW_AP
+
+# Model Number
+# Additional device description (up to 32 ASCII characters)
+model_number=WLAN_CU
+
+# Serial Number
+# Serial number of the device (up to 32 characters)
+serial_number=12345
+
+# Primary Device Type
+# Used format: <categ>-<OUI>-<subcateg>
+# categ = Category as an integer value
+# OUI = OUI and type octet as a 4-octet hex-encoded value; 0050F204 for
+#       default WPS OUI
+# subcateg = OUI-specific Sub Category as an integer value
+# Examples:
+#   1-0050F204-1 (Computer / PC)
+#   1-0050F204-2 (Computer / Server)
+#   5-0050F204-1 (Storage / NAS)
+#   6-0050F204-1 (Network Infrastructure / AP)
+device_type=6-0050F204-1
+
+# OS Version
+# 4-octet operating system version number (hex string)
+os_version=01020300
+
+# Config Methods
+# List of the supported configuration methods
+config_methods=label display push_button keypad
+
+
+##### default configuration #######################################
+
+driver=nl80211
+#beacon_int=100
+hw_mode=g
+ieee80211n=1
+wme_enabled=1
+ht_capab=[SHORT-GI-20]
+#ht_capab=[SHORT-GI-20][SHORT-GI-40][HT40+]
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=CCMP
+max_num_sta=8
+wpa_group_rekey=86400
+root@TinaLinux:/# 
+# >>> cat /etc/init.d/rc.modules
+cat /etc/init.d/rc.modules
+#!/bin/sh
+
+echo "--- run rc.modules ---"
+
+[ -f /usr/lib/modules/csw2200.ko ] && {
+	echo "insmod csw2200 module ---"
+	insmod /usr/lib/modules/csw2200.ko
+}
+[ -f /usr/lib/modules/csw2200-l.ko ] && {
+	echo "insmod csw2200-l module ---"
+	insmod /usr/lib/modules/csw2200-l.ko 
+}
+[ -f /usr/lib/modules/csw2200-lm.ko ] && {
+	echo "insmod csw2200-lm module ---"
+	insmod /usr/lib/modules/csw2200-lm.ko
+}
+[ -f /usr/lib/modules/csw2201.ko ] && {
+	echo "insmod csw2201 module ---"
+	insmod /usr/lib/modules/csw2201.ko
+}
+[ -f /usr/lib/modules/csw2201-l.ko ] && {
+	echo "insmod csw2201-l module ---"
+	insmod /usr/lib/modules/csw2201-l.ko
+}
+[ -f /usr/lib/modules/csw2201-lm.ko ] && {
+	echo "insmod csw2201-lm module ---"
+	insmod /usr/lib/modules/csw2201-lm.ko
+}
+[ -f /usr/lib/modules/plat.ko ] && {
+	echo "insmod plat module ---"
+	insmod /usr/lib/modules/plat.ko 
+}
+[ -f /usr/lib/modules/8812cu.ko ] && {
+	echo "insmod 8812cu module ---"
+	insmod /usr/lib/modules/8812cu.ko rtw_nb_config=6
+}
+[ -f /usr/lib/modules/88x2cu.ko ] && {
+	echo "insmod 88x2cu module ---"
+	insmod /usr/lib/modules/88x2cu.ko rtw_nb_config=6
+}
+[ -f /usr/lib/modules/8821cu.ko ] && {
+	echo "insmod 8821cu module ---"
+	insmod /usr/lib/modules/8821cu.ko
+}
+[ -f /usr/lib/modules/88x2cs.ko ] && {
+	echo "insmod 88x2cs module ---"
+	insmod /usr/lib/modules/88x2cs.ko
+}
+
+root@TinaLinux:/# 
+# >>> cat /usr/bin/hotplug.sh
+cat /usr/bin/hotplug.sh
+#!/bin/sh
+
+# remove
+if [ "${ACTION}" == "remove" ]; then
+    MOUNTPOINT="$(grep -w "^/dev/${MDEV}" /proc/mounts | awk '{print $2}')"
+    [ -n "${MOUNTPOINT}" ] \
+        && /bin/umount -l ${MOUNTPOINT} 2>/dev/null 1>/dev/null
+    exit 0
+fi
+
+# add
+if [ "${ACTION}" == "add" ]; then
+    case ${MDEV} in
+        mmcblk[0-9])
+            [ -d "/sys/block/${MDEV}/${MDEV}p1" ] && exit 0
+            MOUNTPOINT=/mnt/SDCARD
+            ;;
+        mmcblk[0-9]p[0-9])
+            MOUNTPOINT=/mnt/SDCARD
+            ;;
+        sd[a-z])
+            [ -d "/sys/block/${MDEV}/${MDEV}1" ] && exit 0
+            MOUNTPOINT=/mnt/exUDISK
+            ;;
+        sd[a-z][0-9])
+            MOUNTPOINT=/mnt/exUDISK
+            ;;
+        *)
+            exit 0
+            ;;
+    esac
+    for fstype in vfat ext4
+    do
+        [ "${fstype}" = "ext4" -a -x "/usr/sbin/e2fsck" ] \
+            && e2fsck -p /dev/${MDEV} >/dev/null
+        /bin/mount -t ${fstype} -o utf8 /dev/${MDEV} ${MOUNTPOINT} && exit 0
+    done
+    [ ! -b "/dev/${MDEV}" -a -f "/sys/block/${MDEV%p*}/${MDEV}/uevent" ] \
+        && echo add > /sys/block/${MDEV%p*}/${MDEV}/uevent
+fi
+
+exit 0
+root@TinaLinux:/# 
+# >>> cat /usr/bin/monitor-selfboot.sh
+cat /usr/bin/monitor-selfboot.sh
+#!/bin/sh
+
+######################################################################
+# file monitor-selfboot.sh
+# version 2.0.0
+# date 2017-10-11
+# author liumingyuan <liumingyuan@allwinnertech.com>
+# Copyright (c) 2017 Allwinner Technology. All Rights Reserved.
+######################################################################
+
+index=0
+storage(){
+	local a
+	local lc
+	local n
+	local count
+	local tmp
+	if [ -f /tmp/processlog ];then
+		lc=`cat /tmp/processlog|wc -l`
+	else
+		return 1
+	fi
+	a=1
+	[ $lc -ne 0 ] && until [ $a -gt $lc ]
+	do
+		n=$a
+		tp=$(awk 'NR=='$n' {print $1}' /tmp/processlog)
+		count=`ps -w|grep "$tp"|grep -v grep|wc -l`
+		if [ $count -ne 0 ]; then
+			tmp=$(awk 'NR=='$n' {print}' /tmp/processlog)
+			echo "$tmp" >> /tmp/monitorprocess
+			eval ptm$index=\"$tmp\"
+			let index++
+		fi
+		let a++
+	done
+}
+print(){
+	local g=0
+	until [ $g -eq $index ]
+	do
+		eval echo \$ptm$index
+		let g++
+	done
+}
+monitor(){
+	local x=0
+	local T
+	[ $index -ne 0 ] && until [ $x -eq $index ]
+	do
+		print
+		eval T="\$ptm$x"
+		count=`ps -w|grep "$T"|grep -v grep|wc -l`
+		if [ $count -eq 0 ]; then
+			eval exec $T &
+		fi
+		let x++
+	done
+}
+while true
+do
+	sleep 10s
+	if [ -f /tmp/processlog ];then
+		break
+	fi
+done
+storage
+[ $? -eq 0 ] && while true
+do
+	monitor
+	sleep 1s
+done >/dev/null
+root@TinaLinux:/# 
+# >>> ls -la /usr/sbin /etc/hotplug.d
+ls -la /usr/sbin /etc/hotplug.d
+/etc/hotplug.d:
+drwxrwxr-x    7 root     root            76 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    1 root     root             0 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+drwxr-xr-x    2 root     root             3 Apr 11  2023 <0x1b>[1;34mdhcp<0x1b>[0m
+drwxrwxr-x    2 root     root            34 Apr 11  2023 <0x1b>[1;34miface<0x1b>[0m
+drwxr-xr-x    2 root     root             3 Apr 11  2023 <0x1b>[1;34mneigh<0x1b>[0m
+drwxr-xr-x    2 root     root            36 Apr 11  2023 <0x1b>[1;34mntp<0x1b>[0m
+drwxr-xr-x    2 root     root             3 Apr 11  2023 <0x1b>[1;34mtftp<0x1b>[0m
+
+/usr/sbin:
+drwxr-xr-x    2 root     root           613 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    6 root     root            74 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+-rwxr-xr-x    1 root     root         75504 Apr 11  2023 <0x1b>[1;32malsactl<0x1b>[0m
+-rwxrwxr-x    1 root     root         34764 Apr 11  2023 <0x1b>[1;32maudiolink<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mbrctl<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mchroot<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mcrond<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxrwxr-x    1 root     root         30892 Apr 11  2023 <0x1b>[1;32mcswpriv<0x1b>[0m
+-rwxrwxr-x    1 root     root         34712 Apr 11  2023 <0x1b>[1;32mdatalink<0x1b>[0m
+-rwxr-xr-x    1 root     root        176624 Apr 11  2023 <0x1b>[1;32mdnsmasq<0x1b>[0m
+-rwxr-xr-x    1 root     root        149072 Apr 11  2023 <0x1b>[1;32mdropbear<0x1b>[0m
+-rwxrwxr-x    1 root     root        610008 Apr 11  2023 <0x1b>[1;32mhostapd<0x1b>[0m
+-rwxrwxr-x    1 root     root         47284 Apr 11  2023 <0x1b>[1;32mhostapd_cli<0x1b>[0m
+-rwxrwxr-x    1 root     root           247 Apr 11  2023 <0x1b>[1;32mhotplug.sh<0x1b>[0m
+-rwxrwxr-x    1 root     root         37752 Apr 11  2023 <0x1b>[1;32mifrename<0x1b>[0m
+lrwxrwxrwx    1 root     root            21 Apr 11  2023 <0x1b>[1;36minsmod<0x1b>[0m -> <0x1b>[1;32m../../sbin/kmodloader<0x1b>[0m
+-rwxrwxr-x    1 root     root         92484 Apr 11  2023 <0x1b>[1;32miperf<0x1b>[0m
+-rwxr-xr-x    1 root     root         75584 Apr 11  2023 <0x1b>[1;32miw<0x1b>[0m
+-rwxrwxr-x    1 root     root         34856 Apr 11  2023 <0x1b>[1;32miwconfig<0x1b>[0m
+-rwxrwxr-x    1 root     root         27956 Apr 11  2023 <0x1b>[1;32miwevent<0x1b>[0m
+-rwxrwxr-x    1 root     root         25552 Apr 11  2023 <0x1b>[1;32miwgetid<0x1b>[0m
+-rwxrwxr-x    1 root     root         39008 Apr 11  2023 <0x1b>[1;32miwlist<0x1b>[0m
+-rwxrwxr-x    1 root     root         26652 Apr 11  2023 <0x1b>[1;32miwpriv<0x1b>[0m
+-rwxrwxr-x    1 root     root         25444 Apr 11  2023 <0x1b>[1;32miwspy<0x1b>[0m
+lrwxrwxrwx    1 root     root            21 Apr 11  2023 <0x1b>[1;36mlsmod<0x1b>[0m -> <0x1b>[1;32m../../sbin/kmodloader<0x1b>[0m
+-rwxr-xr-x    1 root     root         34600 Apr 11  2023 <0x1b>[1;32mmkfs.jffs2<0x1b>[0m
+lrwxrwxrwx    1 root     root            21 Apr 11  2023 <0x1b>[1;36mmodinfo<0x1b>[0m -> <0x1b>[1;32m../../sbin/kmodloader<0x1b>[0m
+lrwxrwxrwx    1 root     root            21 Apr 11  2023 <0x1b>[1;36mmodprobe<0x1b>[0m -> <0x1b>[1;32m../../sbin/kmodloader<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mntpd<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxr-xr-x    1 root     root            45 Apr 11  2023 <0x1b>[1;32mntpd-hotplug<0x1b>[0m
+-rwxr-xr-x    1 root     root          1051 Apr 11  2023 <0x1b>[1;32mopkg-key<0x1b>[0m
+-rwxrwxr-x    1 root     root         14867 Apr 11  2023 <0x1b>[1;32mreload.sh<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mrfkill<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+lrwxrwxrwx    1 root     root            21 Apr 11  2023 <0x1b>[1;36mrmmod<0x1b>[0m -> <0x1b>[1;32m../../sbin/kmodloader<0x1b>[0m
+-rwxrwxr-x    1 root     root         93376 Apr 11  2023 <0x1b>[1;32mser2net<0x1b>[0m
+-rwxrwxr-x    1 root     root        219808 Apr 11  2023 <0x1b>[1;32msocat<0x1b>[0m
+lrwxrwxrwx    1 root     root            17 Apr 11  2023 <0x1b>[1;36mudhcpd<0x1b>[0m -> <0x1b>[1;32m../../bin/busybox<0x1b>[0m
+-rwxrwxr-x    1 root     root          4064 Apr 11  2023 <0x1b>[1;32mwakeonlan<0x1b>[0m
+-rwxrwxr-x    1 root     root         87964 Apr 11  2023 <0x1b>[1;32mwpa_cli<0x1b>[0m
+-rwxrwxr-x    1 root     root       1215824 Apr 11  2023 <0x1b>[1;32mwpa_passphrase<0x1b>[0m
+-rwxrwxr-x    1 root     root       3090824 Apr 11  2023 <0x1b>[1;32mwpa_supplicant<0x1b>[0m
+root@TinaLinux:/# 
+# >>> grep -v '^#' /etc/ser2net.conf
+grep -v '^#' /etc/ser2net.conf
+
+BANNER:banner:Welcome to ser2net TCP port \p\r\n
+
+BANNER:banner1:Welcome to ser2net TCP port \p device \d\r\n\
+second line \
+third line\r\n
+
+BANNER:banner2:this is ser2net TCP port \p device \d\r\n\
+second line \
+third line\r\n
+
+BANNER:banner3:this is ser2net TCP port \p device \d  serial parms \s\r\n
+
+SIGNATURE:signature1:ser2net port ttyS2
+
+RS485CONF:rs485port1:0:0:0:0
+
+
+TRACEFILE:tw1:/tmp/tw-\p-\Y-\M-\D-\H:\i:\s.\U
+TRACEFILE:tr1:/tmp/tr-\p-\Y-\M-\D-\H:\i:\s.\U
+
+OPENSTR:open1:Open str\r\n
+
+CLOSESTR:close1:close str\r\n
+
+
+CLOSEON:closehtml:</html>
+
+
+2003:raw:5:/dev/ttyS2:9600
+2004:raw:5:/dev/ttyS3:115200
+2005:raw:5:/dev/ttyS4:9600
+2006:raw:5:/dev/ttyS5:9600
+2007:raw:5:/dev/ttyS6:9600 tw=tw1 tr=tr1
+3001:telnet:0:/dev/ttyS0:19200 remctl banner1
+3011:telnet:3:/dev/ttyS0:19200 banner2
+3003:telnet:0:/dev/ttyS2:9600 banner3
+3003:telnet:0:/dev/ttyS2:9600 signature1 rs485=rs485port1
+3004:telnet:0:/dev/ttyS3:115200
+3005:telnet:0:/dev/ttyS4:9600
+3006:telnet:0:/dev/ttyS5:9600 open1 net-to-dev-bufsize=128
+3007:telnet:0:/dev/ttyS6:9600 close1 dev-to-net-bufsize=128
+5001:rawlp:10:/dev/lp0
+
+3020:telnet:0:/dev/ttyS1:115200 remctl telnet_brk_on_sync -chardelay \
+	max-connections=3
+udp,3020:raw:0:/dev/ttyS1:115200 remctl telnet_brk_on_sync \
+	-chardelay kickolduser max-connections=3 net-to-dev-bufsize=65536
+
+
+
+
+
+
+DEVICE:MyUSBPort:/dev/serial/by-path/pci-0000:00:1d.0-usb-0:1.8.2.2:1.0-port0
+DEFAULT:speed:115200
+
+3021:telnet:0:MyUSBPort:banner2 open1 close1 remctl closehtml		\
+	chardelay-scale=15 chardelay-min=500 chardelay-max=10000	\
+	max-connections=2
+
+3022:telnet:0:sol.lan -U minyard -P test i-ipmi:115200 banner
+3023:telnet:0:sol.lan -U admin -P admin t-crb8800-ipmi-1:115200 banner
+
+ROTATOR:4001:3021 3022 3023
+
+root@TinaLinux:/# 
+# >>> echo PROBE3_DONE
+echo PROBE3_DONE
+PROBE3_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_03.log

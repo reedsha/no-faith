@@ -1,0 +1,173 @@
+# Read-only TinaLinux V3s serial probe (pass4)
+# Started: 2026-12-02T18:07:31
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 3.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> iwconfig wlan0
+iwconfig wlan0
+wlan0     IEEE 802.11an  ESSID:"Drone-957626"  Nickname:"<WIFI@REALTEK>"
+          Mode:Managed  Frequency:5.18 GHz  Access Point: BC:FD:0C:95:76:26   
+          Bit Rate:144.4 Mb/s   Sensitivity:0/0  
+          Retry:off   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+          Link Quality=50/100  Signal level=70/100  Noise level=0/100
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
+
+root@TinaLinux:/# 
+# >>> wpa_cli -i wlan0 status
+wpa_cli -i wlan0 status
+[CTRL_IFACE] wlan0: 'STATUS'
+bssid=bc:fd:0c:95:76:26
+freq=5180
+ssid=Drone-957626
+id=0
+mode=station
+pairwise_cipher=NONE
+group_cipher=NONE
+key_mgmt=NONE
+wpa_state=COMPLETED
+address=34:7d:e4:6e:c0:96
+uuid=b19c5d05-57b5-5a89-b610-be9a04ac7976
+root@TinaLinux:/# 
+# >>> ping -c 2 -W 1 172.50.10.1
+ping -c
+# >>> cat /proc/net/arp
+
+# >>> ifconfig br0; ifconfig wlan0
+ifconfig br0; ifconfig wlan0
+ping: invalid number 'ifconfig'
+wlan0     Link encap:Ethernet  HWaddr 34:7D:E4:6E:C0:96  
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:985 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:2208 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:105372 (102.9 KiB)  TX bytes:215584 (210.5 KiB)
+
+root@TinaLinux:/# 
+# >>> netstat -anp
+netstat -anp
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      203/dnsmasq
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      177/dropbear
+netstat: /proc/net/tcp6: No such file or directory
+udp        0      0 0.0.0.0:53              0.0.0.0:*                           203/dnsmasq
+udp        0      0 0.0.0.0:67              0.0.0.0:*                           203/dnsmasq
+netstat: /proc/net/udp6: No such file or directory
+netstat: /proc/net/raw6: No such file or directory
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags       Type       State         I-Node PID/Program name    Path
+unix  2      [ ACC ]     STREAM     LISTENING       1824 274/usbmuxd         /var/run/usbmuxd
+unix  6      [ ]         DGRAM                      1592 94/syslogd          /dev/log
+unix  2      [ ]         DGRAM                      1947 263/wpa_supplicant  /var/run/wpa_supplicant/wlan0
+unix  2      [ ]         DGRAM                      1733 203/dnsmasq         
+unix  2      [ ]         DGRAM                      2062 274/usbmuxd         
+unix  2      [ ]         DGRAM                      1589 95/klogd            
+unix  2      [ ]         DGRAM                      1759 177/dropbear        
+root@TinaLinux:/# 
+# >>> ps
+ps
+  PID USER       VSZ STAT COMMAND
+    1 root      1100 S    /sbin/init
+    2 root         0 SW   [kthreadd]
+    3 root         0 DW   [kworker/0:0]
+    4 root         0 IW<  [kworker/0:0H]
+    5 root         0 IW   [kworker/u2:0]
+    6 root         0 IW<  [mm_percpu_wq]
+    7 root         0 SW   [ksoftirqd/0]
+    8 root         0 IW   [rcu_sched]
+    9 root         0 IW   [rcu_bh]
+   10 root         0 SW   [migration/0]
+   11 root         0 SW   [cpuhp/0]
+   12 root         0 SW   [kdevtmpfs]
+   13 root         0 IW<  [netns]
+   14 root         0 SW   [oom_reaper]
+   15 root         0 IW<  [writeback]
+   16 root         0 SW   [kcompactd0]
+   17 root         0 IW<  [crypto]
+   18 root         0 IW<  [kblockd]
+   19 root         0 IW<  [cfg80211]
+   20 root         0 IW   [kworker/0:1]
+   21 root         0 IW<  [watchdogd]
+   22 root         0 SW   [kswapd0]
+   42 root         0 SW   [spi0]
+   43 root         0 IW   [kworker/u2:1]
+   46 root         0 SW   [irq/23-sunxi-mm]
+   47 root         0 SW   [irq/24-sunxi-mm]
+   48 root         0 IW   [kworker/0:2]
+   51 root         0 IW<  [kworker/0:1H]
+   70 root         0 SWN  [jffs2_gcd_mtd4]
+   94 root      1100 S    /sbin/syslogd -n -m 0
+   95 root      1100 S    /sbin/klogd -n
+  143 root         0 SW   [RTW_CMD_THREAD]
+  177 root       812 S    /usr/sbin/dropbear -F -P /var/run/dropbear.1.pid
+  203 nobody    1192 S    /usr/sbin/dnsmasq -C /etc/dnsmasq.conf
+  263 root      4128 S    /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/tmp/wp
+  274 root      2300 S    /usbproxy/depends/usbmuxd -p
+  279 root      1100 S    -/bin/sh
+  280 root      1724 S    /usbproxy/usb_daemon
+  706 root      1100 R    ps
+root@TinaLinux:/# 
+# >>> dmesg | tail -n 25
+dmesg | tail -n 25
+[  115.600000] RTW: NAT25: Lookup ARP
+[  115.600000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  157.310000] RTW: NAT25: Lookup ARP
+[  157.310000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  157.320000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  166.800000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  166.800000] RTW: NAT25: Lookup ARP
+[  166.800000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  201.030000] RTW: NAT25: Lookup ARP
+[  201.030000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  201.030000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  218.080000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  218.080000] RTW: NAT25: Lookup ARP
+[  218.080000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  244.950000] RTW: NAT25: Lookup ARP
+[  244.950000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  244.950000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  269.280000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  269.280000] RTW: NAT25: Lookup ARP
+[  269.280000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  289.030000] RTW: NAT25: Lookup ARP
+[  289.030000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  289.030000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  311.050000] RTW: rtw_wx_get_rts, rts_thresh=2347
+[  311.050000] RTW: rtw_wx_get_frag, frag_len=2346
+root@TinaLinux:/# 
+# >>> socat -T1 /dev/null TCP:172.50.10.1:22,connect-timeout=1 && echo OPEN22
+socat -T1 /dev/null TCP:172.50.10.1:22,connect-timeout=1 && ec
+ho OPEN22
+1970/01/01 00:05:22 socat[709] E read(6, 0x56010, 8192): Connection refused
+root@TinaLinux:/# 
+# >>> socat -T1 /dev/null TCP:172.50.10.1:23,connect-timeout=1 && echo OPEN23
+socat -T1 /dev/null TCP:172.50.10.1:23,connect-timeout=1 && ec
+ho OPEN23
+OPEN23
+root@TinaLinux:/# 
+# >>> socat -T1 /dev/null TCP:172.50.10.1:80,connect-timeout=1 && echo OPEN80
+socat -T1 /dev/null TCP:172.50.10.1:80,connect-timeout=1 && ec
+ho OPEN80
+OPEN80
+root@TinaLinux:/# 
+# >>> socat -T1 /dev/null TCP:172.50.10.1:554,connect-timeout=1 && echo OPEN554
+socat -T1 /dev/null TCP:172.50.10.1:554,connect-timeout=1 && e
+cho OPEN554
+OPEN554
+root@TinaLinux:/# 
+# >>> socat -T1 /dev/null TCP:172.50.10.1:7878,connect-timeout=1 && echo OPEN7878
+socat -T1 /dev/null TCP:172.50.10.1:7878,connect-timeout=1 && 
+echo OPEN7878
+OPEN7878
+root@TinaLinux:/# 
+# >>> echo PROBE4_DONE
+echo PROBE4_DONE
+PROBE4_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_04.log

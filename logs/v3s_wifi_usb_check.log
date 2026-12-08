@@ -1,0 +1,164 @@
+# Read-only TinaLinux V3s serial probe (usb_wifi_check)
+# Started: 2026-12-02T19:05:04
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 4.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> ls -la /sys/module/8812cu/parameters/ /proc/net/rtl* 2>&1
+ls -la /sys/module/8n/rtl* 2>&1
+/proc/net/rtl88x2cu:
+dr-xr-xr-x    3 root     root             0 Jan  1 00:33 <0x1b>[1;34m.<0x1b>[0m
+dr-xr-xr-x    4 root     root             0 Jan  1 00:33 <0x1b>[1;34m..<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mchplan_id_list<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mchplan_test<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mchplan_ver<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mcountry_chplan_map<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mdrv_cfg<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mglobal_op_class<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mhalmac_info<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mhw_rate_map_test<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mlog_level<0x1b>[0m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:33 <0x1b>[0;0mver_info<0x1b>[0m
+dr-xr-xr-x    3 root     root             0 Jan  1 00:33 <0x1b>[1;34mwlan0<0x1b>[0m
+
+/sys/module/8812cu/parameters/:
+drwxr-xr-x    2 root     root             0 Jan  1 00:33 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    7 root     root             0 Jan  1 00:28 <0x1b>[1;34m..<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mif2name<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mifname<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_FileMaskEfuse<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_GLNA_type<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_OffEfuseMask<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_RFE_type<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_TxBBSwing_2G<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_TxBBSwing_5G<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_adaptivity_en<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_adaptivity_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_adaptivity_th_edcca_hl_diff<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_adaptivity_th_l2h_ini<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_advnace_ota<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_ampdu_enable<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_amplifier_type_2g<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_amplifier_type_5g<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_antdiv_cfg<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_antdiv_type<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_antenna_gain<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_ap_fwd_b2u_flags<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_ap_src_b2u_flags<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_beamform_cap<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_busy_thresh<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_bw_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_ch_switch_offload<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_channel<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_channel_plan<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_check_hw_status<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_chip_version<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_country_code<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_decrypt_phy_file<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_dfs_region_domain<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_drv_ant_band_switch<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_drv_log_level<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_dynamic_agg_enable<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_en_dyn_rrsr<0x1b>[0m
+-rw-r--r--    1 ro<0xff><0xd5><0xcd><0x89><0xcd><0xcd>m[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_excl_chs<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_full_ch_in_p2p_handshake<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_halrf_ability<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_hiq_filter<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_ht_enable<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_hw_wps_pbc<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_hwpdn_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_hwpwrp_detect<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_initmac<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_ips_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_iqk_fw_offload<0x1b>[0m
+-rw-r--r--    1 root     root          4096 JanK<0xd1><0xdd>}<0xb1><0x89><0xad><0xb5><0xbd><0x91><0x95>m[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_load_phy_file<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_low_power<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_lps_1t1r<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_lps_chk_by_tp<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_lps_level<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_max_bss_cnt<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_max_roaming_times<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_mp_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_nb_config<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_network_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_notch_filter<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_pci_dynamic_aspm_linkctrl<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_phy_file_path<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_phydm_ability<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_pll_ref_clk_sel<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_power_mgnt<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_powertracking_type<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_pwrtrim_enable<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_qos_opt_enable<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_quick_addba_req<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_recvbuf_nr<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rfintfs<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rrsr_value<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_ampdu_amsdu<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_ampdu_sz_limit_1ss<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_ampdu_sz_limit_2ss<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_ampdu_sz_limit_3ss<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_ampdu_sz_limit_4ss<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_nss<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_path_lmt<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rx_stbc<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rxgain_offset_2g<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rxgain_offset_5gh<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rxgain_offset_5gl<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_rxgain_offset_5gm<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_scan_interval_thr<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_single_ant_path<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_smart_ps<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_stbc_cap<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_switch_usb_mode<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_2g_a<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_2g_b<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_2g_c<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_2g_d<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_5g_a<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_5g_b<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_5g_c<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_target_tx_pwr_5g_d<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_trx_path_bmp<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_tsf_update_pause_factor<0x1b>[0m
+-rw-r--r--    1 root     root          4096 Jan  1 00:33 <0x1b>[0;0mrtw_tsf_update_restore_factor<0x1b>[0m
+-rw-r--r--    1 root     root          4096<0xe0>
+# >>> ls -la /proc/net/rtl*/wlan0/ 2>&1 | head -n 40
+
+# >>> iwpriv wlan0 2>&1 | head -n 35
+
+# >>> cat /sys/module/8812cu/parameters/rtw_nb_config 2>&1
+
+# >>> ls -la /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/
+
+# >>> cat /sys/class/udc/musb-hdrc.1.auto/state 2>&1
+
+# >>> cat /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/vbus
+cat /sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/vbu
+s
+Vbus on, timeout 1100 msec
+root@TinaLinux:/# 
+# >>> grep -nE '8812|rmmod|nb|iwpriv|gpio|musb' /usr/sbin/reload.sh
+grep -nE '8812|rmmod|nb|iwpriv|gpio|musb' /usr/sbin/reload.sh
+418:		echo "rmmod csw2200 module ---"
+419:		rmmod csw2200
+422:		echo "rmmod csw2200-l module ---"
+423:		rmmod csw2200-l
+426:		echo "rmmod csw2200-lm module ---"
+427:		rmmod csw2200-lm
+430:		echo "rmmod csw2201 module ---"
+431:		rmmod csw2201
+434:		echo "rmmod csw2201-l module ---"
+435:		rmmod csw2201-l
+438:		echo "rmmod csw2201-lm module ---"
+439:		rmmod csw2201-lm
+root@TinaLinux:/# 
+# >>> echo CHECK_DONE
+echo CHECK_DONE
+CHECK_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_wifi_usb_check.log

@@ -1,0 +1,7 @@
+dev:    size   erasesize  name
+mtd0: 000e0000 00001000 "u-boot"
+mtd1: 00020000 00001000 "dtb"
+mtd2: 00400000 00001000 "kernel"
+mtd3: 00700000 00001000 "rootfs"
+mtd4: 003ff000 00001000 "rootfs_data"
+mtd5: 00001000 00001000 "flag"

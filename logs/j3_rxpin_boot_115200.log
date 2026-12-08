@@ -1,0 +1,6 @@
+# Passive UART capture (listen-only)
+# Started: 2026-12-02T16:01:29
+# Port: /dev/ttyUSB0 | Baud: 115200 | Duration: until Ctrl-C
+[+ 13.823s] (   6B) HEX: f8 fc 00 00 00 00 | ASCII: ......
+[+ 14.024s] (   3B) HEX: 00 00 e0 | ASCII: ...
+[+ 15.025s] (   1B) HEX: 00 | ASCII: .

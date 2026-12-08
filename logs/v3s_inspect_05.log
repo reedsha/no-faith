@@ -1,0 +1,186 @@
+# Read-only TinaLinux V3s serial probe (pass5)
+# Started: 2026-12-02T18:37:33
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 4.5s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> cat /proc/net/arp
+cat /proc/net/arp
+IP address       HW type     Flags       HW address            Mask     Device
+172.50.10.1      0x1         0x0         bc:fd:0c:95:76:26     *        br0
+root@TinaLinux:/# 
+# >>> wget -T 2 -q -O - http://172.50.10.1/ | head -c 600
+wget -T 2 -q -O - http://172.50.10.1/ | head -c 600
+Segmentation fault
+root@TinaLinux:/# 
+# >>> echo | socat -T2 - TCP:172.50.10.1:23 | head -c 400
+
+# >>> echo '{"msg_id":257,"token":0}' | socat -T2 - TCP:172.50.10.1:7878
+
+# >>> printf 'DESCRIBE rtsp://172.50.10.1/live RTSP/1.0\r\nCSeq: 1\r\n\r\n' | socat -T2 - TCP:172.50.10.1:554
+printf 'DESCRIBE rtsp://172.50.10.1/live RTSP/1.0\r\nCSeq: 1\r
+\n\r\n' | socat -T2 - TCP:172.50.10.1:554
+1970/01/01 00:07:23 socat[758] E connect(5, AF=2 172.50.10.1:554, 16): Host is unreachable
+root@TinaLinux:/# 
+# >>> strings /usr/sbin/datalink | grep -E '[0-9]{2,5}|tty|udp|tcp|172|port|Usage' | head -n 45
+strings /usr/sbin/datalink | grep -E '[0-9]{2,5}|tty|udp|tcp|1
+72|port|Usage' | head -n 45
+open uart port err
+udp send%d,%s
+===========udp===============
+Unsupported data size
+Unsupported parity
+Unsupported stop bits
+WLAN05G
+Command    : AT+WLAN05G=<YES/NO/5G/2G>
+WLAN15G
+Command    : AT+WLAN15G=<YES/NO/5G/2G>
+WLAN25G
+Command    : AT+WLAN25G=<YES/NO/5G/2G>
+192.168.42.4
+192.168.42.6
+/dev/ttyS1
+GCC: (OpenWrt/Linaro GCC 6.4-2017.11 2017-11) 6.4.1
+root@TinaLinux:/# 
+# >>> strings /usbproxy/usb_daemon | grep -iE 'proxy|usb|172|port|ip|eth|rndis|mux|aoa|android|iphone' | head -n 45
+strings /usbproxy/usb_daemon | grep -iE 'proxy|usb|172|port|ip
+|eth|rndis|mux|aoa|android|iphone' | head -n 45
+proxyserver
+/tmp/proxyserver
+proxyserver &
+/rom/usbproxy/proxyserver
+/home/xww/MyProject/dataproxy/src
+/home/xww/MyProject/dataproxy/src
+_ZNK9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEplEi
+/home/xww/MyProject/dataproxy/src/daemon.cpp
+_ZN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEmmEi
+_ZN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEmmEv
+_ZNK9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4baseEv
+/home/xww/MyProject/dataproxy/build
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_NS6_IPcS4_EESB_
+_ZNK9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEdeEv
+_ZNK9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEdeEv
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_RKS4_
+_ZN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEpLEi
+_ZSt19__iterator_categoryIPKcENSt15iterator_traitsIT_E17iterator_categoryERKS3_
+_ZNK9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEmiEi
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_jc
+_ZN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC4Ev
+_ZN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEpLEi
+_ZSt17rethrow_exceptionNSt15__exception_ptr13exception_ptrE
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEN9__gnu_cxx17__normal_iteratorIPcS4_EESt16initializer_listIcE
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_PcSA_
+_ZN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEppEi
+_ZNK9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEptEv
+_ZNK9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEixEi
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_
+_ZNK9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4baseEv
+_ZNSt14pointer_traitsIPKcE10pointer_toERS0_
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_S8_j
+_ZN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC4ERKS2_
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEN9__gnu_cxx17__normal_iteratorIPKcS4_EEjc
+_ZN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEmIEi
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_S8_S8_
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag
+_ZN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEmIEi
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPKcS4_EES9_S8_
+_ZNK9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEplEi
+_ZNSt14pointer_traitsIPcE10pointer_toERc
+rethrow_exception
+_ZN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC4Ev
+_ZN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEppEv
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE16_M_construct_auxIPKcEEvT_S8_St12__false_type
+root@TinaLinux:/# 
+# >>> strings /usbproxy/proxyserver | grep -iE '172\.50|rtsp|7878|10005|port|udp|tcp|mav|cfly|drone|usbmux' | head -n 60
+strings /usbproxy/proxyserver | grep -iE '172\.50|rtsp|7878|10
+005|port|udp|tcp|mav|cfly|drone|usbmux' | head -n 60
+17iOSUsbMuxListener
+19myiOSUsbMuxListener
+St23_Sp_counted_ptr_inplaceI19myiOSUsbMuxListenerSaIS0_ELN9__gnu_cxx12_Lock_policyE2EE
+St23_Sp_counted_ptr_inplaceI16iOSUsbMuxManagerSaIS0_ELN9__gnu_cxx12_Lock_policyE2EE
+ping 172.50.10.1 -c 2 -w 2 
+****** close 7878 ******
+172.50.10.1
+****** connect 7878 success ******
+UDP Error, ErrorNo = {}
+processHttpMsg, CLOSE, msgId={}, ackId={}, connId={}, port={}, data={}
+processFtpMsg, start, ip={}, port={}, data={}
+processFtpMsg, stop, ip={}, port={}
+fly update, fileName = {}, type = {}, ip = {}, port = {}
+processTTyMsg, version, msgId={}, ackId={}, connId={}, ip={}, port={}
+processTTyMsg, switch method, msgId={}, ackId={}, connId={}, ip={}, port={}
+***** Tcp create error, port = {} *****
+***** Tcp create success *****, port = {}
+TCP Connect Faield, No object ip = {}, port = {}
+TCP Connect Error ip = {}, port = {}
+TCP Connect Success ip = {}, port = {}
+processTcpMsg SEND Failed, Cannot Find Connection msgId={}, ackId={}, connId={}, port={}
+tcp send failed msgId={}, ackId={}, connId={}, port={}, ret = {}
+processTcpMsg, CLOSE msgId={}, ackId={}, connId={}, ip = {}, port={}
+tcp close success msgId={}, ackId={}, connId={}, port={}
+tcp close failed connId={}, port={}
+***** Tcp create error *****,port = {}
+UDP processUdpMsg, CREATE, msgId={}, ackId={}, connId={}, port={}
+udp send failed, no connection connId={}, ip={}, port={}
+udp send failed,connId={}, ip={}, port={}
+processUdpMsg, CLOSE, msgId={}, ackId={}, connId={}, port={}
+udp close success connId={}, port={}
+*St19_Sp_counted_deleterIPN5qlink3udpEZN3tty5startEvEUlT_E1_SaIvELN9__gnu_cxx12_Lock_policyE2EE
+open port {} failed
+PORT %d,%d,%d,%d,%d,%d
+cflydrone-2022
+tcp receive thread started
+/home/xww/MyProject/dataproxy-923/src/src/net/TcpClient.c
+TcpClientConnect socket_fd is invalid
+tcp send error socket_fd invalid, server_ip = %s, server_port = %d, local_port = %d
+tcp send error errno=%d, %s
+***** close tcp port 7878 *****
+/home/xww/MyProject/dataproxy-923/src/src/net/TcpServer.c
+udp receive thread started
+/home/xww/MyProject/dataproxy-923/src/src/net/UdpHelper.c
+UDP Recv Error, remote sokect closed
+UdpHelperSend socket_fd is invalid
+St22_Maybe_get_result_typeISt7_Mem_fnIM16iOSUsbMuxManagerFvvEEvE
+St22_Weak_result_type_implISt7_Mem_fnIM16iOSUsbMuxManagerFvvEEE
+St17_Weak_result_typeISt7_Mem_fnIM16iOSUsbMuxManagerFvvEEE
+St5_BindIFSt7_Mem_fnIM16iOSUsbMuxManagerFvvEEPS1_EE
+NSt6thread11_State_implISt12_Bind_simpleIFSt7_Mem_fnIM16iOSUsbMuxManagerFvvEEPS3_EEEE
+*ZN16iOSUsbMuxManager13StartUsbTimerEvEUlPN5qlink4linkEE_
+*ZN16iOSUsbMuxManager17StartConnectTimerEvEUlPN5qlink4linkEE_
+*St19_Sp_counted_deleterIPN5qlink10link_timerEZN16iOSUsbMuxManager17StartConnectTimerEvEUlPNS0_4linkEE_SaIvELN9__gnu_cxx12_Lock_policyE2EE
+*St19_Sp_counted_deleterIPN5qlink10link_timerEZN16iOSUsbMuxManager13StartUsbTimerEvEUlPNS0_4linkEE_SaIvELN9__gnu_cxx12_Lock_policyE2EE
+UsbMux receive thread started
+usbmuxd_recv, ret={}, mFd = {}
+recv from usbmuxd failed
+UsbMux receive thread stopped
+usbmuxd_connect failed, fd={}, {}
+root@TinaLinux:/# wlan0: CTRL-EVENT-SSID-REENABLED id=0 ssid="Drone-957626"
+
+# >>> ls -la /sys/bus/usb/devices/ /usr/lib/modules/ 2>/dev/null
+ls -la /sys/bus/usb/devices/ /usr/lib/modules/ 2>/dev/null
+/sys/bus/usb/devices/:
+drwxr-xr-x    2 root     root             0 Jan  1 00:00 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    4 root     root             0 Jan  1 00:00 <0x1b>[1;34m..<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:07 <0x1b>[1;36m1-0:1.0<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a000.usb/usb1/1-0:1.0<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:00 <0x1b>[1;36m1-1<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a000.usb/usb1/1-1<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:00 <0x1b>[1;36m1-1.2<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a000.usb/usb1/1-1/1-1.2<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:07 <0x1b>[1;36m1-1.2:1.0<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a000.usb/usb1/1-1/1-1.2/1-1.2:1.0<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:07 <0x1b>[1;36m1-1:1.0<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a000.usb/usb1/1-1/1-1:1.0<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:07 <0x1b>[1;36m2-0:1.0<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a400.usb/usb2/2-0:1.0<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:07 <0x1b>[1;36m3-0:1.0<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/usb3/3-0:1.0<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:00 <0x1b>[1;36musb1<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a000.usb/usb1<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:00 <0x1b>[1;36musb2<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c1a400.usb/usb2<0x1b>[0m
+lrwxrwxrwx    1 root     root             0 Jan  1 00:00 <0x1b>[1;36musb3<0x1b>[0m -> <0x1b>[1;34m../../../devices/platform/soc/1c19000.usb/musb-hdrc.1.auto/usb3<0x1b>[0m
+
+/usr/lib/modules/:
+drwxrwxr-x    2 root     root            32 Apr 11  2023 <0x1b>[1;34m.<0x1b>[0m
+drwxr-xr-x    5 root     root           786 Apr 11  2023 <0x1b>[1;34m..<0x1b>[0m
+-rw-------    1 root     root       2888868 Apr 11  2023 <0x1b>[0;0m8812cu.ko<0x1b>[0m
+root@TinaLinux:/# 
+# >>> echo PROBE5_DONE
+echo PROBE5_DONE
+PROBE5_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_05.log

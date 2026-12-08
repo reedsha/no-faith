@@ -1,0 +1,496 @@
+# Passive UART capture (listen-only)
+# Started: 2026-12-02T17:04:45
+# Port: /dev/ttyUSB0 | Baud: 115200 | Mode: text | Duration: until Ctrl-C
+<0x00><0xf0><<0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x80><0x00><0x00><0x01><0x00><0x10><0x00><0x06><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x01><0x81><0x00><0xfc>B<0x80><0x00><0x00><0x00><0x02>!<0x00><0x00><0x02><0x00><0x00><0x00><0x00>	<0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x00><0x0e><0x00><0x00><0x00><0x00><0x00><0x00><0x02><0x00><0x00><0x00><0x00><0xff><0xff><0xff><0xff><0xff><0xff><0xfe><0x00><0x00><0xc8><0x00><0x00><0x00>
+U-Boot SPL 2017.01 (Mar 15 2023 - 20:42:48)
+entry sunxi_board_init
+DRAM: 64 MiB
+Trying to boot from sunxi SPI
+
+U-Boot 2017.01 (Mar 15 2023 - 20:42:48 -0700) Allwinner Technology
+
+CPU:   Allwinner V3s (SUN8I 1681)
+Model: Lichee Pi Zero
+DRAM:  64 MiB
+MMC:   SUNXI SD/MMC: 0
+SF: Detected zb25vq128a with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial@01c28000
+Out:   serial@01c28000
+Err:   serial@01c28000
+
+
+U-Boot 2017.01 (Mar 15 2023 - 20:42:48 -0700) Allwinner Technology
+
+CPU:   Allwinner V3s (SUN8I 1681)
+Model: Lichee Pi Zero
+DRAM:  64 MiB
+MMC:   SUNXI SD/MMC: 0
+SF: Detected zb25vq128a with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial@01c28000
+Out:   serial@01c28000
+Err:   serial@01c28000
+Net:   phy interface0
+
+Warning: ethernet@1c30000 (eth0) using random MAC address - 9e:b1:0d:d5:5d:55
+eth0: ethernet@1c30000
+do_spi_flash_getbadstarttimes
+do_spi_flash_probe argc=2,argv[0]=probe,argv[1]=0,argv[2]=<NULL>
+SF: Detected zb25vq128a with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+do_spi_flash_getbadstarttimes ret=0
+do_spi_flash_getbadstarttimes
+do_spi_flash_probe argc=2,argv[0]=probe,argv[1]=0,argv[2]=<NULL>
+SF: Detected zb25vq128a with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+16 bytes written, 0 bytes skipped in 0.37s, speed 409 B/s
+spi_flash_write times=1
+Hit any key to stop autoboot:  1 <0x08><0x08><0x08> 0 
+do_spi_flash_probe argc=2,argv[0]=probe,argv[1]=0,argv[2]=<NULL>
+SF: Detected zb25vq128a with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+argc=4,argv[0]=read,argv[1]=41800000,argv[2]=e0000,argv[3]=10000
+device 0 offset 0xe0000, size 0x10000
+offset=0x43dac72a,len=0xe0000,buf=00000000
+SF: 65536 bytes @ 0xe0000 Read: OK
+argc=4,argv[0]=read,argv[1]=41000000,argv[2]=100000,argv[3]=380000
+device 0 offset 0x100000, size 0x380000
+offset=0x43dac72a,len=0x100000,buf=00000000
+SF: 3670016 bytes @ 0x100000 Read: OK
+## Booting kernel from Legacy Image at 41000000 ...
+   Image Name:   Linux-4.14.212
+   Image Type:   ARM Linux Kernel Image (uncompressed)
+   Data Size:    3321848 Bytes = 3.2 MiB
+   Load Address: 40008000
+   Entry Point:  40008000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 41800000
+   Booting using the fdt blob at 0x41800000
+   Loading Kernel Image ... OK
+   Loading Device Tree to 42df9000, end 42dff12c ... OK
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 4.14.212 (iven@ubuntu) (gcc version 6.4.1 (OpenWrt/Linaro GCC 6.4-2017.11 2017-11)) #10 SMP Thu Mar 16 00:03:42 PDT 2023
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Lichee Pi Zero
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] On node 0 totalpages: 16384
+[    0.000000] free_area_init_node: node 0, pgdat c0934780, node_mem_map c3f7a000
+[    0.000000]   Normal zone: 128 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 16384 pages, LIFO batch:3
+[    0.000000] percpu: Embedded 15 pages/cpu s29132 r8192 d24116 u61440
+[    0.000000] pcpu-alloc: s29132 r8192 d24116 u61440 alloc=15*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 16256
+[    0.000000] Kernel command line: console=ttyS0,115200 loglevel=8 earlyprintk=ttyS0,115200 panic=3 rootwait init=/pseudo_init rdinit=/rdinit root=/dev/mtdblock3 partitions=dtb@mtdblock1:kernel@mtdblock2:rootfs@mtdblock3:rootfs_data@mtdblock4:flag@mtdblock5
+[    0.000000] PID hash table entries: 256 (order: -2, 1024 bytes)
+[    0.000000] Dentry cache hash table entries: 8192 (order: 3, 32768 bytes)
+[    0.000000] Inode-cache hash table entries: 4096 (order: 2, 16384 bytes)
+[    0.000000] Memory: 56156K/65536K available (5120K kernel code, 212K rwdata, 1168K rodata, 1024K init, 234K bss, 9380K reserved, 0K cma-reserved, 0K highmem)
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+[    0.000000]     fixmap  : 0xffc00000 - 0xfff00000   (3072 kB)
+[    0.000000]     vmalloc : 0xc4800000 - 0xff800000   ( 944 MB)
+[    0.000000]     lowmem  : 0xc0000000 - 0xc4000000   (  64 MB)
+[    0.000000]     pkmap   : 0xbfe00000 - 0xc0000000   (   2 MB)
+[    0.000000]     modules : 0xbf000000 - 0xbfe00000   (  14 MB)
+[    0.000000]       .text : 0xc0008000 - 0xc0600000   (6112 kB)
+[    0.000000]       .init : 0xc0800000 - 0xc0900000   (1024 kB)
+[    0.000000]       .data : 0xc0900000 - 0xc0935320   ( 213 kB)
+[    0.000000]        .bss : 0xc09390b8 - 0xc0973c68   ( 235 kB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Hierarchical RCU implementation.
+[    0.000000] 	RCU event tracing is enabled.
+[    0.000000] 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[    0.000000] RCU: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.000000] sched_clock: 32 bits at 100 Hz, resolution 10000000ns, wraps every 21474836475000000ns
+[    0.000000] Console: colour dummy device 80x30
+[    0.050000] Calibrating delay loop... 2007.04 BogoMIPS (lpj=10035200)
+[    0.050000] pid_max: default: 32768 minimum: 301
+[    0.060000] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.060000] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.060000] CPU: Testing write buffer coherency: ok
+[    0.060000] /cpus/cpu@0 missing clock-frequency property
+[    0.060000] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.060000] Setting up static identity map for 0x40100000 - 0x40100060
+[    0.060000] Hierarchical SRCU implementation.
+[    0.060000] smp: Bringing up secondary CPUs ...
+[    0.060000] smp: Brought up 1 node, 1 CPU
+[    0.060000] SMP: Total of 1 processors activated (2007.04 BogoMIPS).
+[    0.060000] CPU: All CPU(s) started in SVC mode.
+[    0.060000] devtmpfs: initialized
+[    0.060000] random: get_random_bytes called from setup_net+0x34/0x10c with crng_init=0
+[    0.060000] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.060000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.060000] futex hash table entries: 256 (order: 2, 16384 bytes)
+[    0.060000] pinctrl core: initialized pinctrl subsystem
+[    0.060000] NET: Registered protocol family 16
+[    0.060000] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.080000] SCSI subsystem initialized
+[    0.080000] usbcore: registered new interface driver usbfs
+[    0.080000] usbcore: registered new interface driver hub
+[    0.080000] usbcore: registered new device driver usb
+[    0.080000] pps_core: LinuxPPS API ver. 1 registered
+[    0.080000] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.080000] PTP clock support registered
+[    0.080000] Advanced Linux Sound Architecture Driver Initialized.
+[    0.080000] clocksource: Switched to clocksource timer
+[    0.090000] NET: Registered protocol family 2
+[    0.090000] TCP established hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.090000] TCP bind hash table entries: 1024 (order: 1, 8192 bytes)
+[    0.090000] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.090000] UDP hash table entries: 256 (order: 1, 8192 bytes)
+[    0.090000] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+[    0.090000] NET: Registered protocol family 1
+[    0.090000] workingset: timestamp_bits=30 max_order=14 bucket_order=0
+[    0.090000] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.090000] jffs2: version 2.2. (NAND) <0xc2><0xa9> 2001-2006 Red Hat, Inc.
+[    0.100000] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.100000] io scheduler noop registered
+[    0.100000] io scheduler deadline registered
+[    0.100000] io scheduler cfq registered (default)
+[    0.100000] io scheduler mq-deadline registered
+[    0.100000] io scheduler kyber registered
+[    0.100000] sun4i-usb-phy 1c19400.phy: Couldn't request ID GPIO
+[    0.100000] sun8i-v3s-pinctrl 1c20800.pinctrl: initialized sunXi PIO driver
+[    0.160000] Serial: 8250/16550 driver, 8 ports, IRQ sharing disabled
+[    0.160000] console [ttyS0] disabled
+[    0.180000] 1c28000.serial: ttyS0 at MMIO 0x1c28000 (irq = 35, base_baud = 1500000) is a U6_16550A
+[    0.740000] console [ttyS0] enabled
+[    0.760000] 1c28800.serial: ttyS2 at MMIO 0x1c28800 (irq = 36, base_baud = 1500000) is a U6_16550A
+[    0.780000] m25p80 spi0.0: zb25vq128a (16384 Kbytes)
+[    0.780000] 6 ofpart partitions found on MTD device spi0.0
+[    0.790000] Creating 6 MTD partitions on "spi0.0":
+[    0.790000] 0x000000000000-0x0000000e0000 : "u-boot"
+[    0.800000] 0x0000000e0000-0x000000100000 : "dtb"
+[    0.800000] 0x000000100000-0x000000500000 : "kernel"
+[    0.810000] 0x000000500000-0x000000c00000 : "rootfs"
+[    0.820000] 0x000000c00000-0x000000fff000 : "rootfs_data"
+[    0.820000] 0x000000fff000-0x000001000000 : "flag"
+[    0.830000] libphy: Fixed MDIO Bus: probed
+[    0.830000] dwmac-sun8i 1c30000.ethernet: PTP uses main clock
+[    0.840000] dwmac-sun8i 1c30000.ethernet: No regulator found
+[    0.850000] dwmac-sun8i 1c30000.ethernet: Will use internal PHY
+[    0.850000] dwmac-sun8i 1c30000.ethernet: Current syscon value is not the default 148000 (expect 38000)
+[    0.860000] dwmac-sun8i 1c30000.ethernet: Chain mode enabled
+[    0.870000] dwmac-sun8i 1c30000.ethernet: No HW DMA feature register supported
+[    0.870000] dwmac-sun8i 1c30000.ethernet: Normal descriptors
+[    0.880000] dwmac-sun8i 1c30000.ethernet: RX Checksum Offload Engine supported
+[    0.890000] dwmac-sun8i 1c30000.ethernet: COE Type 2
+[    0.890000] dwmac-sun8i 1c30000.ethernet: TX Checksum insertion supported
+[    0.900000] libphy: stmmac: probed
+[    0.900000] usbcore: registered new interface driver rndis_wlan
+[    0.910000] usbcore: registered new interface driver cdc_ether
+[    0.920000] usbcore: registered new interface driver rndis_host
+[    0.920000] usbcore: registered new interface driver cdc_subset
+[    0.930000] usbcore: registered new interface driver ipheth
+[    0.930000] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    0.940000] ehci-platform: EHCI generic platform driver
+[    0.950000] ehci-platform 1c1a000.usb: EHCI Host Controller
+[    0.950000] ehci-platform 1c1a000.usb: new USB bus registered, assigned bus number 1
+[    0.960000] ehci-platform 1c1a000.usb: irq 26, io mem 0x01c1a000
+[    1.000000] ehci-platform 1c1a000.usb: USB 2.0 started, EHCI 1.00
+[    1.000000] hub 1-0:1.0: USB hub found
+[    1.010000] hub 1-0:1.0: 1 port detected
+[    1.010000] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    1.020000] ohci-platform: OHCI generic platform driver
+[    1.020000] ohci-platform 1c1a400.usb: Generic Platform OHCI controller
+[    1.030000] ohci-platform 1c1a400.usb: new USB bus registered, assigned bus number 2
+[    1.040000] ohci-platform 1c1a400.usb: irq 27, io mem 0x01c1a400
+[    1.110000] hub 2-0:1.0: USB hub found
+[    1.110000] hub 2-0:1.0: 1 port detected
+[    1.120000] usbcore: registered new interface driver usb-storage
+[    1.130000] udc-core: couldn't find an available UDC - added [g_ether] to list of pending drivers
+[    1.140000] sun6i-rtc 1c20400.rtc: rtc core: registered rtc-sun6i as rtc0
+[    1.140000] sun6i-rtc 1c20400.rtc: RTC enabled
+[    1.150000] i2c /dev entries driver
+[    1.150000] sunxi_wdt_probe
+[    1.160000] sunxi_wdt_stop
+[    1.160000] af devm_watchdog_register_device err=0x60000013
+[    1.170000] sunxi-wdt 1c20ca0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    1.240000] sunxi-mmc 1c0f000.mmc: base:0xc48d5000 irq:23
+[    1.300000] sunxi-mmc 1c10000.mmc: base:0xc48d9000 irq:24
+[    1.300000] usbcore: registered new interface driver usbhid
+[    1.310000] usbhid: USB HID core driver
+[    1.310000] sun4i-codec 1c22c00.codec: ASoC: /soc/codec-analog@01c23000 not registered
+[    1.320000] sun4i-codec 1c22c00.codec: Failed to register our card
+[    1.330000] NET: Registered protocol family 17
+[    1.330000] Registering SWP/SWPB emulation handler
+[    1.350000] usb_phy_generic usb_phy_generic.0.auto: usb_phy_generic.0.auto supply vcc not found, using dummy regulator
+[    1.360000] musb-hdrc musb-hdrc.1.auto: MUSB HDRC host driver
+[    1.360000] musb-hdrc musb-hdrc.1.auto: new USB bus registered, assigned bus number 3
+[    1.370000] hub 3-0:1.0: USB hub found
+[    1.380000] hub 3-0:1.0: 1 port detected
+[    1.380000] using random self ethernet address
+[    1.390000] using random host ethernet address
+[    1.390000] usb0: HOST MAC d2:ed:92:89:e7:db
+[    1.400000] usb0: MAC a6:b2:62:75:75:cd
+[    1.400000] using random self ethernet address
+[    1.400000] using random host ethernet address
+[    1.410000] g_ether gadget: Ethernet Gadget, version: Memorial Day 2008
+[    1.420000] g_ether gadget: g_ether ready
+[    1.420000] sun4i-codec 1c22c00.codec: Codec <-> 1c22c00.codec mapping ok
+[    1.430000] sun6i-rtc 1c20400.rtc: setting system clock to 1970-01-01 00:00:05 UTC (5)
+[    1.440000] vcc3v0: disabling
+[    1.440000] vcc5v0: disabling
+[    1.440000] ALSA device list:
+[    1.450000]   #0: V3s Audio Codec
+[    1.450000] random: fast init done
+[    1.460000] VFS: Mounted root (squashfs filesystem) readonly on device 31:3.
+[    1.470000] devtmpfs: mounted
+[    1.470000] Freeing unused kernel memory: 1024K
+[    1.570000] random: crng init done
+[    1.570000] musb-hdrc musb-hdrc.1.auto: VBUS_ERROR in b_idle (80, <SessEnd), retry #0, port1 00000100
+mount: mounting none on /dev failed: Resource busy
+[    1.920000] usb 1-1: new high-speed USB device number 2 using ehci-platform
+[    2.120000] hub 1-1:1.0: USB hub found
+[    2.120000] hub 1-1:1.0: 4 ports detected
+[    2.160000] overlayfs: upper fs does not support tmpfile.
+[    2.160000] overlayfs: upper fs does not support xattr.
+--- run rc.preboot ---
+[    2.450000] usb 1-1.2: new high-speed USB device number 3 using ehci-platform
+--- run rc.modules ---
+insmod 8812cu module ---
+[    3.660000] 8812cu: loading out-of-tree module taints kernel.
+[    3.690000] RTW: module init start
+[    3.700000] RTW: rtl88x2cu v5.12.1-12-g21bffd1.20210420
+[    3.700000] RTW: build time: Mar  7 2023 22:24:55
+[    3.710000] RTW: rtl88x2cu BT-Coex version = COEX20200922-1e1e
+[    3.710000] RTW: rtw_inetaddr_notifier_register
+[    3.720000] RTW: 
+[    3.720000] usb_endpoint_descriptor(0):
+[    3.720000] RTW: bLength=7
+[    3.730000] RTW: bDescriptorType=5
+[    3.730000] RTW: bEndpointAddress=84
+[    3.730000] RTW: wMaxPacketSize=512
+[    3.740000] RTW: bInterval=0
+[    3.740000] RTW: RT_usb_endpoint_is_bulk_in = 4
+[    3.750000] RTW: 
+[    3.750000] usb_endpoint_descriptor(1):
+[    3.750000] RTW: bLength=7
+[    3.750000] RTW: bDescriptorType=5
+[    3.760000] RTW: bEndpointAddress=5
+[    3.760000] RTW: wMaxPacketSize=512
+[    3.760000] RTW: bInterval=0
+[    3.770000] RTW: RT_usb_endpoint_is_bulk_out = 5
+[    3.770000] RTW: 
+[    3.770000] usb_endpoint_descriptor(2):
+[    3.780000] RTW: bLength=7
+[    3.780000] RTW: bDescriptorType=5
+[    3.780000] RTW: bEndpointAddress=6
+[    3.790000] RTW: wMaxPacketSize=512
+[    3.790000] RTW: bInterval=0
+[    3.790000] RTW: RT_usb_endpoint_is_bulk_out = 6
+[    3.800000] RTW: 
+[    3.800000] usb_endpoint_descriptor(3):
+[    3.800000] RTW: bLength=7
+[    3.810000] RTW: bDescriptorType=5
+[    3.810000] RTW: bEndpointAddress=87
+[    3.810000] RTW: wMaxPacketSize=64
+[    3.820000] RTW: bInterval=3
+[    3.820000] RTW: RT_usb_endpoint_is_int_in = 7, Interval = 3
+[    3.830000] RTW: 
+[    3.830000] usb_endpoint_descriptor(4):
+[    3.830000] RTW: bLength=7
+[    3.830000] RTW: bDescriptorType=5
+[    3.840000] RTW: bEndpointAddress=8
+[    3.840000] RTW: wMaxPacketSize=512
+[    3.840000] RTW: bInterval=0
+[    3.850000] RTW: RT_usb_endpoint_is_bulk_out = 8
+[    3.850000] RTW: nr_endpoint=5, in_num=2, out_num=3
+[    3.850000] 
+[    3.860000] RTW: USB_SPEED_HIGH
+[    3.860000] RTW: CHIP TYPE: RTL8822C
+[    3.880000] RTW: [HALMAC]55772M
+[    3.880000] HALMAC_MAJOR_VER = 1
+[    3.880000] HALMAC_PROTOTYPE_VER = 6
+[    3.880000] HALMAC_MINOR_VER = 6
+[    3.880000] HALMAC_PATCH_VER = 25
+[    3.900000] RTW: Chip Version Info: CHIP_8822C_U4_2T2R_RomVer(3)
+[    3.900000] RTW: config_chip_out_EP OutEpQueueSel(0x07), OutEpNumber(3)
+[    3.910000] RTW: ERROR [HALMAC][ERR]Dump efuse in suspend
+[    4.180000] RTW: is_valid_id_status: HALMAC_FEATURE_DUMP_LOGICAL_EFUSE
+[    4.180000] RTW: HW EFUSE
+[    4.190000] RTW: 0x000: 29 81 00 8F  FF 20 09 00  9A 04 E4 31  10 03 F1 EB  
+[    4.190000] RTW: 0x010: 50 50 50 50  50 50 45 45  48 48 48 00  00 00 FF FF  
+[    4.200000] RTW: 0x020: FF FF 60 60  60 60 55 55  55 55 54 54  52 52 52 52  
+[    4.210000] RTW: 0x030: 00 00 FF FF  00 FF 80 00  FF FF 56 56  56 56 56 56  
+[    4.210000] RTW: 0x040: 4C 4C 4E 4E  4E 00 00 00  FF FF FF FF  5C 5C 5D 5D  
+[    4.220000] RTW: 0x050: 56 56 56 56  56 4E 4E 4E  4E 4E 00 00  FF FF 00 FF  
+[    4.230000] RTW: 0x060: 80 00 FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.240000] RTW: 0x070: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.240000] RTW: 0x080: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.250000] RTW: 0x090: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.260000] RTW: 0x0A0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.260000] RTW: 0x0B0: FF FF FF FF  FF FF FF FF  7F 67 FF 00  FF FF FF FF  
+[    4.270000] RTW: 0x0C0: FF 01 00 11  00 6B FF FF  00 33 03 FF  FF FF FF FF  
+[    4.280000] RTW: 0x0D0: 1C 20 FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.280000] RTW: 0x0E0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.290000] RTW: 0x0F0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.300000] RTW: 0x100: F0 94 65 D3  58 C5 FF FF  CD F0 FF FF  FF FF FF FF  
+[    4.310000] RTW: 0x110: 67 67 FC A0  D8 D8 FD FF  35 8C FF FF  FF FF FF FF  
+[    4.310000] RTW: 0x120: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.320000] RTW: 0x130: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.330000] RTW: 0x140: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.330000] RTW: 0x150: DA 0B 12 C8  FF 7E 02 34  7D E4 6E C0  96 09 03 52  
+[    4.340000] RTW: 0x160: 65 61 6C 74  65 6B 0E 03  38 30 32 2E  31 31 61 63  
+[    4.350000] RTW: 0x170: 20 4E 49 43  08 03 31 32  33 34 35 36  FF FF FF FF  
+[    4.360000] RTW: 0x180: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.360000] RTW: 0x190: FC FE FF FF  00 00 21 0F  FF FF FF FF  FF FF FF FF  
+[    4.370000] RTW: 0x1A0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.380000] RTW: 0x1B0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.380000] RTW: 0x1C0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.390000] RTW: 0x1D0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.400000] RTW: 0x1E0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.410000] RTW: 0x1F0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.410000] RTW: 0x200: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.420000] RTW: 0x210: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.430000] RTW: 0x220: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.430000] RTW: 0x230: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.440000] RTW: 0x240: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.450000] RTW: 0x250: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.450000] RTW: 0x260: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.460000] RTW: 0x270: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.470000] RTW: 0x280: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.480000] RTW: 0x290: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.480000] RTW: 0x2A0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.490000] RTW: 0x2B0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.500000] RTW: 0x2C0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.500000] RTW: 0x2D0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.510000] RTW: 0x2E0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.520000] RTW: 0x2F0: FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  
+[    4.530000] RTW: EEPROM ID = 0x8129
+[    4.530000] RTW: EEPROM Version = 0
+[    4.530000] RTW: Hal_EfuseParseTxPowerInfo tpt_mode=0, PG with PWR_IDX
+[    4.540000] RTW: EEPROM Regulatory=0x01
+[    4.540000] RTW: EEPROM Board Type=0x00
+[    4.550000] RTW: EEPROM Disable BT-coex, ant_num=1
+[    4.550000] RTW: hal_com_config_channel_plan chplan:0x7F
+[    4.560000] RTW: EEPROM crystal_cap=0x67
+[    4.560000] RTW: EEPROM ThermalMeter=0x1e
+[    4.560000] RTW: EEPROM efuse[0xc9]=0x33 is valid
+[    4.570000] RTW: EEPROM Customer ID=0x6b
+[    4.570000] RTW: EEPROM SupportRemoteWakeup=0
+[    4.580000] RTW: EEPROM PAType_2G is 0x0, ExternalPA_2G = 0
+[    4.580000] RTW: EEPROM PAType_5G is 0x0, external_pa_5g = 0
+[    4.590000] RTW: EEPROM LNAType_2G is 0x0, ExternalLNA_2G = 0
+[    4.590000] RTW: EEPROM LNAType_5G is 0x0, external_lna_5g = 0
+[    4.600000] RTW: EEPROM TypeGPA = 0x0
+[    4.600000] RTW: EEPROM TypeAPA = 0x0
+[    4.610000] RTW: EEPROM TypeGLNA = 0x0
+[    4.610000] RTW: EEPROM TypeALNA = 0x0
+[    4.620000] RTW: EEPROM rfe_type=0x3
+[    4.620000] RTW: EEPROM USB Switch=0
+[    4.620000] RTW: EEPROM VID = 0x94F0, PID = 0xD365
+[    4.650000] RTW: SetHwReg: bMacPwrCtrlOn=1
+[    4.650000] RTW: rtl8822c_fw_dl fw source from array
+[    4.800000] RTW: _rtw_hal_set_fw_rsvd_page((null)) Get [ NOR ] RsvdPageNUm  ==>
+[    4.800000] RTW: LocPsPoll: 4
+[    4.810000] RTW: WARN Invalid rate 0x0 in MRateToHwRate
+[    4.810000] RTW: LocNullData: 5
+[    4.820000] RTW: WARN Invalid rate 0x0 in MRateToHwRate
+[    4.820000] RTW: LocQosNull: 6
+[    4.820000] RTW: WARN Invalid rate 0x0 in MRateToHwRate
+[    4.830000] RTW: _rtw_hal_set_fw_rsvd_page((null)) Get [ NOR ] RsvdPageNUm <==
+[    4.840000] RTW: _cfg_drv_rsvd_pg_num: request 7 pages => halmac 8 pages success
+[    4.870000] RTW: rtl8822c_fw_dl Download Firmware from array success
+[    4.870000] RTW: NIC FW Version:9 SubVersion:10 FW size:196088
+[    4.880000] RTW: SetHwReg: bMacPwrCtrlOn=0
+[    4.890000] RTW: hal_read_mac_hidden_rpt OK! (1, 10ms), fwdl:1, id:0x19
+[    4.900000] RTW: EEPROM Disable BT-coex by hal_spec
+[    4.910000] RTW: rtw_hal_read_chip_info in 1000 ms
+[    4.910000] RTW: [RF_PATH] ver_id.RF_TYPE:RF_2T2R
+[    4.920000] RTW: [RF_PATH] HALSPEC's rf_reg_trx_path_bmp:0x33, rf_reg_path_avail_num:2, max_tx_cnt:2
+[    4.920000] RTW: [RF_PATH] PG's trx_path_bmp:0x33, max_tx_cnt:0
+[    4.930000] RTW: [RF_PATH] Registry's trx_path_bmp:0x00, tx_path_lmt:0, rx_path_lmt:0
+[    4.940000] RTW: [RF_PATH] HALDATA's trx_path_bmp:0x33, max_tx_cnt:2
+[    4.940000] RTW: [RF_PATH] HALDATA's rf_type:RF_2T2R, NumTotalRFPath:2
+[    4.950000] RTW: rtw_hal_rfpath_init trx_path_bmp:0x33(RF_2T2R), NumTotalRFPath:2, max_tx_cnt:2
+[    4.960000] RTW: [TRX_Nss] HALSPEC - tx_nss:2, rx_nss:2
+[    4.960000] RTW: [TRX_Nss] Registry - tx_nss:0, rx_nss:0
+[    4.970000] RTW: [TRX_Nss] HALDATA - tx_nss:2, rx_nss:2
+[    4.980000] RTW: rtw_hal_trxnss_init tx_nss:2, rx_nss:2
+[    4.980000] RTW: txpath=0x3, rxpath=0x3
+[    4.980000] RTW: txpath_1ss:0x1, num:1
+[    4.990000] RTW: txpath_2ss:0x3, num:2
+[    4.990000] RTW: init_mlme_default_rate_set: support OFDM
+[    5.000000] RTW: NR_RECVBUFF: 8, recvbuf_nr: 8
+[    5.000000] RTW: MAX_RECVBUF_SZ: 32768
+[    5.010000] RTW: NR_PREALLOC_RECV_SKB: 8
+[    5.010000] RTW: rtw_alloc_macid((null)) if1, mac_addr:ff:ff:ff:ff:ff:ff macid:1
+[    5.020000] RTW: rtw_init_pwrctrl_priv: IPS_mode=0, LPS_mode=2, LPS_level=0, LPS_1T1R=0
+[    5.030000] RTW: IQK FW offload:disable
+[    5.030000] RTW: init_phydm_cominfo: Fv=1 Cv=3
+[    5.040000] RTW: rtw_regsty_chk_target_tx_power_valid return _FALSE for band:0, path:0, rs:0, t:-1
+[    5.050000] RTW: retriveFromFile openFile path:/lib/firmware/PHY_REG_PG.txt fp=c31b3b40
+[    5.060000] RTW: retriveFromFile readFile, ret:4731
+[    5.060000] RTW: phy_ParseBBPgParaFile return 1
+[    5.070000] RTW: init_channel_set_from_rtk_priv((null)) ChannelPlan ID:0x7f, ch num:37
+[    5.070000] RTW: can't get autopm:
+[    5.080000] RTW: rtw_macaddr_cfg mac addr:34:7d:e4:6e:c0:96
+[    5.080000] RTW: bDriverStopped:True, bSurpriseRemoved:False, bup:0, hw_init_completed:0
+[    5.090000] RTW: rtw_cfg80211_init_wiphy_band:rf_type=2
+[    5.100000] RTW: [HT] HAL Support LDPC = 0x03
+[    5.100000] RTW: [HT] HAL Support STBC = 0x01
+[    5.110000] RTW: [HT] HAL Support LDPC = 0x03
+[    5.110000] RTW: [HT] HAL Support STBC = 0x01
+[    5.110000] RTW: [VHT] Support LDPC = 0x03
+[    5.120000] RTW: [VHT] Support STBC = 0x03
+[    5.120000] RTW: [VHT] Support Beamformee
+[    5.130000] RTW: [VHT] Support MU-MIMO STA
+[    5.130000] RTW: rtw_build_vht_cap_ie, line821, Set MAX MPDU len = 11454 bytes
+[    5.140000] RTW: [VHT] Declare supporting RX LDPC
+[    5.140000] RTW: [VHT] Declare supporting SGI 80MHz
+[    5.150000] RTW: [VHT] Declare supporting TX STBC
+[    5.150000] RTW: [VHT] Declare supporting RX STBC = 1
+[    5.160000] RTW: [VHT] Declare supporting SU Bfee
+[    5.160000] RTW: [VHT] Declare supporting MU Bfee
+[    5.170000] RTW: rtw_wiphy_alloc(phy0)
+[    5.170000] RTW: rtw_wdev_alloc(padapter=c48ed000)
+[    5.180000] RTW: rtw_wiphy_register(phy0)
+[    5.180000] RTW: Register RTW cfg80211 vendor cmd(0x67) interface
+[    5.190000] RTW: rtw_reg_notifier(phy0)
+[    5.190000] RTW: initiator:CORE, wiphy_idx:-1, type:USER
+[    5.190000] RTW: alpha2:00
+[    5.200000] RTW: dfs_region:UNSET
+[    5.200000] RTW: intersect:0
+[    5.200000] RTW: processed:0
+[    5.210000] RTW: country_ie_env:ANY
+[    5.210000] RTW: rtw_ndev_init(wlan0) if1 mac_addr=34:7d:e4:6e:c0:96
+[    5.220000] RTW: rtw_ndev_notifier_call(wlan0) state:16
+[    5.220000] RTW: cfg80211_rtw_get_txpower(wlan0) total max: -10000 mbm
+[    5.230000] RTW: rtw_ndev_notifier_call(wlan0) state:5
+[    5.240000] usbcore: registered new interface driver rtl88x2cu
+[    5.240000] RTW: module init ret=0
+--- run rc.final ---
+start network ---
+start dnsmasq service ---
+start dropbear service ---
+start wifi connect ---
+start wlan0 in STA mode ---
+start datalink ---
+stty: /dev/ttyS1: I/O error
+start_dataProxy ---
+Successfully initialized wpa_supplicant
+set gpio34 high
+set gpio34 ok
+
+
+BusyBox v1.27.2 () built-in shell (ash)
+
+ _____  _              __     _
+|_   _||_| ___  _ _   |  |   |_| ___  _ _  _ _
+  | |   _ |   ||   |  |  |__ | ||   || | ||_'_|
+  | |  | || | || _ |  |_____||_||_|_||___||_,_|
+  |_|  |_||_|_||_|_|  Tina is Based on OpenWrt!
+ ----------------------------------------------
+ Tina Linux (Neptune, 5C1C9C53)
+ ----------------------------------------------
+root@TinaLinux:/# 

@@ -1,0 +1,95 @@
+# Read-only TinaLinux V3s serial probe (pass6)
+# Started: 2026-12-02T19:20:27
+# Port: /dev/ttyUSB0 | Baud: 115200 | Wait timeout: 60.0s | Cmd timeout: 6.0s
+# Waiting for TinaLinux shell prompt...
+
+root@TinaLinux:/# 
+# Connected! Running read-only inspection...
+
+# >>> wpa_cli -i wlan0 status | grep -E 'ssid|freq|state'
+wpa_cli -i wlan0 status | grep -E 'ssid|freq|state'
+[CTRL_IFACE] wlan0: 'STATUS'
+bssid=bc:fd:0c:95:76:26
+freq=5180
+ssid=Drone-957626
+wpa_state=COMPLETED
+root@TinaLinux:/# 
+# >>> ping -c 1 -W 1 172.50.10.1
+ping -c 1 -W 1 172.50.10.1
+PING 172.50.10.1 (172.50.10.1): 56 data bytes
+64 bytes from 172.50.10.1: seq=0 ttl=64 time=2.500 ms
+
+--- 172.50.10.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 2.500/2.500/2.500 ms
+root@TinaLinux:/# 
+# >>> (printf 'GET / HTTP/1.0\r\nHost: 172.50.10.1\r\n\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:80 | head -c 500
+(printf 'GET / HTTP/1.0\r\nHost: 172.50.10.1\r\n\r\n'; sleep 1
+) | socat -T1 - TCP:172.50.10.1:80 | head -c 500
+HTTP/1.0 200 OK
+Connection: close
+Date: Sat, 01 Jan 2022 04:01:11 GMT
+Server: Cherokee/1.2.103b221205_ (UNIX)
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+	<title></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</head>
+
+<body>
+	<div id="main" style="height: 100%; text-align: centeroot@TinaLinux:/# 
+# >>> (sleep 1; printf '\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:23 | head -c 300
+(sleep 1; printf '\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.
+1:23 | head -c 300
+<0xff><0xfd><0x01><0xff><0xfd><0x1f><0xff><0xfb><0x01><0xff><0xfb><0x03>(none) login: 
+(none) login: 
+root@TinaLinux:/# 
+# >>> (printf '{"msg_id":257,"token":0}'; sleep 1) | socat -T1 - TCP:172.50.10.1:7878
+(printf '{"msg_id":257,"token":0}'; sleep 1) | socat -T1 - TCP
+:172.50.10.1:7878
+{"rval":0,"msg_id":257,"param":1}root@TinaLinux:/# 
+# >>> (printf 'DESCRIBE rtsp://172.50.10.1/live RTSP/1.0\r\nCSeq: 1\r\n\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:554 | head -c 600
+(printf 'DESCRIBE rtsp://172.50.10.1/live RTSP/1.0\r\nCSeq: 1\
+r\n\r\n'; sleep 1) | socat -T1 - TCP:172.50.10.1:554 | head -c 600
+RTSP/1.0 200 OK
+CSeq: 1
+Content-Type: application/sdp
+Content-Length: 174
+
+v=0
+m=video 0 RTP/AVP 96
+a=rtpmap:96 H264/90000
+a=fmtp:96 profile-level-id=4DE028;packetization-mode=1;sprop-parameter-sets=AAAAAWdNAB+NjUAoAt0IAABGUAAK/IAg,AAAAAWjuOIA=
+root@TinaLinux:/# 
+# >>> M=/sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto
+M=/sys/devices/platform/soc/1c19000.usb/musb-hdrc.1.auto
+root@TinaLinux:/# 
+# >>> echo 0 > /sys/class/gpio/gpio34/value; echo peripheral > $M/mode; sleep 1; cat $M/mode $M/vbus
+echo 0 > /sys/class/gpio/gpio34/value; echo peripheral > $M/mo
+de; sleep 1; cat $M/mode $M/vbus
+b_idle
+Vbus off, timeout 1100 msec
+root@TinaLinux:/# 
+# >>> dmesg | tail -n 10
+dmesg | tail -n 10
+[  450.320000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  450.320000] RTW: NAT25: Lookup ARP
+[  450.320000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  471.450000] RTW: NAT25: Lookup ARP
+[  471.450000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  471.450000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  482.320000] RTW: NAT25: Insert ARP, MAC=0202b5ebd87e
+[  482.320000] RTW: NAT25: Lookup ARP
+[  482.320000] RTW: NAT25: Lookup M:0202b5ebd87e N:01000000000000ac320afe000000000000
+[  491.170000] phy[  492.400000] musb-hdrc musb-hdrc.1.auto: VBUS_ERROR in b_idle (98, VALID), retry #0, port1 00000100
+ phy-1c19400.phy.0: Changing dr_mode to 2
+root@TinaLinux:/# 
+# >>> echo PROBE6_DONE
+echo PROBE6_DONE
+PROBE6_DONE
+root@TinaLinux:/# 
+# Inspection complete. Log saved to: /home/sealion/dev/drone/logs/v3s_inspect_06.log

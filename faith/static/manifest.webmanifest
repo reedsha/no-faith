@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "Faith Mini Local Console",
+  "short_name": "Faith Mini",
+  "description": "Local camera, media, host recording, and read-only flight telemetry for the C-Fly Faith Mini.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717"
+}
