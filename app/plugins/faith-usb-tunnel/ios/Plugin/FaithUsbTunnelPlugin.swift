@@ -15,7 +15,7 @@ public class FaithUsbTunnelPlugin: CAPPlugin, CAPBridgedPlugin {
     ]
 
     private let localPort: UInt16 = 18080
-    private var bridge: FmuxBridge?
+    private var fmuxBridge: FmuxBridge?
 
     public override func load() {
         super.load()
@@ -28,16 +28,16 @@ public class FaithUsbTunnelPlugin: CAPPlugin, CAPBridgedPlugin {
                 "localPort": Int(self.localPort)
             ], retainUntilConsumed: true)
         }
-        self.bridge = b
+        self.fmuxBridge = b
         b.start()
     }
 
     deinit {
-        bridge?.stop()
+        fmuxBridge?.stop()
     }
 
     @objc func getStatus(_ call: CAPPluginCall) {
-        let conn = bridge?.isConnected ?? false
+        let conn = fmuxBridge?.isConnected ?? false
         call.resolve([
             "connected": conn,
             "transport": conn ? "usbmux" : "none",
@@ -46,7 +46,7 @@ public class FaithUsbTunnelPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func reconnect(_ call: CAPPluginCall) {
-        bridge?.restartMux()
+        fmuxBridge?.restartMux()
         call.resolve(["ok": true])
     }
 
