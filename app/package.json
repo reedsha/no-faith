@@ -1,0 +1,18 @@
+{
+  "name": "faith-mini-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform Capacitor app for the C-Fly Faith Mini off-LAN dashboard (single-cable USB tunnel for Android AOA & iPhone usbmuxd).",
+  "scripts": {
+    "sync:www": "node scripts/sync-www.mjs",
+    "patch:android": "node scripts/patch-platforms.mjs android",
+    "patch:ios": "node scripts/patch-platforms.mjs ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "faith-usb-tunnel": "file:./plugins/faith-usb-tunnel"
+  }
+}

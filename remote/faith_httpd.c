@@ -347,6 +347,7 @@ static void send_http_response(
         "Content-Type: %s\r\n"
         "Content-Length: %zu\r\n"
         "Cache-Control: no-store\r\n"
+        "Access-Control-Allow-Origin: *\r\n"
         "X-Content-Type-Options: nosniff\r\n"
         "Connection: close\r\n"
         "%s\r\n",
@@ -1103,6 +1104,7 @@ static void handle_api_media_file(int client_fd, const char *raw_path, const cha
         "Content-Disposition: %s; filename=\"%s\"\r\n"
         "Accept-Ranges: bytes\r\n"
         "Cache-Control: no-store\r\n"
+        "Access-Control-Allow-Origin: *\r\n"
         "Connection: close\r\n"
         "%s%s%s"
         "%s%s%s\r\n",
@@ -1560,7 +1562,18 @@ static void *client_thread(void *arg) {
     if (q) { *q = '\0'; query = q + 1; }
 
     int keep_open = 0;
-    if (strcmp(method, "GET") == 0) {
+    if (strcmp(method, "OPTIONS") == 0) {
+        send_http_response(
+            fd,
+            204,
+            "No Content",
+            "text/plain",
+            "",
+            0,
+            "Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n"
+            "Access-Control-Allow-Headers: Content-Type, Range\r\n"
+        );
+    } else if (strcmp(method, "GET") == 0) {
         if (strcmp(target, "/") == 0 || strcmp(target, "/index.html") == 0) {
             handle_index(fd);
         } else if (strcmp(target, "/api/status") == 0) {

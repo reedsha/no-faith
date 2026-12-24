@@ -287,6 +287,10 @@ class RemoteHttpdTests(unittest.TestCase):
                         self.assertIn("ManagedMediaSource", html)
                         self.assertIn("VideoDecoder", html)
                         self.assertIn("buildFmp4Fragment", html)
+                        self.assertIn("buildFmp4FragmentForRec", html)
+                        self.assertIn("FaithUsbTunnel", html)
+                        self.assertIn("setFlightMode", html)
+                        self.assertIn("flightHud", html)
                         break
                 except Exception:
                     time.sleep(0.1)
@@ -328,6 +332,14 @@ class RemoteHttpdTests(unittest.TestCase):
                 telem = json.loads(r.read().decode())
                 self.assertEqual(telem["telemetry_status"], "live")
                 self.assertEqual(telem["remote"]["channels"]["ch9"], 1498)
+                self.assertEqual(r.headers.get("Access-Control-Allow-Origin"), "*")
+
+            # 3b) CORS preflight OPTIONS support
+            opt_req = urllib.request.Request(base + "/api/status", method="OPTIONS")
+            with urllib.request.urlopen(opt_req, timeout=2.0) as r:
+                self.assertEqual(r.status, 204)
+                self.assertEqual(r.headers.get("Access-Control-Allow-Origin"), "*")
+                self.assertIn("OPTIONS", r.headers.get("Access-Control-Allow-Methods", ""))
 
             # 4) WebSocket /ws/video RTP Single-NAL + FU-A depacketization
             ws = socket.create_connection(("127.0.0.1", http_port), timeout=3.0)

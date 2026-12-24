@@ -1,0 +1,12 @@
+{
+  "appId": "io.github.reedsha.nofaith",
+  "appName": "Faith Mini",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

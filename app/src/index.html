@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Faith Mini</title>
+  <style>
+    /* Clean Studio Design System (100% offline, zero external dependencies) */
+    :root {
+      --bg: #0c0c0e;
+      --surface: rgba(24, 24, 28, 0.88);
+      --surface-solid: #18181c;
+      --surface-2: rgba(44, 44, 50, 0.78);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #98989f;
+      --accent: #f59e0b;
+      --accent-ink: #1a1000;
+      --ok: #30d158;
+      --warn: #ffd60a;
+      --bad: #ff453a;
+      --glass: rgba(16, 16, 20, 0.62);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      min-height: 100%;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .dot { width: 7px; height: 7px; border-radius: 9999px; display: inline-block; background: var(--muted); flex-shrink: 0; }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+    }
+    .card-2 {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-top: calc(12px + env(safe-area-inset-top));
+      padding-left: calc(16px + env(safe-area-inset-left));
+      padding-right: calc(16px + env(safe-area-inset-right));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 4px;
+    }
+    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .link-sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    /* Hero Card */
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+    .hero-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .drone-svg { width: 64px; height: 64px; flex-shrink: 0; }
+    .cta-btn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 14px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .cta-btn:active { transform: scale(0.98); opacity: 0.92; }
+
+    /* Single Video Stage (Portrait Mini-Preview <-> Seamless Fullscreen Flight Mode) */
+    #videoStage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #videoStage canvas, #videoStage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .mini-chip {
+      position: absolute;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .mini-tl { top: 10px; left: 10px; }
+    .mini-tr { top: 10px; right: 10px; }
+    .mini-br { bottom: 10px; right: 10px; }
+
+    /* Bento Grid */
+    .bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bento-card { padding: 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); }
+    .bento-label { font-size: 12px; color: var(--muted); }
+    .bento-val { font-size: 15px; font-weight: 700; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bento-sub { font-size: 12px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .accent { color: var(--accent); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+
+    /* Alert Card */
+    .alert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .alert-title { font-size: 13px; font-weight: 600; }
+    .alert-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Connection Banner */
+    .usb-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 214, 10, 0.12);
+      border: 1px solid rgba(255, 214, 10, 0.35);
+      font-size: 12px;
+    }
+    .pill-btn {
+      padding: 7px 12px;
+      border-radius: 9999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Telemetry Tab */
+    .sticks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .stick-card { display: flex; flex-direction: column; align-items: center; padding: 14px 10px; }
+    .stick-well {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--border);
+    }
+    .stick-cross-x { position: absolute; left: 14px; right: 14px; top: 50%; height: 1px; background: rgba(255,255,255,0.12); }
+    .stick-cross-y { position: absolute; top: 14px; bottom: 14px; left: 50%; width: 1px; background: rgba(255,255,255,0.12); }
+    .stick-knob {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: left 0.06s linear, top 0.06s linear;
+    }
+    .stick-label { font-size: 12px; font-weight: 600; margin-top: 10px; }
+    .stick-val { font-size: 12px; color: var(--muted); }
+    .bar-track { height: 7px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; border-radius: 9999px; background: var(--accent); width: 50%; transition: width 0.08s linear; }
+    .sw-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sw-pill {
+      padding: 5px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .sw-pill.on { background: rgba(245, 158, 11, 0.22); border-color: var(--accent); color: var(--text); }
+    .msg-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* Media Tab */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .seg button {
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .seg button.active { background: var(--accent); color: var(--accent-ink); }
+    .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .media-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .media-thumb {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(145deg, #1d263b, #0c0c0e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--muted);
+    }
+    .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .media-meta { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .media-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .media-sub { font-size: 12px; color: var(--muted); }
+    .media-actions { display: flex; gap: 6px; }
+    .media-actions button {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .empty-box { padding: 28px 18px; text-align: center; }
+    .empty-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .empty-sub { font-size: 12px; color: var(--muted); }
+
+    /* Bottom Floating Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      width: min(460px, calc(100vw - 28px));
+      padding: 6px;
+      border-radius: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      z-index: 40;
+    }
+    .nav-btn {
+      padding: 8px 6px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-btn.active { background: var(--surface-2); color: var(--accent); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(88px + env(safe-area-inset-bottom));
+      padding: 9px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 260;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #toast.err { border-color: rgba(255, 69, 58, 0.55); color: var(--bad); }
+
+    /* Slide-Up Connection Sheet & Media Preview Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 230;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-solid);
+      border-top: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sheet-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.42);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .preview-modal-body { display: flex; flex-direction: column; gap: 12px; }
+    .preview-modal-body img, .preview-modal-body video {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+
+    /* ============================================================== */
+    /* FORCED-LANDSCAPE FLIGHT MODE FPV COCKPIT                       */
+    /* ============================================================== */
+    #flightHud { display: none; }
+    body.flight-mode { overflow: hidden; background: #000; }
+    body.flight-mode .app-header,
+    body.flight-mode .hero-card,
+    body.flight-mode #usbBanner,
+    body.flight-mode #homeBento,
+    body.flight-mode #homeAlertCard,
+    body.flight-mode #tabTelemetry,
+    body.flight-mode #tabMedia,
+    body.flight-mode .bottom-nav { display: none !important; }
+    body.flight-mode #tabFly { display: block !important; }
+    body.flight-mode #videoStage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      z-index: 100;
+      background: #000;
+      cursor: default;
+    }
+    body.flight-mode .mini-chip { display: none !important; }
+    body.flight-mode #flightHud {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+    }
+    body.flight-mode #toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
+
+    .hud-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 14px calc(14px + env(safe-area-inset-left));
+      background: linear-gradient(to bottom, rgba(0,0,0,0.68), rgba(0,0,0,0));
+    }
+    .hud-group { display: flex; align-items: center; gap: 7px; pointer-events: auto; min-width: 0; }
+    .hud-pill {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+    .hud-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Rule-of-thirds grid & crosshair */
+    #fpvGrid { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+    .g-v1 { position: absolute; top: 0; bottom: 0; left: 33.33%; width: 1px; background: rgba(255,255,255,0.2); }
+    .g-v2 { position: absolute; top: 0; bottom: 0; left: 66.66%; width: 1px; background: rgba(255,255,255,0.2); }
+    .g-h1 { position: absolute; left: 0; right: 0; top: 33.33%; height: 1px; background: rgba(255,255,255,0.2); }
+    .g-h2 { position: absolute; left: 0; right: 0; top: 66.66%; height: 1px; background: rgba(255,255,255,0.2); }
+    .g-cross { position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); }
+    .g-cross::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.55); transform: translateX(-50%); }
+    .g-cross::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.55); transform: translateY(-50%); }
+
+    /* Left Gimbal Pitch Ruler */
+    .hud-gimbal {
+      position: absolute;
+      left: calc(14px + env(safe-area-inset-left));
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 10px 8px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .gimbal-track {
+      position: relative;
+      width: 20px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+    }
+    .g-tick { width: 12px; height: 1px; background: rgba(255,255,255,0.42); }
+    .g-tick.sm { width: 7px; background: rgba(255,255,255,0.25); }
+    .g-marker {
+      position: absolute;
+      left: 0; right: 0;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--accent);
+      top: 48%;
+      transition: top 0.08s linear;
+    }
+
+    /* Right Pro Shutter Rail */
+    .hud-rail {
+      position: absolute;
+      right: calc(14px + env(safe-area-inset-right));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+    }
+    .hud-snap-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shutter-outer {
+      width: 62px;
+      height: 62px;
+      border-radius: 9999px;
+      border: 3px solid rgba(255,255,255,0.92);
+      background: rgba(0,0,0,0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease;
+    }
+    .shutter-outer:active { transform: scale(0.92); }
+    .shutter-inner {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: var(--bad);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .shutter-outer.recording .shutter-inner { width: 24px; height: 24px; border-radius: 6px; }
+    .hud-gallery-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(24,24,28,0.8);
+      border: 1px solid rgba(255,255,255,0.38);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* REC Badge */
+    #hudRecBadge {
+      position: absolute;
+      top: calc(50px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 69, 58, 0.92);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rec-dot { width: 8px; height: 8px; border-radius: 9999px; background: #fff; animation: pulseDot 1s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* Bottom Micro-Strip */
+    .hud-bottom {
+      position: absolute;
+      left: calc(14px + env(safe-area-inset-left));
+      right: calc(14px + env(safe-area-inset-right));
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Flash Overlay */
+    #fpvFlash {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .camera-flash { animation: flashFade 0.28s ease-out forwards; }
+    @keyframes flashFade { 0% { opacity: 0.88; } 100% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header (Portrait) -->
+    <header class="app-header">
+      <div>
+        <div class="brand">Faith Mini</div>
+        <div class="link-sub">
+          <span id="pLinkDot" class="dot"></span>
+          <span id="pLinkText">Checking link...</span>
+        </div>
+      </div>
+      <button id="btnOpenConn" class="icon-btn" aria-label="Connection Settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- USB Prompt Banner -->
+    <div id="usbBanner" class="usb-banner hidden">
+      <span>Plug one USB cable into the Remote's side port.</span>
+      <button id="btnBannerReconnect" class="pill-btn">Retry</button>
+    </div>
+
+    <!-- ==================== TAB: FLY (HOME) ==================== -->
+    <section id="tabFly" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Hero Aircraft Card -->
+      <div class="card hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="status-pill">
+              <span id="hStatusDot" class="dot"></span>
+              <span id="hStatusBadge">Waiting for Link</span>
+            </div>
+            <h1 class="hero-title">C-Fly Faith Mini</h1>
+            <p id="hHeroSub" class="hero-sub">Offline single-cable link</p>
+          </div>
+          <svg class="drone-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <line x1="18" y1="18" x2="62" y2="62" stroke="rgba(255,255,255,0.34)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="62" y1="18" x2="18" y2="62" stroke="rgba(255,255,255,0.34)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="62" cy="18" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="62" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="62" cy="62" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <rect x="31" y="25" width="18" height="30" rx="8" fill="rgba(255,255,255,0.92)"/>
+            <circle cx="40" cy="29" r="3.5" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <button id="btnEnterFlight" class="cta-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/>
+          </svg>
+          <span>Enter Flight Mode (Landscape)</span>
+        </button>
+      </div>
+
+      <!-- Single Seamless Video Stage -->
+      <div id="videoStage">
+        <canvas id="vidCanvas" width="1280" height="720"></canvas>
+        <video id="vidElem" class="hidden" autoplay muted playsinline disableRemotePlayback></video>
+        <div id="vidOverlay" class="stage-overlay">
+          <span>Tap to open Flight Mode &amp; stream live H.264 video</span>
+        </div>
+        <span class="mini-chip mini-tl glass">
+          <span id="miniVidDot" class="dot"></span>
+          <span id="miniVidLabel">Preview Idle</span>
+        </span>
+        <span id="miniResChip" class="mini-chip mini-tr glass mono">--</span>
+        <span class="mini-chip mini-br glass">Tap to Fly ↗</span>
+      </div>
+
+      <!-- 2-Column Verified Bento Grid -->
+      <div id="homeBento" class="bento">
+        <div class="bento-card">
+          <div class="bento-label">Flight Controller</div>
+          <div id="hFcState" class="bento-val">Waiting</div>
+          <div id="hFcSub" class="bento-sub">Read-only MAVLink</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-label">Drone Storage</div>
+          <div id="hSdVal" class="bento-val">--</div>
+          <div id="hSdSub" class="bento-sub">Saves to phone</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-label">Gimbal Pitch (ch9)</div>
+          <div id="hGimbalDeg" class="bento-val mono accent">--</div>
+          <div id="hGimbalRaw" class="bento-sub mono">ch9 = --</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-label">Bridge Endpoint</div>
+          <div id="hBridgeName" class="bento-val">FMUX v1</div>
+          <div id="hBridgeAddr" class="bento-sub mono">127.0.0.1:18080</div>
+        </div>
+      </div>
+
+      <!-- Latest Verified Alert -->
+      <div id="homeAlertCard" class="alert-card">
+        <span id="hAlertDot" class="dot" style="margin-top:5px;"></span>
+        <div style="min-width:0;">
+          <div id="hAlertTitle" class="alert-title">Waiting for flight telemetry</div>
+          <div class="alert-sub">Only verified drone &amp; remote signals are displayed.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: TELEMETRY ==================== -->
+    <section id="tabTelemetry" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:16px;font-weight:700;">Mode-2 Remote Sticks</div>
+        <span id="tStatusPill" class="status-pill" style="margin:0;">
+          <span id="tStatusDot" class="dot"></span>
+          <span id="tStatusText">waiting</span>
+        </span>
+      </div>
+
+      <div class="sticks-grid">
+        <div class="card stick-card">
+          <div class="stick-well">
+            <div class="stick-cross-x"></div>
+            <div class="stick-cross-y"></div>
+            <div id="stickLeft" class="stick-knob"></div>
+          </div>
+          <div class="stick-label">THR / YAW</div>
+          <div id="stickLeftVal" class="stick-val mono">-- / --</div>
+        </div>
+        <div class="card stick-card">
+          <div class="stick-well">
+            <div class="stick-cross-x"></div>
+            <div class="stick-cross-y"></div>
+            <div id="stickRight" class="stick-knob"></div>
+          </div>
+          <div class="stick-label">PITCH / ROLL</div>
+          <div id="stickRightVal" class="stick-val mono">-- / --</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
+          <span>Gimbal Wheel (ch9)</span>
+          <span id="tGimbalLabel" class="mono accent">--</span>
+        </div>
+        <div class="bar-track"><div id="tGimbalBar" class="bar-fill"></div></div>
+      </div>
+
+      <div class="card" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
+          <span>Remote Switches (ch5)</span>
+          <span id="tCh5Raw" class="mono" style="color:var(--muted);">--</span>
+        </div>
+        <div id="ch5Pills" class="sw-wrap">
+          <span class="sw-pill" data-bit="1">Sport</span>
+          <span class="sw-pill" data-bit="2">Takeoff/Land</span>
+          <span class="sw-pill" data-bit="4">Photo</span>
+          <span class="sw-pill" data-bit="8">Video</span>
+          <span class="sw-pill" data-bit="16">RTH/Pause</span>
+          <span class="sw-pill" data-bit="32">Fn</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:12px;font-weight:600;color:var(--muted);padding:0 4px;">Flight Controller Messages</div>
+        <div id="tMessages" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="msg-item"><span style="color:var(--muted);">No messages received yet.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: MEDIA ==================== -->
+    <section id="tabMedia" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="seg" style="flex:1;">
+          <button data-folder="session" class="folder-btn active">Session</button>
+          <button data-folder="/SD/" class="folder-btn">/SD/</button>
+          <button data-folder="/FL/" class="folder-btn">/FL/</button>
+        </div>
+        <button id="btnReloadMedia" class="icon-btn" aria-label="Reload Media">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mediaContent"></div>
+    </section>
+  </div>
+
+  <!-- Floating Frosted Bottom Navigation -->
+  <nav class="bottom-nav glass" aria-label="Main navigation">
+    <button data-nav="fly" class="nav-btn active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Fly</span>
+    </button>
+    <button data-nav="telemetry" class="nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+      <span>Telemetry</span>
+    </button>
+    <button data-nav="media" class="nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>Media</span>
+    </button>
+  </nav>
+
+  <!-- Grid Overlay (Flight Mode) -->
+  <div id="fpvGrid" class="hidden">
+    <div class="g-v1"></div><div class="g-v2"></div>
+    <div class="g-h1"></div><div class="g-h2"></div>
+    <div class="g-cross"></div>
+  </div>
+
+  <!-- Forced-Landscape Flight Mode HUD -->
+  <div id="flightHud" aria-label="Flight Mode HUD">
+    <div class="hud-top">
+      <div class="hud-group">
+        <button id="btnExitFlight" class="hud-pill glass">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Exit</span>
+        </button>
+        <span class="hud-pill glass">
+          <span id="hudLinkDot" class="dot"></span>
+          <span id="hudLinkText">--</span>
+        </span>
+        <span class="hud-pill glass">
+          <span id="hudFcDot" class="dot"></span>
+          <span id="hudFcText">FC: Waiting</span>
+        </span>
+      </div>
+
+      <div class="hud-group" style="justify-content:center;">
+        <span id="hudAlertPill" class="hud-pill glass hidden">
+          <span id="hudAlertDot" class="dot"></span>
+          <span id="hudAlertText"></span>
+        </span>
+      </div>
+
+      <div class="hud-group">
+        <span class="hud-pill glass mono">
+          <span id="hudCamText">--</span>
+        </span>
+        <button id="btnToggleGrid" class="hud-icon-btn glass" aria-label="Toggle Grid">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="hudRecBadge" class="hidden mono">
+      <span class="rec-dot"></span>
+      <span id="hudRecText">REC 00:00 · 0.0 MB</span>
+    </div>
+
+    <!-- Left Edge Vertical Gimbal Pitch Scale -->
+    <div class="hud-gimbal glass">
+      <span id="hudGimbalDeg" class="mono accent" style="font-size:12px;font-weight:700;">--</span>
+      <div class="gimbal-track">
+        <div class="g-tick"></div>
+        <div class="g-tick sm"></div>
+        <div class="g-tick"></div>
+        <div class="g-tick sm"></div>
+        <div class="g-tick"></div>
+        <div id="hudGimbalMarker" class="g-marker"></div>
+      </div>
+      <span id="hudGimbalRaw" class="mono" style="font-size:12px;color:var(--muted);">--</span>
+    </div>
+
+    <!-- Right Edge Pro Shutter Rail -->
+    <div class="hud-rail">
+      <button id="hudBtnSnap" class="hud-snap-btn glass" aria-label="Take Snapshot" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+      </button>
+      <button id="hudBtnRec" class="shutter-outer" aria-label="Record MP4" disabled>
+        <span class="shutter-inner"></span>
+      </button>
+      <button id="hudBtnMedia" class="hud-gallery-btn" aria-label="Open Media Library">0</button>
+    </div>
+
+    <!-- Bottom Micro-Strip -->
+    <div class="hud-bottom">
+      <div class="hud-group">
+        <span id="hudStats" class="hud-pill glass mono">Video: idle</span>
+        <button id="hudBtnStream" class="hud-pill glass" style="background:rgba(245,158,11,0.92);color:#1a1000;border-color:var(--accent);">Start Video</button>
+      </div>
+      <span class="hud-pill glass" style="color:var(--muted);pointer-events:none;">Landscape · Screen Awake</span>
+    </div>
+  </div>
+
+  <!-- Camera Flash -->
+  <div id="fpvFlash"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="glass hidden"></div>
+
+  <!-- Slide-Up Connection Sheet -->
+  <div id="connSheet" class="sheet-backdrop hidden">
+    <div class="sheet">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:16px;font-weight:700;">Connection Settings</div>
+        <button id="btnCloseConn" style="font-size:13px;font-weight:600;color:var(--accent);padding:4px 8px;">Done</button>
+      </div>
+      <div class="card-2" style="padding:12px;font-size:12px;">
+        <div style="font-weight:600;margin-bottom:3px;">Single-Cable USB Tunnel</div>
+        <div id="connDetail" style="color:var(--muted);">Auto-connects via Android AOA or iPhone usbmuxd into <span class="mono">127.0.0.1:18080</span>.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <label style="font-size:12px;color:var(--muted);">Optional Direct URL (Ethernet / Dev)</label>
+        <input id="directUrlInput" class="sheet-input mono" type="text" placeholder="http://172.50.10.254">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button id="btnSaveDirectUrl" class="cta-btn" style="margin:0;min-height:42px;font-size:13px;">Use URL</button>
+        <button id="btnUseUsbTunnel" class="pill-btn" style="min-height:42px;border-radius:14px;">Use USB Tunnel</button>
+      </div>
+      <button id="btnSheetReconnect" class="pill-btn" style="min-height:40px;border-radius:14px;">Reconnect USB Cable</button>
+    </div>
+  </div>
+
+  <!-- Media Preview Modal -->
+  <div id="previewModal" class="sheet-backdrop hidden">
+    <div class="sheet preview-modal-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div id="previewTitle" style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <button id="btnClosePreview" style="font-size:13px;font-weight:600;color:var(--accent);padding:4px 8px;">Close</button>
+      </div>
+      <div id="previewContainer"></div>
+      <button id="btnPreviewSave" class="cta-btn" style="margin:0;min-height:42px;font-size:13px;">Save to Photos</button>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const STORAGE_URL_KEY = "faith_direct_url";
+
+    const nativeTunnel = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FaithUsbTunnel) || null;
+    const isCapacitor = !!nativeTunnel;
+
+    let manualDirectUrl = "";
+    try { manualDirectUrl = (localStorage.getItem(STORAGE_URL_KEY) || "").trim().replace(/\/+$/, ""); } catch {}
+    let tunnelState = { connected: false, transport: "none", localPort: 18080 };
+
+    let curTab = "fly";
+    let curMediaTab = "session";
+    let lastStorage = null;
+    let lastRes = "--";
+    let flightModeActive = false;
+    let gridOn = false;
+    let vidStreaming = false;
+    let ws = null, sps = null, pps = null, gotKey = false, frames = 0;
+    let decoder = null, cfgKey = "";
+    let mse = null, mseSrcBuf = null, mseQueue = [], mseSeq = 1, msePts = 0, mseInitDone = false;
+
+    /* Universal H.264 -> fMP4 recording state */
+    let recActive = false, recWaitingKey = false, recBuffers = [], recSeq = 1, recPts = 0, recBytes = 0, recStartMs = 0, recTimer = null;
+    let sessionMedia = []; // { id, name, mime, size, blob, url, isVideo }
+    let previewItem = null;
+    let toastTimer = null;
+
+    const mapCh9ToDeg = v => Math.round(7 - ((v - 1100) / 800) * 84);
+    const setDot = (el, cls) => { el.className = "dot" + (cls ? " " + cls : ""); };
+
+    function showToast(msg, isErr) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = "glass" + (isErr ? " err" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function apiBase() {
+      if (manualDirectUrl) return manualDirectUrl;
+      if (isCapacitor) return "http://127.0.0.1:" + (tunnelState.localPort || 18080);
+      return "";
+    }
+
+    function wsUrl(path) {
+      const base = apiBase();
+      if (base) {
+        try {
+          const u = new URL(base);
+          return (u.protocol === "https:" ? "wss://" : "ws://") + u.host + path;
+        } catch {}
+      }
+      return (location.protocol === "https:" ? "wss://" : "ws://") + location.host + path;
+    }
+
+    function updateLinkUi() {
+      const banner = $("usbBanner");
+      const detail = $("connDetail");
+      if (manualDirectUrl) {
+        const label = "Direct · " + manualDirectUrl.replace(/^https?:\/\//, "");
+        $("pLinkText").textContent = label;
+        $("hudLinkText").textContent = label;
+        setDot($("pLinkDot"), "ok");
+        setDot($("hudLinkDot"), "ok");
+        banner.classList.add("hidden");
+        $("hBridgeName").textContent = "Direct URL";
+        $("hBridgeAddr").textContent = manualDirectUrl.replace(/^https?:\/\//, "");
+        detail.textContent = "Using manual direct URL: " + manualDirectUrl;
+      } else if (isCapacitor) {
+        const tLabel = tunnelState.transport === "aoa" ? "USB · Android AOA" : (tunnelState.transport === "usbmux" ? "USB · iPhone" : "Waiting for USB");
+        const hLabel = tunnelState.transport === "aoa" ? "USB · AOA" : (tunnelState.transport === "usbmux" ? "USB · iPhone" : "No USB");
+        $("hBridgeName").textContent = "FMUX v1";
+        $("hBridgeAddr").textContent = "127.0.0.1:" + (tunnelState.localPort || 18080);
+        if (tunnelState.connected) {
+          $("pLinkText").textContent = tLabel;
+          $("hudLinkText").textContent = hLabel;
+          setDot($("pLinkDot"), "ok");
+          setDot($("hudLinkDot"), "ok");
+          banner.classList.add("hidden");
+          detail.textContent = `Connected (${tLabel}) -> http://127.0.0.1:${tunnelState.localPort || 18080}`;
+        } else {
+          $("pLinkText").textContent = "Waiting for USB cable...";
+          $("hudLinkText").textContent = "No USB";
+          setDot($("pLinkDot"), "warn");
+          setDot($("hudLinkDot"), "warn");
+          banner.classList.remove("hidden");
+          detail.textContent = "Waiting for Remote USB tunnel (Android AOA or iPhone usbmuxd).";
+        }
+      } else {
+        const host = location.host || "local";
+        $("pLinkText").textContent = "Direct · " + host;
+        $("hudLinkText").textContent = "Direct";
+        setDot($("pLinkDot"), "ok");
+        setDot($("hudLinkDot"), "ok");
+        banner.classList.add("hidden");
+        $("hBridgeName").textContent = "Browser";
+        $("hBridgeAddr").textContent = host;
+        detail.textContent = "Browser mode connected to " + location.origin;
+      }
+    }
+
+    async function initTunnel() {
+      if (!nativeTunnel) { updateLinkUi(); return; }
+      try {
+        if (nativeTunnel.addListener) {
+          await nativeTunnel.addListener("tunnelState", st => {
+            if (st) {
+              tunnelState = Object.assign({}, tunnelState, st);
+              updateLinkUi();
+              if (st.connected) { refreshStatus(); refreshTelemetry(); }
+            }
+          });
+        }
+        const st = await nativeTunnel.getStatus();
+        if (st) tunnelState = Object.assign({}, tunnelState, st);
+      } catch (e) {
+        console.warn("FaithUsbTunnel init:", e);
+      }
+      updateLinkUi();
+    }
+
+    function switchTab(tab) {
+      curTab = tab;
+      $("tabFly").classList.toggle("hidden", tab !== "fly");
+      $("tabTelemetry").classList.toggle("hidden", tab !== "telemetry");
+      $("tabMedia").classList.toggle("hidden", tab !== "media");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === tab));
+      if (tab === "media") renderMedia();
+    }
+
+    function syncFlightControls() {
+      $("hudBtnSnap").disabled = !vidStreaming;
+      $("hudBtnRec").disabled = !vidStreaming;
+      $("hudBtnRec").classList.toggle("recording", recActive);
+      $("hudRecBadge").classList.toggle("hidden", !recActive);
+      $("hudBtnStream").textContent = vidStreaming ? "Stop Video" : "Start Video";
+      $("hudBtnStream").style.background = vidStreaming ? "rgba(44,44,50,0.82)" : "rgba(245,158,11,0.92)";
+      $("hudBtnStream").style.color = vidStreaming ? "#ffffff" : "#1a1000";
+      $("hudBtnStream").style.borderColor = vidStreaming ? "var(--border)" : "var(--accent)";
+      $("hudBtnMedia").textContent = String(sessionMedia.length);
+      setDot($("miniVidDot"), vidStreaming ? "ok" : "");
+      $("miniVidLabel").textContent = vidStreaming ? (recActive ? "Recording" : "Live") : "Preview Idle";
+    }
+
+    async function setFlightMode(enabled) {
+      flightModeActive = !!enabled;
+      document.body.classList.toggle("flight-mode", flightModeActive);
+      $("fpvGrid").classList.toggle("hidden", !(flightModeActive && gridOn));
+      if (nativeTunnel && nativeTunnel.setFlightMode) {
+        try { await nativeTunnel.setFlightMode({ enabled: flightModeActive }); } catch {}
+      } else {
+        try {
+          if (flightModeActive) {
+            if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen().catch(() => {});
+            if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape").catch(() => {});
+          } else {
+            if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch {} }
+            if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen().catch(() => {});
+          }
+        } catch {}
+      }
+      if (flightModeActive && !vidStreaming && (!isCapacitor || manualDirectUrl || tunnelState.connected)) {
+        startVideo();
+      }
+      syncFlightControls();
+    }
+
+    function bytesEq(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+      return true;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onloadend = () => {
+          const s = String(r.result || "");
+          const i = s.indexOf(",");
+          resolve(i >= 0 ? s.slice(i + 1) : s);
+        };
+        r.onerror = () => reject(r.error || new Error("Read failed"));
+        r.readAsDataURL(blob);
+      });
+    }
+
+    async function saveOutputFile(blob, filename, mimeType) {
+      if (nativeTunnel && nativeTunnel.saveMedia) {
+        try {
+          const dataBase64 = await blobToBase64(blob);
+          const res = await nativeTunnel.saveMedia({ dataBase64, filename, mimeType });
+          showToast("Saved to Photos: " + ((res && res.location) || filename));
+          return;
+        } catch (e) {
+          showToast("Save failed: " + (e.message || e), true);
+          return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast("Saved: " + filename);
+    }
+
+    function addSessionCapture(blob, name, mime) {
+      const url = URL.createObjectURL(blob);
+      sessionMedia.unshift({ id: Date.now() + Math.random(), name, mime, size: blob.size, blob, url, isVideo: mime.startsWith("video/") });
+      syncFlightControls();
+      if (curTab === "media" && curMediaTab === "session") renderMedia();
+    }
+
+    async function fetchJson(path) {
+      const r = await fetch(apiBase() + path, { cache: "no-store" });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+      return d;
+    }
+
+    async function refreshStatus() {
+      if (isCapacitor && !manualDirectUrl && !tunnelState.connected) {
+        $("hudCamText").textContent = "Cam: waiting USB";
+        return;
+      }
+      try {
+        const s = await fetchJson("/api/status");
+        lastRes = (s.camera && s.camera.video_resolution) || "unavailable";
+        lastStorage = s.storage || null;
+        const shortRes = lastRes.replace("2716x1524 25P 16:9", "2.7K · 25P");
+        $("miniResChip").textContent = shortRes;
+
+        let sdShort = "No SD";
+        let sdTitle = "No microSD";
+        let sdSub = "Saves to phone";
+        if (s.storage && s.storage.present && s.storage.total_kb > 0) {
+          const freeMb = Math.round(s.storage.free_kb / 1024);
+          const totMb = Math.round(s.storage.total_kb / 1024);
+          sdShort = freeMb + " MB";
+          sdTitle = freeMb + " / " + totMb + " MB";
+          sdSub = "microSD ready";
+        } else if (s.storage && s.storage.present === undefined) {
+          sdShort = "SD ?";
+          sdTitle = "unavailable";
+        }
+        $("hSdVal").textContent = sdTitle;
+        $("hSdSub").textContent = sdSub;
+        $("hudCamText").textContent = `${shortRes} | ${sdShort}`;
+      } catch {
+        $("hudCamText").textContent = "Cam: offline";
+        $("miniResChip").textContent = "offline";
+      }
+    }
+
+    async function refreshTelemetry() {
+      if (isCapacitor && !manualDirectUrl && !tunnelState.connected) return;
+      try {
+        const t = await fetchJson("/api/telemetry");
+        const st = t.telemetry_status || "waiting";
+        const stCls = st === "live" ? "ok" : (st === "partial" ? "warn" : "");
+        setDot($("tStatusDot"), stCls);
+        $("tStatusText").textContent = st;
+
+        if (t.flight && t.flight.connected) {
+          const armed = !!t.flight.armed;
+          const ap = t.flight.autopilot_name || "FC";
+          $("hFcState").textContent = ap;
+          $("hFcSub").textContent = armed ? "ARMED · Live" : "Disarmed · Live";
+          $("hFcSub").className = "bento-sub " + (armed ? "warn" : "ok");
+          $("hudFcText").textContent = `${ap} · ${armed ? "ARMED" : "Disarmed"}`;
+          setDot($("hudFcDot"), armed ? "warn" : "ok");
+          $("hStatusBadge").textContent = armed ? "ARMED" : "Connected";
+          setDot($("hStatusDot"), armed ? "warn" : "ok");
+        } else {
+          $("hFcState").textContent = "Waiting";
+          $("hFcSub").textContent = "No FC heartbeat";
+          $("hFcSub").className = "bento-sub";
+          $("hudFcText").textContent = "FC: Waiting";
+          setDot($("hudFcDot"), "");
+          $("hStatusBadge").textContent = "Waiting for FC";
+          setDot($("hStatusDot"), "");
+        }
+
+        const ch = (t.remote && t.remote.connected && t.remote.channels) ? t.remote.channels : null;
+        if (ch) {
+          const norm = v => Math.max(0, Math.min(100, ((v - 1100) / 800) * 100));
+          // Mode 2: Left stick = ch3 (yaw X), ch2 (throttle Y inverted); Right stick = ch0 (roll X), ch1 (pitch Y inverted)
+          $("stickLeft").style.left = norm(ch.ch3) + "%";
+          $("stickLeft").style.top = (100 - norm(ch.ch2)) + "%";
+          $("stickLeftVal").textContent = `${ch.ch2} / ${ch.ch3}`;
+          $("stickRight").style.left = norm(ch.ch0) + "%";
+          $("stickRight").style.top = (100 - norm(ch.ch1)) + "%";
+          $("stickRightVal").textContent = `${ch.ch1} / ${ch.ch0}`;
+
+          const c9 = ch.ch9;
+          const deg = mapCh9ToDeg(c9);
+          const degTxt = `${deg > 0 ? "+" : ""}${deg}°`;
+          const pct = norm(c9);
+          $("hGimbalDeg").textContent = degTxt;
+          $("hGimbalRaw").textContent = `ch9 = ${c9}`;
+          $("tGimbalLabel").textContent = `${c9} (${degTxt})`;
+          $("tGimbalBar").style.width = pct + "%";
+          $("hudGimbalDeg").textContent = degTxt;
+          $("hudGimbalRaw").textContent = String(c9);
+          $("hudGimbalMarker").style.top = `calc(${pct}% - 2px)`;
+
+          const mask = Math.max(0, (ch.ch5 || 1200) - 1200);
+          $("tCh5Raw").textContent = `ch5 = ${ch.ch5} (0x${mask.toString(16)})`;
+          document.querySelectorAll("#ch5Pills .sw-pill").forEach(el => {
+            const bit = Number(el.dataset.bit);
+            el.classList.toggle("on", (mask & bit) !== 0);
+          });
+        }
+
+        const msgs = t.messages || [];
+        const list = $("tMessages");
+        if (!msgs.length) {
+          list.innerHTML = `<div class="msg-item"><span style="color:var(--muted);">No messages received yet.</span></div>`;
+          $("hudAlertPill").classList.add("hidden");
+        } else {
+          list.innerHTML = "";
+          msgs.forEach(m => {
+            const row = document.createElement("div");
+            row.className = "msg-item";
+            const txt = document.createElement("span");
+            txt.textContent = `[${m.severity_name}] ${m.text}`;
+            txt.style.color = m.severity <= 2 ? "var(--bad)" : (m.text.toLowerCase().includes("ready") ? "var(--ok)" : "var(--text)");
+            const cnt = document.createElement("span");
+            cnt.className = "mono";
+            cnt.style.color = "var(--muted)";
+            cnt.textContent = `×${m.count}`;
+            row.append(txt, cnt);
+            list.appendChild(row);
+          });
+          const latest = msgs[msgs.length - 1];
+          const isBad = latest.severity <= 2 && !latest.text.toLowerCase().includes("ready");
+          const dotCls = isBad ? "bad" : (latest.text.toLowerCase().includes("ready") ? "ok" : "warn");
+          setDot($("hAlertDot"), dotCls);
+          $("hAlertTitle").textContent = latest.text;
+          setDot($("hudAlertDot"), dotCls);
+          $("hudAlertText").textContent = latest.text;
+          $("hudAlertPill").classList.remove("hidden");
+          if (!t.flight?.armed && latest.text.toLowerCase().includes("ready")) {
+            $("hStatusBadge").textContent = "Ready to Fly";
+            setDot($("hStatusDot"), "ok");
+          } else if (isBad) {
+            $("hStatusBadge").textContent = "Check Alert";
+            setDot($("hStatusDot"), "bad");
+          }
+        }
+      } catch {
+        setDot($("tStatusDot"), "bad");
+        $("tStatusText").textContent = "error";
+      }
+    }
+
+    function fmtBytes(n) {
+      if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + " MB";
+      return Math.max(1, Math.round(n / 1024)) + " KB";
+    }
+
+    function openPreviewModal(title, url, isVideo, onSave) {
+      previewItem = { title, onSave };
+      $("previewTitle").textContent = title;
+      const box = $("previewContainer");
+      if (isVideo) {
+        box.innerHTML = `<video src="${url}" controls playsinline autoplay></video>`;
+      } else {
+        box.innerHTML = `<img src="${url}" alt="${title}">`;
+      }
+      $("previewModal").classList.remove("hidden");
+    }
+
+    async function renderMedia() {
+      const box = $("mediaContent");
+      if (curMediaTab === "session") {
+        if (!sessionMedia.length) {
+          box.innerHTML = `<div class="card empty-box"><div class="empty-title">No Session Captures Yet</div><div class="empty-sub">Tap Snapshot or Record MP4 in Flight Mode to save photos and clips to your phone.</div></div>`;
+          return;
+        }
+        const grid = document.createElement("div");
+        grid.className = "media-grid";
+        sessionMedia.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "media-card";
+          const thumb = document.createElement("div");
+          thumb.className = "media-thumb";
+          thumb.innerHTML = item.isVideo
+            ? `<span style="font-size:12px;font-weight:700;">MP4 Clip</span><span class="media-badge glass mono">MP4</span>`
+            : `<img src="${item.url}" alt="${item.name}"><span class="media-badge glass mono">JPG</span>`;
+          const meta = document.createElement("div");
+          meta.className = "media-meta";
+          const nm = document.createElement("div"); nm.className = "media-name"; nm.textContent = item.name;
+          const sub = document.createElement("div"); sub.className = "media-sub mono"; sub.textContent = fmtBytes(item.size);
+          const acts = document.createElement("div"); acts.className = "media-actions";
+          const bPrev = document.createElement("button"); bPrev.textContent = "View";
+          bPrev.onclick = () => openPreviewModal(item.name, item.url, item.isVideo, () => saveOutputFile(item.blob, item.name, item.mime));
+          const bSave = document.createElement("button"); bSave.textContent = "Save";
+          bSave.onclick = () => saveOutputFile(item.blob, item.name, item.mime);
+          acts.append(bPrev, bSave);
+          meta.append(nm, sub, acts);
+          card.append(thumb, meta);
+          grid.appendChild(card);
+        });
+        box.innerHTML = "";
+        box.appendChild(grid);
+        return;
+      }
+
+      if (isCapacitor && !manualDirectUrl && !tunnelState.connected) {
+        box.innerHTML = `<div class="card empty-box"><div class="empty-title">Connect Remote USB Cable</div><div class="empty-sub">Plug in to browse drone ${curMediaTab} files.</div></div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="card empty-box"><div class="empty-sub">Loading ${curMediaTab}...</div></div>`;
+      try {
+        const d = await fetchJson("/api/media?path=" + encodeURIComponent(curMediaTab));
+        const entries = d.entries || [];
+        if (!entries.length) {
+          const isSd = curMediaTab === "/SD/";
+          const noCard = isSd && lastStorage && lastStorage.present === false;
+          box.innerHTML = `<div class="card empty-box"><div class="empty-title">${noCard ? "No microSD Card" : "Folder " + curMediaTab + " is Empty"}</div><div class="empty-sub">${noCard ? "Insert a microSD card into the drone to browse camera files." : "No files returned by the drone."}</div></div>`;
+          return;
+        }
+        const grid = document.createElement("div");
+        grid.className = "media-grid";
+        entries.forEach(e => {
+          const card = document.createElement("div");
+          card.className = "media-card";
+          const thumb = document.createElement("div");
+          thumb.className = "media-thumb";
+          const low = (e.name || "").toLowerCase();
+          const isImg = low.endsWith(".jpg") || low.endsWith(".jpeg") || low.endsWith(".png");
+          const isVid = low.endsWith(".mp4") || low.endsWith(".mov");
+          const contentUrl = apiBase() + "/api/media/content?path=" + encodeURIComponent(e.path);
+          thumb.innerHTML = e.is_dir
+            ? `<span style="font-size:13px;font-weight:700;">Folder</span>`
+            : (isImg ? `<img src="${contentUrl}" alt="${e.name}">` : `<span style="font-size:12px;font-weight:700;">${isVid ? "Video" : "File"}</span>`);
+          const meta = document.createElement("div");
+          meta.className = "media-meta";
+          const nm = document.createElement("div"); nm.className = "media-name"; nm.textContent = e.name;
+          const sub = document.createElement("div"); sub.className = "media-sub mono"; sub.textContent = e.size_label || (e.is_dir ? "Directory" : "");
+          const acts = document.createElement("div"); acts.className = "media-actions";
+          if (e.is_dir) {
+            const bOpen = document.createElement("button"); bOpen.textContent = "Open";
+            bOpen.onclick = () => { curMediaTab = e.path; renderMedia(); };
+            acts.appendChild(bOpen);
+          } else {
+            const dlUrl = apiBase() + "/api/media/download?path=" + encodeURIComponent(e.path);
+            const saveRemote = async () => {
+              if (!isCapacitor) {
+                const a = document.createElement("a"); a.href = dlUrl; a.download = e.name; a.click(); return;
+              }
+              try {
+                showToast("Downloading " + e.name + "...");
+                const r = await fetch(dlUrl, { cache: "no-store" });
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                const blob = await r.blob();
+                await saveOutputFile(blob, e.name, blob.type || "application/octet-stream");
+              } catch (err) {
+                showToast("Download failed: " + err.message, true);
+              }
+            };
+            if (isImg || isVid) {
+              const bView = document.createElement("button"); bView.textContent = "View";
+              bView.onclick = () => openPreviewModal(e.name, contentUrl, isVid, saveRemote);
+              acts.appendChild(bView);
+            }
+            const bDl = document.createElement("button"); bDl.textContent = "Save";
+            bDl.onclick = saveRemote;
+            acts.appendChild(bDl);
+          }
+          meta.append(nm, sub, acts);
+          card.append(thumb, meta);
+          grid.appendChild(card);
+        });
+        box.innerHTML = "";
+        box.appendChild(grid);
+      } catch (e) {
+        box.innerHTML = `<div class="card empty-box"><div class="empty-title">Could Not Load ${curMediaTab}</div><div class="empty-sub">${e.message}</div></div>`;
+      }
+    }
+
+    /* ---- H.264 Helpers + ISO-BMFF fMP4 Muxer (MSE + Universal Recorder) ---- */
+    function makeAvcC(s, p) {
+      const out = new Uint8Array(11 + s.length + p.length);
+      out[0] = 1; out[1] = s[1]; out[2] = s[2]; out[3] = s[3]; out[4] = 0xff; out[5] = 0xe1;
+      out[6] = (s.length >> 8) & 0xff; out[7] = s.length & 0xff;
+      out.set(s, 8);
+      const o = 8 + s.length;
+      out[o] = 1; out[o + 1] = (p.length >> 8) & 0xff; out[o + 2] = p.length & 0xff;
+      out.set(p, o + 3);
+      return out;
+    }
+    function toAvccPacket(nal) {
+      const buf = new Uint8Array(4 + nal.length);
+      buf[0] = (nal.length >>> 24) & 0xff; buf[1] = (nal.length >>> 16) & 0xff;
+      buf[2] = (nal.length >>> 8) & 0xff; buf[3] = nal.length & 0xff;
+      buf.set(nal, 4);
+      return buf;
+    }
+    function box(type, ...parts) {
+      let len = 8; for (const p of parts) len += p.length;
+      const out = new Uint8Array(len);
+      out[0] = (len >>> 24) & 0xff; out[1] = (len >>> 16) & 0xff;
+      out[2] = (len >>> 8) & 0xff; out[3] = len & 0xff;
+      for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+      let off = 8; for (const p of parts) { out.set(p, off); off += p.length; }
+      return out;
+    }
+    const u32 = v => new Uint8Array([(v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff]);
+    const u16 = v => new Uint8Array([(v >>> 8) & 0xff, v & 0xff]);
+    const zeros = n => new Uint8Array(n);
+    const ascii = s => new TextEncoder().encode(s);
+
+    function buildFmp4Init(s, p, w = 1280, h = 720) {
+      const ftyp = box("ftyp", ascii("isom"), u32(0x200), ascii("isomiso2avc1mp41"));
+      const mvhd = box("mvhd", zeros(12), u32(90000), u32(0), u32(0x00010000), u16(0x0100), zeros(10),
+        u32(0x00010000), zeros(12), u32(0x00010000), zeros(12), u32(0x40000000), zeros(24), u32(2));
+      const tkhd = box("tkhd", new Uint8Array([0,0,0,7]), zeros(8), u32(1), zeros(8), zeros(8), u16(0), u16(0),
+        zeros(4), u32(0x00010000), zeros(12), u32(0x00010000), zeros(12), u32(0x40000000), u32(w << 16), u32(h << 16));
+      const mdhd = box("mdhd", zeros(12), u32(90000), u32(0), u16(0x55c4), u16(0));
+      const hdlr = box("hdlr", zeros(8), ascii("vide"), zeros(12), ascii("VideoHandler\0"));
+      const vmhd = box("vmhd", new Uint8Array([0,0,0,1]), zeros(8));
+      const dref = box("dref", zeros(4), u32(1), box("url ", new Uint8Array([0,0,0,1])));
+      const avcc = box("avcC", makeAvcC(s, p));
+      const avc1 = box("avc1", zeros(6), u16(1), zeros(16), u16(w), u16(h), u32(0x00480000), u32(0x00480000),
+        zeros(4), u16(1), zeros(32), u16(0x0018), u16(0xffff), avcc);
+      const stsd = box("stsd", zeros(4), u32(1), avc1);
+      const empty = zeros(8);
+      const stbl = box("stbl", stsd, box("stts", empty), box("stsc", empty), box("stsz", zeros(4), empty), box("stco", empty));
+      const moov = box("moov", mvhd, box("trak", tkhd, box("mdia", mdhd, hdlr, box("minf", vmhd, box("dinf", dref), stbl))),
+        box("mvex", box("trex", zeros(4), u32(1), u32(1), u32(4500), u32(0), u32(0))));
+      const init = new Uint8Array(ftyp.length + moov.length);
+      init.set(ftyp, 0); init.set(moov, ftyp.length);
+      return init;
+    }
+
+    function buildFmp4FragmentWithSeq(avccPkt, isKey, seq, dts) {
+      const sflags = isKey ? 0x02000000 : 0x01010000;
+      const mfhd = box("mfhd", zeros(4), u32(seq));
+      const tfhd = box("tfhd", new Uint8Array([0,2,0,0x20]), u32(1), u32(sflags));
+      const tfdt = box("tfdt", new Uint8Array([1,0,0,0]), u32(Math.floor(dts / 4294967296)), u32(dts >>> 0));
+      const trunPh = box("trun", new Uint8Array([0,0,2,5]), u32(1), u32(0), u32(sflags), u32(avccPkt.length));
+      const moofSize = 8 + mfhd.length + box("traf", tfhd, tfdt, trunPh).length;
+      const trun = box("trun", new Uint8Array([0,0,2,5]), u32(1), u32(moofSize + 8), u32(sflags), u32(avccPkt.length));
+      const moof = box("moof", mfhd, box("traf", tfhd, tfdt, trun));
+      const mdat = box("mdat", avccPkt);
+      const frag = new Uint8Array(moof.length + mdat.length);
+      frag.set(moof, 0); frag.set(mdat, moof.length);
+      return frag;
+    }
+
+    function buildFmp4Fragment(avccPkt, isKey) {
+      const frag = buildFmp4FragmentWithSeq(avccPkt, isKey, mseSeq++, msePts);
+      msePts += 4500;
+      return frag;
+    }
+
+    function buildFmp4FragmentForRec(avccPkt, isKey) {
+      const frag = buildFmp4FragmentWithSeq(avccPkt, isKey, recSeq++, recPts);
+      recPts += 4500;
+      return frag;
+    }
+
+    function pickEngine() {
+      if (typeof VideoDecoder !== "undefined") return "webcodecs";
+      if (typeof ManagedMediaSource !== "undefined") return "managed-mse";
+      if (typeof MediaSource !== "undefined") return "mse";
+      return "none";
+    }
+
+    function pumpMse() {
+      if (!mseSrcBuf || mseSrcBuf.updating || !mseQueue.length) return;
+      try { mseSrcBuf.appendBuffer(mseQueue.shift()); } catch { mseQueue = []; }
+    }
+
+    function setupMse() {
+      if (!sps || !pps || mseInitDone) return;
+      const hex = b => b.toString(16).padStart(2, "0").toUpperCase();
+      const mime = `video/mp4; codecs="avc1.${hex(sps[1])}${hex(sps[2])}${hex(sps[3])}"`;
+      const MS = typeof ManagedMediaSource !== "undefined" ? ManagedMediaSource : MediaSource;
+      if (!MS.isTypeSupported(mime)) { $("vidOverlay").textContent = "Unsupported codec: " + mime; return; }
+      mseInitDone = true; mseSeq = 1; msePts = 0; mseQueue = [];
+      const v = $("vidElem");
+      $("vidCanvas").classList.add("hidden");
+      v.classList.remove("hidden");
+      mse = new MS();
+      v.src = URL.createObjectURL(mse);
+      mse.addEventListener("sourceopen", () => {
+        mseSrcBuf = mse.addSourceBuffer(mime);
+        mseSrcBuf.mode = "segments";
+        mseSrcBuf.addEventListener("updateend", () => {
+          if (v.buffered.length > 0) {
+            const end = v.buffered.end(v.buffered.length - 1);
+            if (end - v.currentTime > 0.6) v.currentTime = end - 0.05;
+          }
+          pumpMse();
+        });
+        mseQueue.push(buildFmp4Init(sps, pps));
+        pumpMse();
+        v.play().catch(() => {});
+      }, { once: true });
+    }
+
+    function configureDecoder() {
+      if (!sps || !pps) return;
+      const hex = b => b.toString(16).padStart(2, "0").toUpperCase();
+      const codec = `avc1.${hex(sps[1])}${hex(sps[2])}${hex(sps[3])}`;
+      const key = codec + ":" + sps.length + ":" + pps.length;
+      if (decoder && decoder.state === "configured" && cfgKey === key) return;
+      cfgKey = key;
+      if (decoder && decoder.state !== "closed") decoder.close();
+      gotKey = false;
+      $("vidElem").classList.add("hidden");
+      $("vidCanvas").classList.remove("hidden");
+      const ctx = $("vidCanvas").getContext("2d");
+      decoder = new VideoDecoder({
+        output: frame => {
+          const c = $("vidCanvas");
+          if (c.width !== frame.displayWidth || c.height !== frame.displayHeight) {
+            c.width = frame.displayWidth; c.height = frame.displayHeight;
+          }
+          ctx.drawImage(frame, 0, 0);
+          frame.close();
+          frames++;
+          $("vidOverlay").classList.add("hidden");
+          $("hudStats").textContent = `H.264 · ${c.width}×${c.height} · WebCodecs`;
+        },
+        error: e => { $("hudStats").textContent = "Decoder err: " + e.message; }
+      });
+      decoder.configure({ codec, description: makeAvcC(sps, pps), optimizeForLatency: true });
+    }
+
+    function startVideo() {
+      const engine = pickEngine();
+      if (engine === "none") {
+        $("vidOverlay").textContent = "Browser lacks WebCodecs & MSE.";
+        $("vidOverlay").classList.remove("hidden");
+        return;
+      }
+      stopVideo();
+      frames = 0; gotKey = false; sps = null; pps = null; cfgKey = ""; mseInitDone = false;
+      $("vidOverlay").textContent = `Connecting (${engine})...`;
+      $("vidOverlay").classList.remove("hidden");
+      $("hudStats").textContent = `Connecting (${engine})...`;
+
+      ws = new WebSocket(wsUrl("/ws/video"));
+      ws.binaryType = "arraybuffer";
+      ws.onopen = () => { vidStreaming = true; syncFlightControls(); };
+      ws.onmessage = ev => {
+        const raw = new Uint8Array(ev.data);
+        if (raw.length < 5) return;
+        const nal = raw.subarray(4);
+        const ntype = nal[0] & 0x1f;
+        if (ntype === 7) {
+          if (!bytesEq(sps, nal)) { sps = nal.slice(); if (pps) (engine === "webcodecs" ? configureDecoder() : setupMse()); }
+          return;
+        }
+        if (ntype === 8) {
+          if (!bytesEq(pps, nal)) { pps = nal.slice(); if (sps) (engine === "webcodecs" ? configureDecoder() : setupMse()); }
+          return;
+        }
+        if (ntype !== 1 && ntype !== 5) return;
+        const isKey = (ntype === 5);
+        if (isKey) gotKey = true;
+        if (!gotKey) return;
+
+        const avccPkt = toAvccPacket(nal);
+        if (recActive && sps && pps) {
+          if (recWaitingKey && isKey) {
+            recWaitingKey = false;
+            const init = buildFmp4Init(sps, pps);
+            recBuffers.push(init); recBytes += init.length;
+          }
+          if (!recWaitingKey) {
+            const frag = buildFmp4FragmentForRec(avccPkt, isKey);
+            recBuffers.push(frag); recBytes += frag.length;
+          }
+        }
+
+        if (engine === "webcodecs") {
+          if (!decoder || decoder.state !== "configured") return;
+          decoder.decode(new EncodedVideoChunk({ type: isKey ? "key" : "delta", timestamp: Math.trunc(performance.now() * 1000), data: avccPkt }));
+        } else {
+          if (!mseSrcBuf) return;
+          if (mseQueue.length > 20) mseQueue = [];
+          mseQueue.push(buildFmp4Fragment(avccPkt, isKey));
+          pumpMse();
+          frames++;
+          $("vidOverlay").classList.add("hidden");
+          $("hudStats").textContent = `H.264 · ${frames}f · ${engine}`;
+        }
+      };
+      ws.onclose = () => {
+        if (recActive) stopRecording(true);
+        vidStreaming = false;
+        $("hudStats").textContent = "Video: stopped";
+        syncFlightControls();
+      };
+    }
+
+    function stopVideo() {
+      if (recActive) stopRecording(true);
+      if (ws) { ws.close(); ws = null; }
+      if (decoder && decoder.state !== "closed") { decoder.close(); decoder = null; }
+      if (mse && mse.readyState === "open") { try { mse.endOfStream(); } catch {} }
+      mse = null; mseSrcBuf = null; mseQueue = []; mseInitDone = false;
+      $("vidElem").src = "";
+      $("vidElem").classList.add("hidden");
+      $("vidCanvas").classList.remove("hidden");
+      $("vidOverlay").textContent = "Tap to open Flight Mode & stream live H.264 video";
+      $("vidOverlay").classList.remove("hidden");
+      vidStreaming = false;
+      $("hudStats").textContent = "Video: idle";
+      syncFlightControls();
+    }
+
+    function updateRecBadge() {
+      const s = Math.floor((Date.now() - recStartMs) / 1000);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      $("hudRecText").textContent = recWaitingKey
+        ? `REC ${mm}:${ss} · waiting keyframe`
+        : `REC ${mm}:${ss} · ${(recBytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function startRecording() {
+      if (!sps || !pps) { showToast("Wait for live video first.", true); return; }
+      recActive = true; recWaitingKey = true; recBuffers = []; recSeq = 1; recPts = 0; recBytes = 0; recStartMs = Date.now();
+      syncFlightControls();
+      updateRecBadge();
+      clearInterval(recTimer);
+      recTimer = setInterval(updateRecBadge, 250);
+    }
+
+    async function stopRecording(silent) {
+      recActive = false;
+      clearInterval(recTimer);
+      syncFlightControls();
+      if (!recBuffers.length) {
+        if (!silent) showToast("No keyframe captured yet.", true);
+        return;
+      }
+      const blob = new Blob(recBuffers, { type: "video/mp4" });
+      recBuffers = [];
+      const name = "faith-clip-" + Date.now() + ".mp4";
+      addSessionCapture(blob, name, "video/mp4");
+      await saveOutputFile(blob, name, "video/mp4");
+    }
+
+    function takeSnapshot() {
+      const v = $("vidElem"), c = $("vidCanvas");
+      let src = null, w = 0, h = 0;
+      if (!v.classList.contains("hidden") && v.videoWidth > 0) { src = v; w = v.videoWidth; h = v.videoHeight; }
+      else if (!c.classList.contains("hidden") && c.width > 0 && frames > 0) { src = c; w = c.width; h = c.height; }
+      if (!src || !w || !h) { showToast("No video frame ready yet.", true); return; }
+
+      const fl = $("fpvFlash");
+      fl.classList.remove("camera-flash");
+      void fl.offsetWidth;
+      fl.classList.add("camera-flash");
+
+      const off = document.createElement("canvas");
+      off.width = w; off.height = h;
+      off.getContext("2d").drawImage(src, 0, 0, w, h);
+      off.toBlob(async blob => {
+        if (!blob) { showToast("Snapshot failed.", true); return; }
+        const name = "faith-snap-" + Date.now() + ".jpg";
+        addSessionCapture(blob, name, "image/jpeg");
+        await saveOutputFile(blob, name, "image/jpeg");
+      }, "image/jpeg", 0.92);
+    }
+
+    /* ---- Event Bindings ---- */
+    document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.nav));
+    document.querySelectorAll(".folder-btn").forEach(b => b.onclick = () => {
+      curMediaTab = b.dataset.folder;
+      document.querySelectorAll(".folder-btn").forEach(x => x.classList.toggle("active", x.dataset.folder === curMediaTab));
+      renderMedia();
+    });
+    $("btnReloadMedia").onclick = renderMedia;
+
+    $("btnEnterFlight").onclick = () => setFlightMode(true);
+    $("btnExitFlight").onclick = () => setFlightMode(false);
+    $("videoStage").onclick = () => { if (!flightModeActive) setFlightMode(true); };
+    $("hudBtnStream").onclick = () => (vidStreaming ? stopVideo() : startVideo());
+    $("hudBtnSnap").onclick = takeSnapshot;
+    $("hudBtnRec").onclick = () => (recActive ? stopRecording(false) : startRecording());
+    $("hudBtnMedia").onclick = async () => { await setFlightMode(false); switchTab("media"); };
+    $("btnToggleGrid").onclick = () => {
+      gridOn = !gridOn;
+      $("fpvGrid").classList.toggle("hidden", !(flightModeActive && gridOn));
+    };
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && flightModeActive) setFlightMode(false); });
+
+    $("btnOpenConn").onclick = () => { $("directUrlInput").value = manualDirectUrl; $("connSheet").classList.remove("hidden"); };
+    $("btnCloseConn").onclick = () => $("connSheet").classList.add("hidden");
+    $("btnSaveDirectUrl").onclick = () => {
+      manualDirectUrl = $("directUrlInput").value.trim().replace(/\/+$/, "");
+      try { localStorage.setItem(STORAGE_URL_KEY, manualDirectUrl); } catch {}
+      updateLinkUi();
+      $("connSheet").classList.add("hidden");
+      refreshStatus(); refreshTelemetry();
+    };
+    $("btnUseUsbTunnel").onclick = () => {
+      manualDirectUrl = "";
+      $("directUrlInput").value = "";
+      try { localStorage.removeItem(STORAGE_URL_KEY); } catch {}
+      updateLinkUi();
+      if (nativeTunnel && nativeTunnel.reconnect) nativeTunnel.reconnect().catch(() => {});
+      $("connSheet").classList.add("hidden");
+    };
+    const triggerReconnect = () => {
+      if (nativeTunnel && nativeTunnel.reconnect) {
+        nativeTunnel.reconnect().then(() => showToast("Scanning for Remote USB cable...")).catch(e => showToast(String(e), true));
+      } else {
+        refreshStatus(); refreshTelemetry();
+      }
+    };
+    $("btnSheetReconnect").onclick = triggerReconnect;
+    $("btnBannerReconnect").onclick = triggerReconnect;
+
+    $("btnClosePreview").onclick = () => { $("previewModal").classList.add("hidden"); $("previewContainer").innerHTML = ""; };
+    $("btnPreviewSave").onclick = () => { if (previewItem && previewItem.onSave) previewItem.onSave(); };
+
+    /* ---- Boot ---- */
+    initTunnel().then(() => {
+      refreshStatus();
+      refreshTelemetry();
+      syncFlightControls();
+    });
+    setInterval(refreshTelemetry, 500);
+    setInterval(refreshStatus, 5000);
+  </script>
+</body>
+</html>

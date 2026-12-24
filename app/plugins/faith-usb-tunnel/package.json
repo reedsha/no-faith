@@ -1,0 +1,24 @@
+{
+  "name": "faith-usb-tunnel",
+  "version": "0.1.0",
+  "description": "Local Capacitor plugin bridging single-cable Android AOA & iPhone usbmuxd USB links to localhost:18080 via FMUX v1.",
+  "main": "dist/plugin.js",
+  "types": "dist/plugin.d.ts",
+  "files": [
+    "dist/",
+    "android/",
+    "ios/",
+    "FaithUsbTunnel.podspec"
+  ],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    },
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^7.0.0"
+  }
+}
