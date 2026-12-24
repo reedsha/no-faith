@@ -206,7 +206,7 @@ final class FmuxBridge {
 
         while isRunning() {
             let n = tmp.withUnsafeMutableBytes {
-                Darwin.recv(fd, $0.baseAddress, tmp.count, 0)
+                Darwin.recv(fd, $0.baseAddress, $0.count, 0)
             }
             if n <= 0 { break }
             rxBuf.append(contentsOf: tmp[0..<n])
@@ -273,7 +273,7 @@ final class FmuxBridge {
         var buf = [UInt8](repeating: 0, count: maxPayload)
         while isRunning() && isConnected {
             let n = buf.withUnsafeMutableBytes {
-                Darwin.recv(fd, $0.baseAddress, buf.count, 0)
+                Darwin.recv(fd, $0.baseAddress, $0.count, 0)
             }
             if n <= 0 { break }
             if !sendFrame(type: typeData, streamId: sid, payload: buf, count: n) {
